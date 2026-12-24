@@ -9,3 +9,5 @@ DerivedData/
 .DS_Store
 *.log
 app/Frameworks/
+app/.product/
+app/.build.log
