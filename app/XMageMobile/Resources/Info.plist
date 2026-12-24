@@ -28,6 +28,7 @@
 	<key>UIAppFonts</key>
 	<array>
 		<string>Planewalker-Bold.otf</string>
+		<string>Skranji-Bold.ttf</string>
 	</array>
 </dict>
 </plist>

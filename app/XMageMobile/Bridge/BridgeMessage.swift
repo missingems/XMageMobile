@@ -3,7 +3,7 @@ import Foundation
 nonisolated enum BridgeMessage: Sendable {
     case hello(xmageVersion: String, defaultServer: String, defaultPort: Int)
     case decks([String])
-    case status(state: String, message: String, username: String?, allowsComputer: Bool?, deckTypes: [String])
+    case status(state: String, message: String, username: String?, allowsComputer: Bool?, deckTypes: [String], gameTypes: [GameType])
     case tables([OnlineTable], rating: Int?)
     case tableWaiting(OnlineTable, isOwner: Bool)
     case tableClosed(String)
@@ -21,6 +21,8 @@ nonisolated enum BridgeMessage: Sendable {
     case sideboardDone(automatic: Bool)
     case sideboardRejected(String)
     case matchEnded(String)
+    case chat(ChatMessage)
+    case deckProblems([DeckProblem])
     case unknown(String)
 }
 
@@ -29,7 +31,7 @@ extension BridgeMessage: Decodable {
         case type, xmageVersion, defaultServer, defaultPort, names, state, message, username
         case deck, opponentDeck, gameId, playerId, prompt, text, won, gameInfo, matchInfo
         case allowsComputer, deckTypes, tables, table, isOwner, rating
-        case seconds, main, sideboard, automatic
+        case seconds, main, sideboard, automatic, gameTypes, problems
     }
 
     init(from decoder: Decoder) throws {
@@ -51,7 +53,8 @@ extension BridgeMessage: Decodable {
                 message: try text(.message),
                 username: try c.decodeIfPresent(String.self, forKey: .username),
                 allowsComputer: try c.decodeIfPresent(Bool.self, forKey: .allowsComputer),
-                deckTypes: try c.decodeIfPresent([String].self, forKey: .deckTypes) ?? [])
+                deckTypes: try c.decodeIfPresent([String].self, forKey: .deckTypes) ?? [],
+                gameTypes: try c.decodeIfPresent([GameType].self, forKey: .gameTypes) ?? [])
         case "tables":
             self = .tables(
                 try c.decodeIfPresent([OnlineTable].self, forKey: .tables) ?? [],
@@ -92,6 +95,10 @@ extension BridgeMessage: Decodable {
             self = .sideboardRejected(try text(.text))
         case "matchEnded":
             self = .matchEnded(try text(.text))
+        case "chat":
+            self = .chat(try ChatMessage(from: decoder))
+        case "deckProblems":
+            self = .deckProblems(try c.decodeIfPresent([DeckProblem].self, forKey: .problems) ?? [])
         default:
             self = .unknown(type)
         }

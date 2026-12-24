@@ -22,6 +22,21 @@ final class GameStore {
     private(set) var allowsComputer = true
     private(set) var deckTypes: [String] = []
     private(set) var isOnlineMatch = false
+    private(set) var gameTypes: [GameType] = [.duel]
+    private(set) var isReconnecting = false
+    private(set) var lobbyChat: [ChatMessage] = []
+    private(set) var tableChat: [ChatMessage] = []
+    private(set) var gameChat: [ChatMessage] = []
+    private(set) var latestTalk: ChatMessage?
+    private(set) var deckProblems: [DeckProblem] = []
+    private(set) var mutedPlayers: Set<String> = []
+    var stops: TurnStops = .standard {
+        didSet {
+            guard stops != oldValue else { return }
+            send(.setStops(stops))
+        }
+    }
+    @ObservationIgnored var onEvent: ((StoreEvent) -> Void)?
     var result: GameResult?
     private(set) var sideboarding: SideboardSession?
     private(set) var isSubmittingDeck = false
@@ -54,9 +69,9 @@ final class GameStore {
     private var bannerTask: Task<Void, Never>?
     private var outgoing: Task<Void, Never>?
     private var pendingLogin: ServerSettings?
-    private var lastDecks: (deck: String?, opponent: String?)?
+    private var lastComputerGame: ComputerGameSetup?
 
-    var isInGame: Bool { game != nil || phase == .playing || (phase == .startingGame && lastDecks != nil) }
+    var isInGame: Bool { game != nil || phase == .playing || (phase == .startingGame && lastComputerGame != nil) }
 
     func connect(_ settings: ServerSettings) {
         disconnect()
@@ -95,23 +110,47 @@ final class GameStore {
         phase = .idle
     }
 
-    func startGame(deck: String?, opponentDeck: String?) {
+    func startGame(_ setup: ComputerGameSetup) {
         leaveTable()
         isOnlineMatch = false
-        lastDecks = (deck, opponentDeck)
+        lastComputerGame = setup
         resetGame()
         phase = .startingGame
-        send(.startAIGame(deck: deck, opponentDeck: opponentDeck))
+        send(.startAIGame(setup))
     }
 
     func rematch() {
-        startGame(deck: lastDecks?.deck, opponentDeck: lastDecks?.opponent)
+        startGame(lastComputerGame ?? ComputerGameSetup())
+    }
+
+    func reconnect() {
+        guard connection != nil, phase.isConnected else { return }
+        isReconnecting = true
+        send(.reconnect)
+    }
+
+    func say(_ text: String, in channel: ChatChannel) {
+        let trimmed = text.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !trimmed.isEmpty else { return }
+        send(.chatSend(channel, text: trimmed))
+    }
+
+    func watchLobbyChat(_ on: Bool) {
+        send(.chatWatch(.lobby, on: on))
+    }
+
+    func setMuted(_ player: String, _ muted: Bool) {
+        if muted { mutedPlayers.insert(player) } else { mutedPlayers.remove(player) }
+    }
+
+    func dismissDeckProblems() {
+        deckProblems = []
     }
 
     func leaveGame() {
         send(.leaveGame)
         resetGame()
-        lastDecks = nil
+        lastComputerGame = nil
         isOnlineMatch = false
         phase = connection == nil ? .idle : .lobby
         if connection != nil {
@@ -119,10 +158,11 @@ final class GameStore {
         }
     }
 
-    func createTable(deck: String?, format: String?, name: String?, password: String?, bestOf: Int = 1, rated: Bool = false) {
+    func createTable(_ setup: TableSetup) {
         guard phase == .lobby else { return }
         isSeating = true
-        send(.createTable(deck: deck, deckType: format, name: name, password: password, bestOf: bestOf, rated: rated))
+        tableChat = []
+        send(.createTable(setup))
     }
 
     func submitSideboard(main: [DeckCard], sideboard: [DeckCard]) {
@@ -132,9 +172,10 @@ final class GameStore {
         send(.submitDeck(main: main, sideboard: sideboard))
     }
 
-    func joinTable(_ table: OnlineTable, deck: String?, password: String?) {
+    func joinTable(_ table: OnlineTable, deck: DeckChoice, password: String?) {
         guard phase == .lobby else { return }
         isSeating = true
+        tableChat = []
         send(.joinTable(id: table.id, deck: deck, password: password))
     }
 
@@ -248,6 +289,8 @@ final class GameStore {
         presentedPrompt = nil
         waitingText = nil
         log = []
+        gameChat = []
+        latestTalk = nil
         result = nil
         matchup = nil
         clearBetweenGames()
@@ -273,6 +316,10 @@ final class GameStore {
         isOnlineMatch = false
         allowsComputer = true
         deckTypes = []
+        gameTypes = [.duel]
+        lobbyChat = []
+        tableChat = []
+        isReconnecting = false
     }
 
     private func handle(_ event: BridgeEvent) {
@@ -300,17 +347,27 @@ final class GameStore {
             }
         case let .decks(names):
             decks = names
-        case let .status(state, text, name, computer, types):
+        case let .status(state, text, name, computer, types, games):
             switch state {
             case "connected":
                 username = name
                 allowsComputer = computer ?? true
                 deckTypes = types
-                phase = .lobby
-                send(.watchTables(true))
+                if !games.isEmpty { gameTypes = games }
+                if isReconnecting {
+                    isReconnecting = false
+                } else {
+                    phase = .lobby
+                    send(.watchTables(true))
+                }
+                send(.setStops(stops))
+            case "reconnecting":
+                isReconnecting = true
             case "error":
+                isReconnecting = false
                 phase = .failed(text)
             case "disconnected" where phase.isConnected:
+                isReconnecting = false
                 phase = .failed(text)
             default:
                 break
@@ -328,7 +385,9 @@ final class GameStore {
                 send(.watchTables(false))
             }
             clearBetweenGames()
+            gameChat = []
             phase = .playing
+            onEvent?(.gameStarted)
         case let .tables(list, myRating):
             tables = list
             rating = myRating ?? rating
@@ -352,6 +411,7 @@ final class GameStore {
             prompt = next
             waitingText = nil
             presentedPrompt = next.needsSheet ? next : nil
+            onEvent?(.prompt(next))
         case let .waiting(text):
             waitingText = text.isEmpty ? nil : text
         case let .log(line):
@@ -412,9 +472,31 @@ final class GameStore {
         case let .matchEnded(text):
             clearBetweenGames()
             result = GameResult(won: true, summary: text)
+        case let .chat(line):
+            receive(line)
+        case let .deckProblems(problems):
+            deckProblems = problems
+            isSeating = false
         case .unknown:
             break
         }
+    }
+
+    private func receive(_ line: ChatMessage) {
+        guard !mutedPlayers.contains(line.user) else { return }
+        switch line.channel {
+        case .lobby: Self.append(line, to: &lobbyChat)
+        case .table: Self.append(line, to: &tableChat)
+        case .game: Self.append(line, to: &gameChat)
+        }
+        guard !line.isSystem else { return }
+        if line.channel != .lobby { latestTalk = line }
+        onEvent?(.talk(line))
+    }
+
+    private static func append(_ line: ChatMessage, to chat: inout [ChatMessage]) {
+        chat.append(line)
+        if chat.count > 300 { chat.removeFirst(chat.count - 300) }
     }
 
     private func holdResultForSideboarding(_ ended: GameResult) {

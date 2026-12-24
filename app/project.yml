@@ -53,6 +53,7 @@ targets:
       properties:
         UIAppFonts:
           - Planewalker-Bold.otf
+          - Skranji-Bold.ttf
         NSAppTransportSecurity:
           NSAllowsLocalNetworking: true
           NSAllowsArbitraryLoads: true

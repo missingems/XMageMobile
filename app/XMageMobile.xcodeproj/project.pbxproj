@@ -8,6 +8,7 @@
 
 /* Begin PBXBuildFile section */
 		00EE1589192ABAE1978F752D /* ConnectionPhase.swift in Sources */ = {isa = PBXBuildFile; fileRef = B32157DC6F5EA7D311D31784 /* ConnectionPhase.swift */; };
+		01EF69F451C220F79F304DA7 /* GamePanel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1AFC964A7D348E80F3B8FB77 /* GamePanel.swift */; };
 		038A313F1405278CEDB68129 /* SideboardCardRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2D05004A02A8AEFF81464E0 /* SideboardCardRow.swift */; };
 		06468995C9FF64126C6A8DC3 /* ZoneRequest.swift in Sources */ = {isa = PBXBuildFile; fileRef = F5617C1664B821913AF0B3BE /* ZoneRequest.swift */; };
 		07D00D7B427B4F43E362A420 /* ManaPoolChips.swift in Sources */ = {isa = PBXBuildFile; fileRef = 939CCB7251ADB3E8F697EB3E /* ManaPoolChips.swift */; };
@@ -27,29 +28,41 @@
 		1F609CD25E85FCBD784BE80A /* Font+Planewalker.swift in Sources */ = {isa = PBXBuildFile; fileRef = DB21DE59E7DCB8458D89823B /* Font+Planewalker.swift */; };
 		2027C9DEFEA15A30FA7EED52 /* CardBack.swift in Sources */ = {isa = PBXBuildFile; fileRef = 59E2131D1279EDF1D081D1F3 /* CardBack.swift */; };
 		222ED943DCD66C7FA5B034F7 /* GameResult.swift in Sources */ = {isa = PBXBuildFile; fileRef = 96F38003C66E9F11F4BEA021 /* GameResult.swift */; };
+		2278EFFB5373FDC255163B06 /* TurnStops.swift in Sources */ = {isa = PBXBuildFile; fileRef = BCFE3DD6C5DB1290A59370BF /* TurnStops.swift */; };
 		27A352A53610EE7020003674 /* ActionCluster.swift in Sources */ = {isa = PBXBuildFile; fileRef = E152D56A3E0215898601AE51 /* ActionCluster.swift */; };
 		2E7EF824499724CD8CB344C0 /* TargetCardsPicker.swift in Sources */ = {isa = PBXBuildFile; fileRef = B92529CA40A43FBC4330457B /* TargetCardsPicker.swift */; };
+		38384DEF73AC45B1F154526E /* Skranji-Bold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = DF682CF471ECB92589131589 /* Skranji-Bold.ttf */; };
 		3C7459756A961B5062863537 /* SampleGame.swift in Sources */ = {isa = PBXBuildFile; fileRef = 752D453E2A53626FDE0AD52D /* SampleGame.swift */; };
 		4068C2DC492F47F9990DCA0E /* Planewalker-OFL.txt in Resources */ = {isa = PBXBuildFile; fileRef = A9FBC329AA7DD43ED941CAF8 /* Planewalker-OFL.txt */; };
+		4236AC13EDECBBAABCD27B9B /* GameButtonRole.swift in Sources */ = {isa = PBXBuildFile; fileRef = FE06D9E8221CE62B94A760E9 /* GameButtonRole.swift */; };
 		42B0E701AF8B79F726A9DBC7 /* ManaPool.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3C3C0497EDE649F4ECF7915F /* ManaPool.swift */; };
+		449B0DE88EB4897BE30B9134 /* Commander.swift in Sources */ = {isa = PBXBuildFile; fileRef = D954AE79B292C028952464F0 /* Commander.swift */; };
 		4730E0EAAA20345781962322 /* OnlineTable.swift in Sources */ = {isa = PBXBuildFile; fileRef = BBA6BE69D9BA5D4924CFE6E0 /* OnlineTable.swift */; };
 		4C0C424CB5C4C76572EFDE05 /* PermanentRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6C50657BFC044BF3E68B6161 /* PermanentRow.swift */; };
 		4CA9A19E39FE1161801E06D8 /* libc++.tbd in Frameworks */ = {isa = PBXBuildFile; fileRef = 4DAF016DBD0155A7883271FB /* libc++.tbd */; };
+		5237C9C754929FE7672BD6FF /* Haptics.swift in Sources */ = {isa = PBXBuildFile; fileRef = 62A17168000902885ADB33F5 /* Haptics.swift */; };
+		54EA3AF9D74C496B9E3C9532 /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 790F78FD1FAD6048F871599D /* Theme.swift */; };
 		55EA4AA749E4F267E9231816 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 879EBB04312FB15840878834 /* Assets.xcassets */; };
+		581E8337D474894FE00CCB18 /* DeckChoice.swift in Sources */ = {isa = PBXBuildFile; fileRef = 56AF62197AFF71F542E3BD38 /* DeckChoice.swift */; };
+		598755961EBAB9959A3BE0B5 /* GameButtonStyle.swift in Sources */ = {isa = PBXBuildFile; fileRef = D9A68592E83E9F9A5424A436 /* GameButtonStyle.swift */; };
 		5ADD4D6A21EAF6BDF6FCFB7B /* PermanentStack.swift in Sources */ = {isa = PBXBuildFile; fileRef = 24CE16A246F4351E2E54BD73 /* PermanentStack.swift */; };
 		5AEA9BB679212F0F27F601D2 /* StackColumn.swift in Sources */ = {isa = PBXBuildFile; fileRef = AFB01B5878A4F9C482974A44 /* StackColumn.swift */; };
 		5E5BB0AE456AEAF742405D25 /* PromptChoice.swift in Sources */ = {isa = PBXBuildFile; fileRef = B2DEBDBBFEA7C35B03D73A83 /* PromptChoice.swift */; };
 		6013748FECC9B6BE697FD54B /* libz.tbd in Frameworks */ = {isa = PBXBuildFile; fileRef = ACBC71A0E2BBF04155E157BC /* libz.tbd */; };
 		6034BEBDB885B4E6DE27921E /* Playmat.swift in Sources */ = {isa = PBXBuildFile; fileRef = 42C9165B350CD8679EC17081 /* Playmat.swift */; };
 		60D5B77B5836D0B870F99A34 /* EmbeddedBridgeError.swift in Sources */ = {isa = PBXBuildFile; fileRef = D5C12599D956360F50949892 /* EmbeddedBridgeError.swift */; };
+		60D6F4130CDF95F1958C8DF1 /* ChatMessage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 361339F938180FF6A52F6B8D /* ChatMessage.swift */; };
 		63208A8B96F9CE5C0E95DC1B /* ZonePiles.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC2CE99CCD18A29E99BD270E /* ZonePiles.swift */; };
 		63E495D158807CB5F0510505 /* AmountRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = C4AD683DFE9D2DEEDA8CF81A /* AmountRow.swift */; };
 		65AEF9A965DA6A33E6709368 /* GameOverView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3793353D661D0E199CFCBF93 /* GameOverView.swift */; };
 		67B44B06A87607B612644154 /* CardArt.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2DA2EB5565C45AEDB47F2FDD /* CardArt.swift */; };
 		6831CB245C7F6394D78A2466 /* BridgeMessage.swift in Sources */ = {isa = PBXBuildFile; fileRef = D74328BE36942C95DD2C1019 /* BridgeMessage.swift */; };
+		6A3113AB03CB97EED5790268 /* TableSetup.swift in Sources */ = {isa = PBXBuildFile; fileRef = D0B968E48A6C01AD9CC38B6B /* TableSetup.swift */; };
 		6D05FDA85200502BD6B9CD24 /* CardFace.swift in Sources */ = {isa = PBXBuildFile; fileRef = E0BCF3466840EB78329739B8 /* CardFace.swift */; };
 		6EE4982BDBDCD6F4781317C7 /* LobbyView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6B99105FDFAC8D89F3C1C0C4 /* LobbyView.swift */; };
 		6F901D64B83E46A16EC99C57 /* BridgeTransport.swift in Sources */ = {isa = PBXBuildFile; fileRef = 764D8F6C1CAFA0CCA67592C3 /* BridgeTransport.swift */; };
+		714AEE20B11E91A2FBD800C3 /* CommanderDamage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6C21AA87C7610D5B8C533365 /* CommanderDamage.swift */; };
+		71D61564786822F5DBCC54EC /* GameType.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8DDB5E27360D9518A3BB4961 /* GameType.swift */; };
 		725B9CABAA5D53125D00F98C /* PhaseRail.swift in Sources */ = {isa = PBXBuildFile; fileRef = E52FA40E8A10CC2E8DEA7A03 /* PhaseRail.swift */; };
 		76258A3542D2300102EB891C /* LandGroup.swift in Sources */ = {isa = PBXBuildFile; fileRef = C91C3028AFB2FE911600E64F /* LandGroup.swift */; };
 		763C675E4B29C0C8DE5A220E /* CardCrop.swift in Sources */ = {isa = PBXBuildFile; fileRef = F038A7156A05829EC6E1EC51 /* CardCrop.swift */; };
@@ -62,6 +75,7 @@
 		878C39B5DCBCD80137A71D4B /* CombatRole.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00B490B75E3CA22749C31CF /* CombatRole.swift */; };
 		87AD48832CDED98A99B71917 /* OpponentHandFan.swift in Sources */ = {isa = PBXBuildFile; fileRef = D285091AA6FA06F4405814A2 /* OpponentHandFan.swift */; };
 		8D0AF6953C8898AC634177ED /* ServerSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC97C2D61956DAF96F2298C6 /* ServerSettings.swift */; };
+		8DAB789D32E4FE9612E9A2A6 /* Sound.swift in Sources */ = {isa = PBXBuildFile; fileRef = EA1479E65F5675A5980E78AB /* Sound.swift */; };
 		8E1323B8F6BEA82153C43662 /* PhaseTracker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6F996C1A83CD8BC59C1511CD /* PhaseTracker.swift */; };
 		8E62E0A66B3E01C91C62D888 /* XMageMobileApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 761161383D77D8DA91A3A900 /* XMageMobileApp.swift */; };
 		905EA01315890B57165A504C /* DeckCardImage.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE167157E8E87CBCE3BB8C8E /* DeckCardImage.swift */; };
@@ -76,11 +90,15 @@
 		9F80B0E1E0FAF468E70DCD39 /* TableMenu.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8537E9FE7F943EAA61D17F31 /* TableMenu.swift */; };
 		A11484812B256E8B59CAD55B /* Counter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9B4C20B8829D5A5EA76F9716 /* Counter.swift */; };
 		A122ED7B0082634E217424E5 /* CardImageVariant.swift in Sources */ = {isa = PBXBuildFile; fileRef = 13FEB27D252E4427E245D204 /* CardImageVariant.swift */; };
+		A2C405356C44C6DE30D19FE4 /* Skranji-OFL.txt in Resources */ = {isa = PBXBuildFile; fileRef = 8DBC3387FB2E2BB6C4A077CC /* Skranji-OFL.txt */; };
 		A9E3285F494800E740CA4554 /* Player.swift in Sources */ = {isa = PBXBuildFile; fileRef = 42AA013C6206181FFE98FCBF /* Player.swift */; };
 		AA25DE59CE2759008CA7DC4A /* GameLogView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 47312F21C0094526239CD5FB /* GameLogView.swift */; };
 		AA4EE3EFED22AC7A4213569D /* PlayerAction.swift in Sources */ = {isa = PBXBuildFile; fileRef = 94CEFDF4D4FF188143652551 /* PlayerAction.swift */; };
+		ACEAF8A0F80AF69DE2B5C9B3 /* SoundBox.swift in Sources */ = {isa = PBXBuildFile; fileRef = 24F3C44EDCFDF014391AC3FF /* SoundBox.swift */; };
+		AEB7520D236DBD9B9DE90CD0 /* Font+Tabletop.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1999920482FE0A7D0F61DBE6 /* Font+Tabletop.swift */; };
 		B15824136E71784482B7853C /* BridgeConnection.swift in Sources */ = {isa = PBXBuildFile; fileRef = FF3A6120ECFA19D5FE14C9E6 /* BridgeConnection.swift */; };
 		B55692C89C659B10E02C235D /* OnlineTableRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 110502E26BF42AB584F25E80 /* OnlineTableRow.swift */; };
+		B690CEC438AE09C688FC19AF /* StoreEvent.swift in Sources */ = {isa = PBXBuildFile; fileRef = 11CD97C55B06A503EE04066F /* StoreEvent.swift */; };
 		B994CB39C5F43399CFB7B78A /* CardBadges.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6A590412EEC31D6C39493F18 /* CardBadges.swift */; };
 		BAAAF229E7212B188A1CA445 /* HandFan.swift in Sources */ = {isa = PBXBuildFile; fileRef = 06EAF8A4E6619113FA3D14A4 /* HandFan.swift */; };
 		BCC2228549E302A4FDA9AEA8 /* Planewalker-Bold.otf in Resources */ = {isa = PBXBuildFile; fileRef = C05A6471D69D1111EFB4B26B /* Planewalker-Bold.otf */; };
@@ -94,7 +112,10 @@
 		C9BC3F02708B09F86176EE63 /* NextGameWaitView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E56DE0A494EBA46812BA8FD8 /* NextGameWaitView.swift */; };
 		CF9AA7EC659C1BFB01777E93 /* TableAnchorKey.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA99F65CE25C2456DD406BA0 /* TableAnchorKey.swift */; };
 		D0A3A449202A6A21F2772919 /* GameStep.swift in Sources */ = {isa = PBXBuildFile; fileRef = EA9F3457BF8B7788DBBC5E07 /* GameStep.swift */; };
+		D2422D5B95118E297E731F92 /* TableArt.swift in Sources */ = {isa = PBXBuildFile; fileRef = A697F1FA60E6CEABF2A0F3E6 /* TableArt.swift */; };
 		D5D1E323FA2C4FE7CC3BB0A6 /* ChamferedPlate.swift in Sources */ = {isa = PBXBuildFile; fileRef = BF9F1DAE28BBD627050D6916 /* ChamferedPlate.swift */; };
+		DC4F10D2E20501F3FFCEAD0A /* ChatChannel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9068A157DDC648AC426FCF77 /* ChatChannel.swift */; };
+		DE47727FD16809BC30A1AF65 /* ComputerGameSetup.swift in Sources */ = {isa = PBXBuildFile; fileRef = C25F22801693251959624ABF /* ComputerGameSetup.swift */; };
 		DF2340E186A1851E013B3F94 /* DeckEntry.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0D1A56242445FDCFD329DD14 /* DeckEntry.swift */; };
 		DF93CE9D13FF2810FACBC992 /* CombatGroup.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A0FC47264DA5343332336E2 /* CombatGroup.swift */; };
 		E6E2160308F93094307B16E8 /* LogLine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 736D826C956FBB7F61F75CDA /* LogLine.swift */; };
@@ -103,6 +124,7 @@
 		EB39F93CE40740B867C7151E /* BridgeRequest.swift in Sources */ = {isa = PBXBuildFile; fileRef = E483CA531D5B6A53826141C2 /* BridgeRequest.swift */; };
 		ED5DCB8F5E4A97194CA27533 /* BridgeEvent.swift in Sources */ = {isa = PBXBuildFile; fileRef = 34639339F69FB10E705EC0AC /* BridgeEvent.swift */; };
 		ED8FE5D9C84CCE6A9D8D5F5D /* TableMetrics.swift in Sources */ = {isa = PBXBuildFile; fileRef = D92885F9BD1628423A2A9E1B /* TableMetrics.swift */; };
+		EE44BEB3F154DB4900A74405 /* DeckProblem.swift in Sources */ = {isa = PBXBuildFile; fileRef = 994DC5A5360A4AAEAB6AEFE4 /* DeckProblem.swift */; };
 		EF4F275B27716594D14714E6 /* Keyword.swift in Sources */ = {isa = PBXBuildFile; fileRef = 77890228BE94711B228C69D9 /* Keyword.swift */; };
 		F279D775DA1B295C97FE2A3C /* WaitingRoomSection.swift in Sources */ = {isa = PBXBuildFile; fileRef = CF77A4D3FC406B233DB1723F /* WaitingRoomSection.swift */; };
 		F49A83C0A40269495265DFE3 /* DeckPickerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0D4A52C036284D2D24B4E00E /* DeckPickerView.swift */; };
@@ -118,16 +140,21 @@
 		0D1A56242445FDCFD329DD14 /* DeckEntry.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeckEntry.swift; sourceTree = "<group>"; };
 		0D4A52C036284D2D24B4E00E /* DeckPickerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeckPickerView.swift; sourceTree = "<group>"; };
 		110502E26BF42AB584F25E80 /* OnlineTableRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnlineTableRow.swift; sourceTree = "<group>"; };
+		11CD97C55B06A503EE04066F /* StoreEvent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StoreEvent.swift; sourceTree = "<group>"; };
 		135C248BDEBD1ECCB2C5B4CD /* MultiAmountPicker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MultiAmountPicker.swift; sourceTree = "<group>"; };
 		13FEB27D252E4427E245D204 /* CardImageVariant.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CardImageVariant.swift; sourceTree = "<group>"; };
 		187437E6A6C4F9B571A55E2E /* ManaCostView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ManaCostView.swift; sourceTree = "<group>"; };
+		1999920482FE0A7D0F61DBE6 /* Font+Tabletop.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Font+Tabletop.swift"; sourceTree = "<group>"; };
+		1AFC964A7D348E80F3B8FB77 /* GamePanel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GamePanel.swift; sourceTree = "<group>"; };
 		22CBDAA60511A31FFA2191A3 /* CFNetwork.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CFNetwork.framework; path = System/Library/Frameworks/CFNetwork.framework; sourceTree = SDKROOT; };
 		24CE16A246F4351E2E54BD73 /* PermanentStack.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PermanentStack.swift; sourceTree = "<group>"; };
+		24F3C44EDCFDF014391AC3FF /* SoundBox.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SoundBox.swift; sourceTree = "<group>"; };
 		269D11998720392E7E62335F /* EmbeddedBridge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EmbeddedBridge.swift; sourceTree = "<group>"; };
 		2A0FC47264DA5343332336E2 /* CombatGroup.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CombatGroup.swift; sourceTree = "<group>"; };
 		2DA2EB5565C45AEDB47F2FDD /* CardArt.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CardArt.swift; sourceTree = "<group>"; };
 		33894AF7870628B1066BD7A7 /* sample-decks */ = {isa = PBXFileReference; lastKnownFileType = folder; name = "sample-decks"; path = "../vendor/xmage/xmage/mage-client/sample-decks"; sourceTree = SOURCE_ROOT; };
 		34639339F69FB10E705EC0AC /* BridgeEvent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BridgeEvent.swift; sourceTree = "<group>"; };
+		361339F938180FF6A52F6B8D /* ChatMessage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChatMessage.swift; sourceTree = "<group>"; };
 		3793353D661D0E199CFCBF93 /* GameOverView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameOverView.swift; sourceTree = "<group>"; };
 		39B16B6B2A989227AD814722 /* CommandObject.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CommandObject.swift; sourceTree = "<group>"; };
 		3B6F76872C359C17B76B9FFC /* RevealedGroup.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RevealedGroup.swift; sourceTree = "<group>"; };
@@ -141,15 +168,18 @@
 		4A6FE27F90A642D64591B048 /* DeckCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeckCard.swift; sourceTree = "<group>"; };
 		4DAF016DBD0155A7883271FB /* libc++.tbd */ = {isa = PBXFileReference; lastKnownFileType = "sourcecode.text-based-dylib-definition"; name = "libc++.tbd"; path = "usr/lib/libc++.tbd"; sourceTree = SDKROOT; };
 		56077ECAB886B457E3E44BB8 /* decks */ = {isa = PBXFileReference; lastKnownFileType = folder; name = decks; path = ../decks; sourceTree = SOURCE_ROOT; };
+		56AF62197AFF71F542E3BD38 /* DeckChoice.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeckChoice.swift; sourceTree = "<group>"; };
 		586F398A4A0508D82B6A106F /* GameScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameScreen.swift; sourceTree = "<group>"; };
 		59E2131D1279EDF1D081D1F3 /* CardBack.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CardBack.swift; sourceTree = "<group>"; };
 		5B7A10A6925493CA42F186D5 /* CardImageLoader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CardImageLoader.swift; sourceTree = "<group>"; };
 		6100DF8210D0E76CB8E4AE4B /* ManaSymbol.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ManaSymbol.swift; sourceTree = "<group>"; };
 		6276BBEC1B312B92678B4C02 /* MatchSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MatchSheet.swift; sourceTree = "<group>"; };
+		62A17168000902885ADB33F5 /* Haptics.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Haptics.swift; sourceTree = "<group>"; };
 		62E91FFBD30AF897F6E5E7A4 /* TableLines.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TableLines.swift; sourceTree = "<group>"; };
 		6A590412EEC31D6C39493F18 /* CardBadges.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CardBadges.swift; sourceTree = "<group>"; };
 		6A83052D434C1EA8E2EFA24E /* XMageMobile.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = XMageMobile.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		6B99105FDFAC8D89F3C1C0C4 /* LobbyView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LobbyView.swift; sourceTree = "<group>"; };
+		6C21AA87C7610D5B8C533365 /* CommanderDamage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CommanderDamage.swift; sourceTree = "<group>"; };
 		6C50657BFC044BF3E68B6161 /* PermanentRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PermanentRow.swift; sourceTree = "<group>"; };
 		6D85F16B06427813749A4384 /* OnlineTablesSection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnlineTablesSection.swift; sourceTree = "<group>"; };
 		6F996C1A83CD8BC59C1511CD /* PhaseTracker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhaseTracker.swift; sourceTree = "<group>"; };
@@ -161,18 +191,24 @@
 		764D8F6C1CAFA0CCA67592C3 /* BridgeTransport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BridgeTransport.swift; sourceTree = "<group>"; };
 		767D91350D447D72C1E8A148 /* PromptSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PromptSheet.swift; sourceTree = "<group>"; };
 		77890228BE94711B228C69D9 /* Keyword.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Keyword.swift; sourceTree = "<group>"; };
+		790F78FD1FAD6048F871599D /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
 		8537E9FE7F943EAA61D17F31 /* TableMenu.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TableMenu.swift; sourceTree = "<group>"; };
 		879EBB04312FB15840878834 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		8A05B52DADB05AE1F25D2255 /* CardFrameStyle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CardFrameStyle.swift; sourceTree = "<group>"; };
 		8CF3DB91B791F50FA48CF7C7 /* SideboardSession.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SideboardSession.swift; sourceTree = "<group>"; };
+		8DBC3387FB2E2BB6C4A077CC /* Skranji-OFL.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = "Skranji-OFL.txt"; sourceTree = "<group>"; };
+		8DDB5E27360D9518A3BB4961 /* GameType.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameType.swift; sourceTree = "<group>"; };
+		9068A157DDC648AC426FCF77 /* ChatChannel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChatChannel.swift; sourceTree = "<group>"; };
 		932995FA53A18CFF96ECF67B /* GameStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameStore.swift; sourceTree = "<group>"; };
 		939CCB7251ADB3E8F697EB3E /* ManaPoolChips.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ManaPoolChips.swift; sourceTree = "<group>"; };
 		94CEFDF4D4FF188143652551 /* PlayerAction.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlayerAction.swift; sourceTree = "<group>"; };
 		96F38003C66E9F11F4BEA021 /* GameResult.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameResult.swift; sourceTree = "<group>"; };
 		97CEC8EAA74D1F7291CC8F28 /* PlayerAvatar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlayerAvatar.swift; sourceTree = "<group>"; };
+		994DC5A5360A4AAEAB6AEFE4 /* DeckProblem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeckProblem.swift; sourceTree = "<group>"; };
 		9B4C20B8829D5A5EA76F9716 /* Counter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Counter.swift; sourceTree = "<group>"; };
 		9D600C0F80644B4EA4F02982 /* OnlineSeat.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnlineSeat.swift; sourceTree = "<group>"; };
 		A2D05004A02A8AEFF81464E0 /* SideboardCardRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SideboardCardRow.swift; sourceTree = "<group>"; };
+		A697F1FA60E6CEABF2A0F3E6 /* TableArt.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TableArt.swift; sourceTree = "<group>"; };
 		A9FBC329AA7DD43ED941CAF8 /* Planewalker-OFL.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = "Planewalker-OFL.txt"; sourceTree = "<group>"; };
 		ACBC71A0E2BBF04155E157BC /* libz.tbd */ = {isa = PBXFileReference; lastKnownFileType = "sourcecode.text-based-dylib-definition"; name = libz.tbd; path = usr/lib/libz.tbd; sourceTree = SDKROOT; };
 		AFB01B5878A4F9C482974A44 /* StackColumn.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StackColumn.swift; sourceTree = "<group>"; };
@@ -182,23 +218,29 @@
 		BA99F65CE25C2456DD406BA0 /* TableAnchorKey.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TableAnchorKey.swift; sourceTree = "<group>"; };
 		BBA6BE69D9BA5D4924CFE6E0 /* OnlineTable.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnlineTable.swift; sourceTree = "<group>"; };
 		BCD3DB2A3F45A723364132DF /* XMageBridge.xcframework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcframework; name = XMageBridge.xcframework; path = Frameworks/XMageBridge.xcframework; sourceTree = "<group>"; };
+		BCFE3DD6C5DB1290A59370BF /* TurnStops.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TurnStops.swift; sourceTree = "<group>"; };
 		BE399D9D537A51EFE99B601D /* CardDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CardDetailView.swift; sourceTree = "<group>"; };
 		BF9F1DAE28BBD627050D6916 /* ChamferedPlate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChamferedPlate.swift; sourceTree = "<group>"; };
 		C05A6471D69D1111EFB4B26B /* Planewalker-Bold.otf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Planewalker-Bold.otf"; sourceTree = "<group>"; };
+		C25F22801693251959624ABF /* ComputerGameSetup.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ComputerGameSetup.swift; sourceTree = "<group>"; };
 		C4AD683DFE9D2DEEDA8CF81A /* AmountRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AmountRow.swift; sourceTree = "<group>"; };
 		C732E3E521363C5B0BAE9F21 /* Autopilot.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Autopilot.swift; sourceTree = "<group>"; };
 		C74C87B715206130A09F5BF9 /* PilePicker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PilePicker.swift; sourceTree = "<group>"; };
 		C82A1EF6EF079EDA89C90FBB /* AmountPicker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AmountPicker.swift; sourceTree = "<group>"; };
 		C91C3028AFB2FE911600E64F /* LandGroup.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LandGroup.swift; sourceTree = "<group>"; };
 		CF77A4D3FC406B233DB1723F /* WaitingRoomSection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WaitingRoomSection.swift; sourceTree = "<group>"; };
+		D0B968E48A6C01AD9CC38B6B /* TableSetup.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TableSetup.swift; sourceTree = "<group>"; };
 		D256E4566A64CEFA51553419 /* Card.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Card.swift; sourceTree = "<group>"; };
 		D285091AA6FA06F4405814A2 /* OpponentHandFan.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OpponentHandFan.swift; sourceTree = "<group>"; };
 		D43E4289C9595EE80AAF06E9 /* CoreServices.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreServices.framework; path = System/Library/Frameworks/CoreServices.framework; sourceTree = SDKROOT; };
 		D5C12599D956360F50949892 /* EmbeddedBridgeError.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EmbeddedBridgeError.swift; sourceTree = "<group>"; };
 		D74328BE36942C95DD2C1019 /* BridgeMessage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BridgeMessage.swift; sourceTree = "<group>"; };
 		D92885F9BD1628423A2A9E1B /* TableMetrics.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TableMetrics.swift; sourceTree = "<group>"; };
+		D954AE79B292C028952464F0 /* Commander.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Commander.swift; sourceTree = "<group>"; };
+		D9A68592E83E9F9A5424A436 /* GameButtonStyle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameButtonStyle.swift; sourceTree = "<group>"; };
 		DB21DE59E7DCB8458D89823B /* Font+Planewalker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Font+Planewalker.swift"; sourceTree = "<group>"; };
 		DF001532EC2DF86A1F1E1AF2 /* CardTile.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CardTile.swift; sourceTree = "<group>"; };
+		DF682CF471ECB92589131589 /* Skranji-Bold.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Skranji-Bold.ttf"; sourceTree = "<group>"; };
 		DFF87B758C6C2825DA189467 /* ChoiceList.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChoiceList.swift; sourceTree = "<group>"; };
 		E0BCF3466840EB78329739B8 /* CardFace.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CardFace.swift; sourceTree = "<group>"; };
 		E152D56A3E0215898601AE51 /* ActionCluster.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ActionCluster.swift; sourceTree = "<group>"; };
@@ -206,6 +248,7 @@
 		E483CA531D5B6A53826141C2 /* BridgeRequest.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BridgeRequest.swift; sourceTree = "<group>"; };
 		E52FA40E8A10CC2E8DEA7A03 /* PhaseRail.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhaseRail.swift; sourceTree = "<group>"; };
 		E56DE0A494EBA46812BA8FD8 /* NextGameWaitView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NextGameWaitView.swift; sourceTree = "<group>"; };
+		EA1479E65F5675A5980E78AB /* Sound.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Sound.swift; sourceTree = "<group>"; };
 		EA9F3457BF8B7788DBBC5E07 /* GameStep.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameStep.swift; sourceTree = "<group>"; };
 		EACCD7EF99E82F22B80627DE /* LifePlate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LifePlate.swift; sourceTree = "<group>"; };
 		EE167157E8E87CBCE3BB8C8E /* DeckCardImage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeckCardImage.swift; sourceTree = "<group>"; };
@@ -219,6 +262,7 @@
 		FC2CE99CCD18A29E99BD270E /* ZonePiles.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ZonePiles.swift; sourceTree = "<group>"; };
 		FC97C2D61956DAF96F2298C6 /* ServerSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ServerSettings.swift; sourceTree = "<group>"; };
 		FC9D05E9B3C3A1E33CF13E17 /* TableZone.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TableZone.swift; sourceTree = "<group>"; };
+		FE06D9E8221CE62B94A760E9 /* GameButtonRole.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameButtonRole.swift; sourceTree = "<group>"; };
 		FF3A6120ECFA19D5FE14C9E6 /* BridgeConnection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BridgeConnection.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -256,6 +300,7 @@
 				5D223C16C26860573760BEBE /* Bridge */,
 				D7AD173720E535B0114B57A5 /* Debug */,
 				275E036760A9E262B7FCDCF6 /* Features */,
+				F8C12DD499155B557B28EE65 /* Kit */,
 				4B15C8A72DDD3525266C85E3 /* Models */,
 				81DB060E4C2233ECC0BF14B4 /* Resources */,
 				85A854022E8ACBFA7FAB1E73 /* Store */,
@@ -310,12 +355,20 @@
 			children = (
 				C4AD683DFE9D2DEEDA8CF81A /* AmountRow.swift */,
 				D256E4566A64CEFA51553419 /* Card.swift */,
+				9068A157DDC648AC426FCF77 /* ChatChannel.swift */,
+				361339F938180FF6A52F6B8D /* ChatMessage.swift */,
 				2A0FC47264DA5343332336E2 /* CombatGroup.swift */,
+				D954AE79B292C028952464F0 /* Commander.swift */,
+				6C21AA87C7610D5B8C533365 /* CommanderDamage.swift */,
 				39B16B6B2A989227AD814722 /* CommandObject.swift */,
+				C25F22801693251959624ABF /* ComputerGameSetup.swift */,
 				9B4C20B8829D5A5EA76F9716 /* Counter.swift */,
 				4A6FE27F90A642D64591B048 /* DeckCard.swift */,
+				56AF62197AFF71F542E3BD38 /* DeckChoice.swift */,
+				994DC5A5360A4AAEAB6AEFE4 /* DeckProblem.swift */,
 				491E4725ED6472C2FFE5F80D /* GameState.swift */,
 				EA9F3457BF8B7788DBBC5E07 /* GameStep.swift */,
+				8DDB5E27360D9518A3BB4961 /* GameType.swift */,
 				3C3C0497EDE649F4ECF7915F /* ManaPool.swift */,
 				9D600C0F80644B4EA4F02982 /* OnlineSeat.swift */,
 				BBA6BE69D9BA5D4924CFE6E0 /* OnlineTable.swift */,
@@ -324,6 +377,8 @@
 				B2DEBDBBFEA7C35B03D73A83 /* PromptChoice.swift */,
 				3B6F76872C359C17B76B9FFC /* RevealedGroup.swift */,
 				8CF3DB91B791F50FA48CF7C7 /* SideboardSession.swift */,
+				D0B968E48A6C01AD9CC38B6B /* TableSetup.swift */,
+				BCFE3DD6C5DB1290A59370BF /* TurnStops.swift */,
 			);
 			path = Models;
 			sourceTree = "<group>";
@@ -404,6 +459,7 @@
 				932995FA53A18CFF96ECF67B /* GameStore.swift */,
 				6276BBEC1B312B92678B4C02 /* MatchSheet.swift */,
 				FC97C2D61956DAF96F2298C6 /* ServerSettings.swift */,
+				11CD97C55B06A503EE04066F /* StoreEvent.swift */,
 			);
 			path = Store;
 			sourceTree = "<group>";
@@ -443,6 +499,8 @@
 			children = (
 				C05A6471D69D1111EFB4B26B /* Planewalker-Bold.otf */,
 				A9FBC329AA7DD43ED941CAF8 /* Planewalker-OFL.txt */,
+				DF682CF471ECB92589131589 /* Skranji-Bold.ttf */,
+				8DBC3387FB2E2BB6C4A077CC /* Skranji-OFL.txt */,
 			);
 			path = Fonts;
 			sourceTree = "<group>";
@@ -502,6 +560,22 @@
 				6A83052D434C1EA8E2EFA24E /* XMageMobile.app */,
 			);
 			name = Products;
+			sourceTree = "<group>";
+		};
+		F8C12DD499155B557B28EE65 /* Kit */ = {
+			isa = PBXGroup;
+			children = (
+				1999920482FE0A7D0F61DBE6 /* Font+Tabletop.swift */,
+				FE06D9E8221CE62B94A760E9 /* GameButtonRole.swift */,
+				D9A68592E83E9F9A5424A436 /* GameButtonStyle.swift */,
+				1AFC964A7D348E80F3B8FB77 /* GamePanel.swift */,
+				62A17168000902885ADB33F5 /* Haptics.swift */,
+				EA1479E65F5675A5980E78AB /* Sound.swift */,
+				24F3C44EDCFDF014391AC3FF /* SoundBox.swift */,
+				A697F1FA60E6CEABF2A0F3E6 /* TableArt.swift */,
+				790F78FD1FAD6048F871599D /* Theme.swift */,
+			);
+			path = Kit;
 			sourceTree = "<group>";
 		};
 		F9DEF9292834F74B7ACED40A /* Cards */ = {
@@ -590,6 +664,8 @@
 				55EA4AA749E4F267E9231816 /* Assets.xcassets in Resources */,
 				BCC2228549E302A4FDA9AEA8 /* Planewalker-Bold.otf in Resources */,
 				4068C2DC492F47F9990DCA0E /* Planewalker-OFL.txt in Resources */,
+				38384DEF73AC45B1F154526E /* Skranji-Bold.ttf in Resources */,
+				A2C405356C44C6DE30D19FE4 /* Skranji-OFL.txt in Resources */,
 				995F9CF7DF850D626BE2C18B /* decks in Resources */,
 				FE0FBA438FA3792513BBF881 /* sample-decks in Resources */,
 			);
@@ -623,29 +699,42 @@
 				A122ED7B0082634E217424E5 /* CardImageVariant.swift in Sources */,
 				0ECF501931B1EB4F1F944030 /* CardTile.swift in Sources */,
 				D5D1E323FA2C4FE7CC3BB0A6 /* ChamferedPlate.swift in Sources */,
+				DC4F10D2E20501F3FFCEAD0A /* ChatChannel.swift in Sources */,
+				60D6F4130CDF95F1958C8DF1 /* ChatMessage.swift in Sources */,
 				9B86083C29757F1D74B2D9EC /* ChoiceList.swift in Sources */,
 				DF93CE9D13FF2810FACBC992 /* CombatGroup.swift in Sources */,
 				878C39B5DCBCD80137A71D4B /* CombatRole.swift in Sources */,
 				C0253C3E05E9D4A19A216293 /* CommandObject.swift in Sources */,
+				449B0DE88EB4897BE30B9134 /* Commander.swift in Sources */,
+				714AEE20B11E91A2FBD800C3 /* CommanderDamage.swift in Sources */,
+				DE47727FD16809BC30A1AF65 /* ComputerGameSetup.swift in Sources */,
 				00EE1589192ABAE1978F752D /* ConnectionPhase.swift in Sources */,
 				A11484812B256E8B59CAD55B /* Counter.swift in Sources */,
 				C6FDA6F0E3764C8F35B62D99 /* CreateTableView.swift in Sources */,
 				93CEBCE63AC7B05636C659A3 /* DeckCard.swift in Sources */,
 				905EA01315890B57165A504C /* DeckCardImage.swift in Sources */,
+				581E8337D474894FE00CCB18 /* DeckChoice.swift in Sources */,
 				DF2340E186A1851E013B3F94 /* DeckEntry.swift in Sources */,
 				F49A83C0A40269495265DFE3 /* DeckPickerView.swift in Sources */,
+				EE44BEB3F154DB4900A74405 /* DeckProblem.swift in Sources */,
 				7F5C97FD4ACA44162C75770D /* EmbeddedBridge.swift in Sources */,
 				60D5B77B5836D0B870F99A34 /* EmbeddedBridgeError.swift in Sources */,
 				12D8C2B13798D402AF81C4FC /* EmbeddedEngine.swift in Sources */,
 				1F609CD25E85FCBD784BE80A /* Font+Planewalker.swift in Sources */,
+				AEB7520D236DBD9B9DE90CD0 /* Font+Tabletop.swift in Sources */,
+				4236AC13EDECBBAABCD27B9B /* GameButtonRole.swift in Sources */,
+				598755961EBAB9959A3BE0B5 /* GameButtonStyle.swift in Sources */,
 				AA25DE59CE2759008CA7DC4A /* GameLogView.swift in Sources */,
 				65AEF9A965DA6A33E6709368 /* GameOverView.swift in Sources */,
+				01EF69F451C220F79F304DA7 /* GamePanel.swift in Sources */,
 				222ED943DCD66C7FA5B034F7 /* GameResult.swift in Sources */,
 				76A725569567DE4BA949ABD1 /* GameScreen.swift in Sources */,
 				0C4477C3244B0D778C7C51F4 /* GameState.swift in Sources */,
 				D0A3A449202A6A21F2772919 /* GameStep.swift in Sources */,
 				16E9A4BC20E356A0C35ACAC3 /* GameStore.swift in Sources */,
+				71D61564786822F5DBCC54EC /* GameType.swift in Sources */,
 				BAAAF229E7212B188A1CA445 /* HandFan.swift in Sources */,
+				5237C9C754929FE7672BD6FF /* Haptics.swift in Sources */,
 				EF4F275B27716594D14714E6 /* Keyword.swift in Sources */,
 				76258A3542D2300102EB891C /* LandGroup.swift in Sources */,
 				F999868B5ADF69096A32EEDA /* LifePlate.swift in Sources */,
@@ -684,13 +773,20 @@
 				038A313F1405278CEDB68129 /* SideboardCardRow.swift in Sources */,
 				820122A0CBCC108E182A62DF /* SideboardSession.swift in Sources */,
 				993D2FB8C3D142F68B4D3F36 /* SideboardView.swift in Sources */,
+				8DAB789D32E4FE9612E9A2A6 /* Sound.swift in Sources */,
+				ACEAF8A0F80AF69DE2B5C9B3 /* SoundBox.swift in Sources */,
 				5AEA9BB679212F0F27F601D2 /* StackColumn.swift in Sources */,
+				B690CEC438AE09C688FC19AF /* StoreEvent.swift in Sources */,
 				CF9AA7EC659C1BFB01777E93 /* TableAnchorKey.swift in Sources */,
+				D2422D5B95118E297E731F92 /* TableArt.swift in Sources */,
 				C63B0B6FCD575A7FD6B5DE25 /* TableLines.swift in Sources */,
 				9F80B0E1E0FAF468E70DCD39 /* TableMenu.swift in Sources */,
 				ED8FE5D9C84CCE6A9D8D5F5D /* TableMetrics.swift in Sources */,
+				6A3113AB03CB97EED5790268 /* TableSetup.swift in Sources */,
 				7A063209250DE99FF686B53F /* TableZone.swift in Sources */,
 				2E7EF824499724CD8CB344C0 /* TargetCardsPicker.swift in Sources */,
+				54EA3AF9D74C496B9E3C9532 /* Theme.swift in Sources */,
+				2278EFFB5373FDC255163B06 /* TurnStops.swift in Sources */,
 				F279D775DA1B295C97FE2A3C /* WaitingRoomSection.swift in Sources */,
 				8E62E0A66B3E01C91C62D888 /* XMageMobileApp.swift in Sources */,
 				63208A8B96F9CE5C0E95DC1B /* ZonePiles.swift in Sources */,

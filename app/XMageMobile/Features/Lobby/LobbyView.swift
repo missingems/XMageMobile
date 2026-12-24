@@ -52,7 +52,7 @@ struct LobbyView: View {
             .animation(.default, value: store.waitingTable?.id)
             .sheet(isPresented: $showsCreateTable) {
                 CreateTableView(formats: store.deckTypes, defaultName: "\(store.username ?? username)’s table") { format, name, password, bestOf, rated in
-                    store.createTable(deck: chosenDeck, format: format, name: name, password: password, bestOf: bestOf, rated: rated)
+                    store.createTable(TableSetup(deck: chosenDeck, deckType: format, name: name, password: password, bestOf: bestOf, rated: rated))
                 }
             }
             .alert("Table Password", isPresented: $showsPasswordPrompt, presenting: passwordTable) { table in
@@ -70,7 +70,7 @@ struct LobbyView: View {
         }
     }
 
-    private var chosenDeck: String? { deck.isEmpty ? nil : deck }
+    private var chosenDeck: DeckChoice { deck.isEmpty ? .random : .library(deck) }
 
     private func join(_ table: OnlineTable) {
         if table.passworded {
@@ -146,7 +146,7 @@ struct LobbyView: View {
                 LabeledContent("Computer’s Deck", value: label(for: opponentDeck))
             }
             Button {
-                store.startGame(deck: chosenDeck, opponentDeck: opponentDeck.isEmpty ? nil : opponentDeck)
+                store.startGame(ComputerGameSetup(deck: chosenDeck, opponentDecks: opponentDeck.isEmpty ? [] : [opponentDeck]))
             } label: {
                 HStack {
                     Spacer()

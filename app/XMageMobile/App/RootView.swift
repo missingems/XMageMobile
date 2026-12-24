@@ -68,8 +68,21 @@ struct RootView: View {
         #if DEBUG
         if await autoSeatIfRequested(defaults) { return }
         #endif
-        store.startGame(deck: defaults.string(forKey: "deck").flatMap { $0.isEmpty ? nil : $0 },
-                        opponentDeck: defaults.string(forKey: "opponentDeck").flatMap { $0.isEmpty ? nil : $0 })
+        let opponents = max(1, defaults.integer(forKey: "autoOpponents"))
+        store.startGame(ComputerGameSetup(
+            deck: deckChoice(defaults.string(forKey: "deck")),
+            gameType: gameType(defaults.string(forKey: "autoGameType"), players: opponents + 1),
+            opponents: opponents,
+            opponentDecks: defaults.string(forKey: "opponentDeck").flatMap { $0.isEmpty ? nil : Array(repeating: $0, count: opponents) } ?? []))
+    }
+
+    private func deckChoice(_ path: String?) -> DeckChoice {
+        path.flatMap { $0.isEmpty ? nil : .library($0) } ?? .random
+    }
+
+    private func gameType(_ name: String?, players: Int) -> GameType {
+        if let name, let match = store.gameTypes.first(where: { $0.name == name }) { return match }
+        return players > 2 ? .commander : .duel
     }
 
     #if DEBUG
@@ -77,19 +90,23 @@ struct RootView: View {
         let password = defaults.string(forKey: "autoTablePassword")
         switch defaults.string(forKey: "autoTable") {
         case "create":
-            store.createTable(
-                deck: defaults.string(forKey: "autoTableDeck"),
-                format: defaults.string(forKey: "autoTableFormat"),
+            let seats = max(2, defaults.integer(forKey: "autoSeats"))
+            store.createTable(TableSetup(
+                deck: deckChoice(defaults.string(forKey: "autoTableDeck")),
+                gameType: gameType(defaults.string(forKey: "autoGameType"), players: seats),
+                deckType: defaults.string(forKey: "autoTableFormat"),
                 name: defaults.string(forKey: "autoTableName"),
                 password: password,
+                seats: seats,
+                computers: defaults.integer(forKey: "autoComputers"),
                 bestOf: defaults.integer(forKey: "autoBestOf") > 1 ? 3 : 1,
-                rated: defaults.bool(forKey: "autoRated"))
+                rated: defaults.bool(forKey: "autoRated")))
             return true
         case "join":
             let owner = defaults.string(forKey: "autoJoinOwner") ?? ""
             for _ in 0..<150 {
                 if let table = store.tables.first(where: { $0.owner == owner }) {
-                    store.joinTable(table, deck: nil, password: password)
+                    store.joinTable(table, deck: deckChoice(defaults.string(forKey: "autoTableDeck")), password: password)
                     return true
                 }
                 try? await Task.sleep(for: .milliseconds(200))

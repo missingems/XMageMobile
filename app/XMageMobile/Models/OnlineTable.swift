@@ -15,8 +15,11 @@ nonisolated struct OnlineTable: Codable, Identifiable, Hashable, Sendable {
     let createdAt: Double
     let freeSeats: Int
     let seats: [OnlineSeat]
+    var commander: Bool?
 
     var format: String { Self.formatName(deckType) }
+
+    var isCommander: Bool { commander ?? gameType.localizedStandardContains("Commander") }
 
     var title: String {
         let trimmed = name.trimmingCharacters(in: .whitespacesAndNewlines)
