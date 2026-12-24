@@ -1,4 +1,4 @@
-import { player, check, done, basicAuto, PASSWORD, sleep } from "./lib.mjs";
+import { player, check, done, basicAuto, unique, PASSWORD, sleep } from "./lib.mjs";
 
 const DECKS = [
   "Commander/Commander 2013/Nature of the Beast .dck",
@@ -14,7 +14,7 @@ for (const p of players) p.send({ type: "setStops", yours: ["main1"], theirs: []
 
 check(a.status.gameTypes.some((t) => t.name === "Commander Free For All" && t.commander && t.maxPlayers >= 4), "status lists the commander game type");
 
-a.send({ type: "createTable", gameType: "Commander Free For All", seats: 4, deck: DECKS[0], name: "e2e edh", password: PASSWORD });
+a.send({ type: "createTable", gameType: "Commander Free For All", seats: 4, deck: DECKS[0], name: unique("edh"), password: PASSWORD });
 const waiting = await a.next("tableWaiting");
 check(waiting.table.commander === true && waiting.table.seats.length === 4, "waiting room has 4 seats", waiting.table.gameType);
 

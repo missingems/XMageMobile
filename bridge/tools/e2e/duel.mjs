@@ -1,4 +1,4 @@
-import { player, check, done, basicAuto, PASSWORD, sleep } from "./lib.mjs";
+import { player, check, done, basicAuto, unique, PASSWORD, sleep } from "./lib.mjs";
 
 const DECK = process.env.DECK ?? "AI/White Honor.dck";
 const a = await player("Ada");
@@ -6,7 +6,7 @@ const b = await player("Bob");
 await a.connect();
 await b.connect();
 
-a.send({ type: "createTable", deck: DECK, name: "e2e duel", password: PASSWORD });
+a.send({ type: "createTable", deck: DECK, name: unique("duel"), password: PASSWORD });
 const waiting = await a.next("tableWaiting");
 const started = [a.next("gameStarted", 60000), b.next("gameStarted", 60000)];
 b.send({ type: "joinTable", tableId: waiting.table.id, deck: DECK, password: PASSWORD });

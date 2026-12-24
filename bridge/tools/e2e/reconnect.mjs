@@ -1,11 +1,11 @@
-import { player, check, done, basicAuto, Player, PASSWORD, sleep } from "./lib.mjs";
+import { player, check, done, basicAuto, unique, Player, PASSWORD, SERVER, PORT, sleep } from "./lib.mjs";
 
 const DECK = "AI/White Honor.dck";
 let a = await player("Ada");
 const b = await player("Bob");
 await a.connect();
 await b.connect();
-a.send({ type: "createTable", deck: DECK, name: "e2e reconnect", password: PASSWORD });
+a.send({ type: "createTable", deck: DECK, name: unique("rc"), password: PASSWORD });
 const waiting = await a.next("tableWaiting");
 
 let mark = a.all.length;
@@ -49,7 +49,7 @@ async function cycle(label, trigger) {
 await cycle("reconnect message", () => a.send({ type: "reconnect" }));
 await cycle("connection lost and noticed by the bridge", () => a.send({ type: "debugDrop" }));
 await cycle("second reconnect message", () => a.send({ type: "reconnect" }));
-await cycle("connect again with the same name", () => a.send({ type: "connect", server: "127.0.0.1", port: 17171, username: a.name }));
+await cycle("connect again with the same name", () => a.send({ type: "connect", server: SERVER, port: PORT, username: a.name }));
 
 mark = a.all.length;
 const chatted = b.wait((m) => m.type === "chat" && m.channel === "game" && m.text === "back again", "chat after reconnect", 15000).then(() => true, () => false);
@@ -63,7 +63,7 @@ check(!b.all.some((m) => m.type === "gameEnd"), "game survives the app socket cl
 const again = new Player(name);
 await again.open();
 mark = 0;
-again.send({ type: "reconnect", username: name, server: "127.0.0.1", port: 17171 });
+again.send({ type: "reconnect", username: name, server: SERVER, port: PORT });
 try {
   await again.until(() => again.game && again.prompt && again.gameId, "replayed state", 20000);
   check(again.game.gameId === b.game.gameId && again.prompt.kind === "select", "new app socket gets the same game and prompt back", again.prompt.message);
