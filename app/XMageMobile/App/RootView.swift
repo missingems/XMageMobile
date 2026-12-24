@@ -2,6 +2,9 @@ import SwiftUI
 
 struct RootView: View {
     @State private var store = GameStore()
+    @State private var router = ShellRouter()
+    @State private var leftAt: Date?
+    @Environment(\.scenePhase) private var scenePhase
     #if DEBUG
     @State private var autopilot: Autopilot? = {
         let turns = UserDefaults.standard.integer(forKey: "autopilotTurns")
@@ -13,16 +16,48 @@ struct RootView: View {
         Group {
             if store.isInGame {
                 GameScreen()
+                    .overlay { PromptOverlay() }
                     .transition(.opacity)
             } else {
-                LobbyView()
+                ShellView()
                     .transition(.opacity)
             }
         }
         .animation(.easeInOut(duration: 0.25), value: store.isInGame)
         .environment(store)
+        .environment(router)
+        .preferredColorScheme(.dark)
+        .statusBarHidden()
+        .persistentSystemOverlays(.hidden)
         .task {
-            await autoStartIfRequested()
+            await launch()
+        }
+        .onChange(of: store.phase) {
+            guard !isStaged else { return }
+            ConnectionKeeper.shared.phaseChanged(store)
+        }
+        .onChange(of: scenePhase) { _, phase in
+            scene(phase)
+        }
+        .onChange(of: store.isInGame) { _, playing in
+            router.modal = nil
+            router.isChatOpen = false
+            if !playing {
+                StayAtTable.shared.release()
+                if router.screen != .online { router.home() }
+            }
+        }
+        .onChange(of: store.waitingTable?.id) { _, id in
+            if id != nil {
+                router.modal = nil
+                router.go(.online)
+            }
+        }
+        .onChange(of: TurnAlerts.shared.pendingRoute) { _, route in
+            guard route != nil else { return }
+            TurnAlerts.shared.pendingRoute = nil
+            router.isChatOpen = false
+            if !store.isInGame, !isStaged { ConnectionKeeper.shared.connectIfNeeded(store) }
         }
         #if DEBUG
         .onChange(of: store.prompt?.id) {
@@ -45,6 +80,49 @@ struct RootView: View {
         #endif
     }
 
+    private var isStaged: Bool {
+        #if DEBUG
+        UserDefaults.standard.string(forKey: "screen") != nil || UserDefaults.standard.bool(forKey: "sampleTable")
+        #else
+        false
+        #endif
+    }
+
+    private func scene(_ phase: ScenePhase) {
+        switch phase {
+        case .background:
+            leftAt = .now
+            if store.isOnlineMatch || store.waitingTable != nil {
+                StayAtTable.shared.hold()
+            }
+        case .active:
+            StayAtTable.shared.release()
+            TurnAlerts.shared.clear()
+            guard let leftAt, !isStaged else { return }
+            self.leftAt = nil
+            if store.phase.isConnected {
+                if Date.now.timeIntervalSince(leftAt) > 5 { store.reconnect() }
+            } else {
+                ConnectionKeeper.shared.connectIfNeeded(store)
+            }
+        default:
+            break
+        }
+    }
+
+    private func launch() async {
+        PlayerProfile.restoreStops(into: store)
+        TurnAlerts.shared.start()
+        TurnAlerts.shared.attach(to: store)
+        #if DEBUG
+        if let name = UserDefaults.standard.string(forKey: "screen") {
+            DebugScreens.open(name, store: store, router: router)
+            return
+        }
+        #endif
+        await autoStartIfRequested()
+    }
+
     private func autoStartIfRequested() async {
         let defaults = UserDefaults.standard
         #if DEBUG
@@ -53,7 +131,14 @@ struct RootView: View {
             return
         }
         #endif
-        guard defaults.bool(forKey: "autoStart") else { return }
+        guard defaults.bool(forKey: "autoStart") else {
+            if PlayerProfile.hasName {
+                ConnectionKeeper.shared.connectIfNeeded(store)
+            } else {
+                router.show(.welcome)
+            }
+            return
+        }
         store.connect(ServerSettings(
             bridgeHost: defaults.string(forKey: "bridgeHost") ?? "localhost",
             bridgePort: defaults.object(forKey: "bridgePort") as? Int ?? 8765,

@@ -107,10 +107,10 @@ actor CardImageLoader {
         return await image.byPreparingForDisplay() ?? image
     }
 
-    private func waitForSlot() async {
+    func waitForSlot(spacing: Duration = .milliseconds(110)) async {
         let now = ContinuousClock.now
         let slot = max(now, nextSlot)
-        nextSlot = slot + .milliseconds(110)
+        nextSlot = slot + spacing
         if slot > now {
             try? await Task.sleep(until: slot)
         }

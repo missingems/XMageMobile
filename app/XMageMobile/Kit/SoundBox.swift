@@ -8,6 +8,10 @@ final class SoundBox {
 
     private var players: [String: [AVAudioPlayer]] = [:]
 
+    private init() {
+        try? AVAudioSession.sharedInstance().setCategory(.ambient, options: .mixWithOthers)
+    }
+
     func play(_ sound: Sound, volume: Float = 1) {
         guard !isMuted else { return }
         let name = sound.variants > 1 ? "sfx-\(sound.rawValue)-\(Int.random(in: 1...sound.variants))" : "sfx-\(sound.rawValue)"
@@ -15,6 +19,12 @@ final class SoundBox {
         player.volume = volume
         player.currentTime = 0
         player.play()
+    }
+
+    func setStaying(_ isStaying: Bool) {
+        let session = AVAudioSession.sharedInstance()
+        try? session.setCategory(isStaying ? .playback : .ambient, options: .mixWithOthers)
+        if isStaying { try? session.setActive(true) }
     }
 
     private func freePlayer(_ name: String) -> AVAudioPlayer? {

@@ -7,6 +7,7 @@ struct SideboardView: View {
     @State private var main: [DeckCard]
     @State private var side: [DeckCard]
     @State private var confirmsLeave = false
+    @State private var zoomed: DeckCard?
 
     private static let sideboardLimit = 15
     private static let autoSubmitLead: TimeInterval = 15
@@ -32,74 +33,31 @@ struct SideboardView: View {
     }
 
     var body: some View {
-        NavigationStack {
-            List {
-                if let previous = session.previousGame {
-                    Section {
-                        Label(previous.summary, systemImage: previous.won ? "trophy.fill" : "flag.fill")
-                            .foregroundStyle(.secondary)
-                    }
+        ZStack {
+            RoomBackdrop(dim: 0.25)
+            VStack(spacing: 8) {
+                header
+                HStack(spacing: 12) {
+                    SideboardPile(title: "Main Deck", cards: main,
+                                  onMove: { move($0, toSideboard: true) }, onZoom: { zoomed = $0 })
+                    SideboardPile(title: "Sideboard", cards: side, emptyText: "This deck has no sideboard.",
+                                  onMove: { move($0, toSideboard: false) }, onZoom: { zoomed = $0 })
+                        .frame(width: 260)
                 }
-                Section {
-                    ForEach(main) { card in
-                        SideboardCardRow(card: card, movesToSideboard: true) {
-                            move(card, toSideboard: true)
-                        }
-                    }
-                } header: {
-                    Text("Main Deck · \(mainCount)")
-                }
-                Section {
-                    if side.isEmpty {
-                        Text("This deck has no sideboard.")
-                            .foregroundStyle(.secondary)
-                    }
-                    ForEach(side) { card in
-                        SideboardCardRow(card: card, movesToSideboard: false) {
-                            move(card, toSideboard: false)
-                        }
-                    }
-                } header: {
-                    Text("Sideboard · \(sideCount)")
-                } footer: {
-                    if let message = problem ?? store.sideboardMessage {
-                        Text(message).foregroundStyle(.red)
-                    } else {
-                        Text("Tap a card to move one copy. Touch and hold to see it.")
-                    }
-                }
+                Text(problem ?? store.sideboardMessage ?? "Tap a card to move one copy. Hold to read it.")
+                    .font(.body(13, weight: .bold))
+                    .foregroundStyle(problem == nil && store.sideboardMessage == nil ? Theme.parchment.opacity(0.75) : Theme.rose)
             }
-            .navigationBarTitleDisplayMode(.inline)
-            .toolbar {
-                ToolbarItem(placement: .cancellationAction) {
-                    Button("Leave Match", systemImage: "xmark", role: .destructive) { confirmsLeave = true }
-                }
-                ToolbarItem(placement: .principal) {
-                    VStack(spacing: 0) {
-                        Text(session.deckName)
-                            .font(.headline)
-                            .lineLimit(1)
-                        Text(timerInterval: Date.now...max(session.deadline, .now), countsDown: true)
-                            .font(.caption.monospacedDigit())
-                            .foregroundStyle(.secondary)
-                    }
-                    .accessibilityElement(children: .combine)
-                }
-                ToolbarItem(placement: .confirmationAction) {
-                    if store.isSubmittingDeck {
-                        ProgressView()
-                    } else {
-                        Button(isChanged ? "Ready" : "Keep Deck", role: .confirm, action: submit)
-                            .disabled(problem != nil)
-                    }
-                }
+            .padding(.horizontal, 14)
+            .padding(.vertical, 8)
+            if let zoomed {
+                CardZoom(card: zoomed) { self.zoomed = nil }
             }
-            .confirmationDialog("Leave this match?", isPresented: $confirmsLeave, titleVisibility: .visible) {
-                Button("Leave Match", role: .destructive, action: store.leaveGame)
-            } message: {
-                Text("Your opponent wins the match.")
+            if confirmsLeave {
+                LeaveMatchPanel(onStay: { confirmsLeave = false }, onLeave: { store.leaveGame() })
             }
         }
+        .presentationBackground(Theme.ink)
         .interactiveDismissDisabled()
         .task(id: session.id) {
             let wait = session.deadline.timeIntervalSinceNow - Self.autoSubmitLead
@@ -111,6 +69,32 @@ struct SideboardView: View {
                 submit()
             } else {
                 store.submitSideboard(main: session.main, sideboard: session.sideboard)
+            }
+        }
+    }
+
+    private var header: some View {
+        ZStack {
+            VStack(spacing: 0) {
+                Ribbon(title: "Sideboarding", size: 20)
+                HStack(spacing: 6) {
+                    if let previous = session.previousGame {
+                        Text(previous.won ? "You won that one ·" : "They took that one ·")
+                    }
+                    Image(systemName: "hourglass")
+                    Text(timerInterval: Date.now...max(session.deadline, .now), countsDown: true)
+                        .monospacedDigit()
+                        .frame(width: 44, alignment: .leading)
+                }
+                .font(.body(13, weight: .bold))
+                .foregroundStyle(Theme.brassLight)
+            }
+            HStack {
+                CloseButton(label: "Leave match") { confirmsLeave = true }
+                Spacer()
+                Button(store.isSubmittingDeck ? "Sending…" : isChanged ? "Ready" : "Keep Deck", action: submit)
+                    .buttonStyle(.game(.primary, size: 18))
+                    .disabled(problem != nil || store.isSubmittingDeck)
             }
         }
     }

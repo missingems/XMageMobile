@@ -6,25 +6,28 @@ struct NextGameWaitView: View {
     @State private var confirmsLeave = false
 
     var body: some View {
-        VStack(spacing: 18) {
-            ProgressView()
-                .controlSize(.large)
-            Text("Deck Locked In")
-                .font(.title2.bold())
-            Text("The next game starts when your opponent finishes sideboarding.")
-                .multilineTextAlignment(.center)
-                .foregroundStyle(.secondary)
-            Button("Leave Match", role: .destructive) { confirmsLeave = true }
-                .buttonStyle(.glass)
-                .controlSize(.large)
+        ZStack {
+            TableModal(dimming: 0.6) {
+                TitledPanel(title: "Deck Locked In") {
+                    VStack(spacing: 14) {
+                        Image(systemName: "hourglass")
+                            .font(.system(size: 44, weight: .bold))
+                            .foregroundStyle(Theme.brassLight)
+                            .symbolEffect(.rotate)
+                        Text("The next game starts when everyone is done swapping cards.")
+                            .font(.body(16, weight: .semibold))
+                            .multilineTextAlignment(.center)
+                        Button("Leave Match") { confirmsLeave = true }
+                            .buttonStyle(.game(.danger, size: 16))
+                    }
+                }
+                .frame(maxWidth: 420)
+            }
+            if confirmsLeave {
+                LeaveMatchPanel(onStay: { confirmsLeave = false }, onLeave: onLeave)
+            }
         }
-        .padding(28)
-        .presentationDetents([.medium])
+        .presentationBackground(.clear)
         .interactiveDismissDisabled()
-        .confirmationDialog("Leave this match?", isPresented: $confirmsLeave, titleVisibility: .visible) {
-            Button("Leave Match", role: .destructive, action: onLeave)
-        } message: {
-            Text("Your opponent wins the match.")
-        }
     }
 }
