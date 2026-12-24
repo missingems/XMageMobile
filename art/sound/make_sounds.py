@@ -61,6 +61,12 @@ def noise(n):
     return rng.standard_normal(n)
 
 
+def release(x, part=0.3):
+    m = max(int(len(x) * part), 1)
+    x[-m:] *= np.cos(np.linspace(0, np.pi / 2, m)) ** 2
+    return x
+
+
 def env(n, attack, decay):
     t = axis(n)
     return np.clip(t / max(attack, 1 / SR), 0, 1) * np.exp(-np.maximum(t - attack, 0) / decay)
@@ -76,7 +82,7 @@ def swell(n, peak, sharp=2.0):
 def burst(dur, lo, hi, decay, attack=0.001):
     n = secs(dur)
     x = bp(noise(n), lo, hi) * env(n, attack, decay)
-    return x / (np.max(np.abs(x)) + 1e-9)
+    return release(x / (np.max(np.abs(x)) + 1e-9))
 
 
 def modes(dur, partials, attack=0.0008):
@@ -87,7 +93,7 @@ def modes(dur, partials, attack=0.0008):
         if f < SR * 0.45:
             x += amp * np.sin(2 * np.pi * f * t + rng.uniform(-0.3, 0.3)) * np.exp(-t / decay)
     x *= np.clip(t / attack, 0, 1)
-    return x / (np.max(np.abs(x)) + 1e-9)
+    return release(x / (np.max(np.abs(x)) + 1e-9))
 
 
 def tone(freqs, decay_shape=None):
@@ -130,7 +136,7 @@ def thump(f0, f1, dur, decay, glide=0.03):
     f = f1 + (f0 - f1) * np.exp(-t / glide)
     x = tone(f) * env(n, 0.002, decay)
     x += 0.25 * tone(f * 1.63) * env(n, 0.002, decay * 0.55)
-    return x
+    return release(x)
 
 
 def grains(dur, rate, lo, hi, shape=None, length=(0.002, 0.012)):
@@ -309,8 +315,8 @@ def card_hover(v):
 
 def card_place(v):
     x = zeros(0.26)
-    add(x, burst(0.08, 500 * jitter(), 3800 * jitter(), 0.012), 0, 0.8)
-    add(x, thump(190 * jitter(), 105 * jitter(), 0.12, 0.028), 0, 0.7)
+    add(x, burst(0.08, 500 * jitter(), 3800 * jitter(), 0.012), 0, 0.95)
+    add(x, thump(190 * jitter(), 105 * jitter(), 0.12, 0.028), 0, 0.36)
     add(x, slate(560 * jitter(0.08), 0.1, 0.016), 0.001, 0.3)
     add(x, grains(0.07, 260, 1800, 5000, lambda p: 1 - p), 0.012, 0.18)
     return room(lp(x, 6800), 0.24, 0.14)
@@ -320,15 +326,15 @@ def creature(v, big=False):
     x = zeros(1.1 if big else 0.6)
     s = 0.72 if big else 1.0
     add(x, thump(170 * s * jitter(), 62 * s * jitter(), 0.9 if big else 0.4, 0.17 if big else 0.085, 0.035), 0, 1.0)
-    add(x, wood(190 * s * jitter(), 0.3, 0.06 if big else 0.04), 0, 0.55)
-    add(x, slate(470 * s * jitter(), 0.16, 0.022), 0.002, 0.4)
-    add(x, burst(0.14, 260, 2600, 0.022), 0, 0.55)
+    add(x, wood(230 * s * jitter(), 0.3, 0.07 if big else 0.048), 0, 0.85)
+    add(x, slate(520 * s * jitter(), 0.2, 0.03), 0.002, 0.75)
+    add(x, burst(0.14, 320, 3000, 0.024), 0, 0.95)
     dust = 0.55 if big else 0.28
     n = secs(dust)
-    add(x, bp(noise(n), 350, 2800) * env(n, 0.03, dust * 0.28), 0.02, 0.09 if big else 0.06)
-    add(x, grains(dust, 170, 900, 4200, lambda p: (1 - p) ** 2), 0.03, 0.22 if big else 0.14)
+    add(x, bp(noise(n), 350, 2800) * env(n, 0.03, dust * 0.28), 0.02, 0.16 if big else 0.11)
+    add(x, grains(dust, 170, 900, 4200, lambda p: (1 - p) ** 2), 0.03, 0.34 if big else 0.24)
     if big:
-        add(x, thump(90, 44, 0.7, 0.2, 0.06), 0.012, 0.7)
+        add(x, thump(90, 44, 0.7, 0.2, 0.06), 0.012, 0.55)
         add(x, creak(0.35, 60, 30, [380, 900]), 0.07, 0.12)
         add(x, brass(196, 0.8, 0.22, 0.5), 0.004, 0.07)
     return room(lp(x, 6000), 0.3 if big else 0.24, 0.35 if big else 0.2)
@@ -462,10 +468,12 @@ def spell_black(v):
     t = axis(n)
     fall = 1 - 0.22 * t / t[-1]
     for f, a in [(73.4, 1.0), (77.8, 0.8), (110.5, 0.5), (146.8, 0.45), (155.6, 0.4), (233, 0.16), (311, 0.1)]:
-        add(x, tone(f * fall) * swell(n, 0.35, 1.2), 0, 0.2 * a)
+        add(x, tone(f * fall) * swell(n, 0.35, 1.2), 0, 0.14 * a)
     breath = svf_band(noise(n), 900 * (0.28 ** (t / t[-1])), 3.5) * swell(n, 0.45, 1.5)
-    add(x, breath, 0, 0.13)
-    add(x, brass(103.8, 0.95, 0.4, 0.9), 0.3, 0.45)
+    add(x, breath, 0, 0.3)
+    add(x, brass(103.8, 0.95, 0.4, 0.9), 0.3, 0.32)
+    add(x, brass(207.7, 0.95, 0.34, 1.4), 0.3, 0.3)
+    add(x, brass(293.7, 0.85, 0.3, 1.2), 0.32, 0.17)
     add(x, thump(95, 48, 0.4, 0.12), 0.3, 0.4)
     add(x, creak(0.6, 45, 22, [260, 610]), 0.2, 0.1)
     return room(lp(x, 3800), 0.4, 0.3, length=1.2, rt=1.0)
@@ -534,9 +542,9 @@ def attack_swing(v):
 def hit(v, big=False):
     x = zeros(1.0 if big else 0.45)
     s = 0.74 if big else 1.0
-    add(x, burst(0.09, 350, 3800, 0.013), 0, 0.75)
+    add(x, burst(0.09, 400, 3800, 0.016), 0, 1.1)
     add(x, thump(230 * s * jitter(), 72 * s * jitter(), 0.7 if big else 0.3, 0.14 if big else 0.06, 0.025), 0, 1.0)
-    add(x, wood(240 * s * jitter(0.08), 0.2, 0.035), 0.001, 0.6)
+    add(x, wood(290 * s * jitter(0.08), 0.2, 0.042), 0.001, 0.85)
     add(x, grains(0.12, 200, 700, 3500, lambda p: 1 - p), 0.006, 0.3)
     if big:
         add(x, burst(0.12, 200, 2500, 0.025), 0.045, 0.5)
@@ -652,12 +660,16 @@ def defeat(v):
     notes = []
     for at, f, pan in [(0.0, 293.7, -0.25), (0.45, 261.6, 0.25), (0.9, 233.1, -0.1)]:
         notes.append((at, f, 0.5, 0.4, pan, "bell"))
+        notes.append((at, f * 2, 0.35, 0.22, -pan, "bell"))
+    notes.append((1.45, 587.3, 0.6, 0.2, 0.25, "bell"))
     notes.append((1.45, 146.8, 0.9, 0.55, 0.0, "bell"))
     notes.append((1.45, 174.6, 0.7, 0.22, 0.3, "bell"))
     for f, pan in [(73.4, 0.0), (110.0, -0.4), (87.3, 0.4)]:
-        notes.append((0.9, f, 2.4, 0.11, pan, "pad"))
-    notes.append((0.0, 55.0, 0.2, 0.4, 0.0, "drum"))
-    notes.append((1.45, 49.0, 0.3, 0.55, 0.0, "drum"))
+        notes.append((0.9, f, 2.4, 0.07, pan, "pad"))
+        notes.append((0.9, f * 4, 2.4, 0.04, -pan, "pad"))
+    notes.append((0.0, 55.0, 0.2, 0.22, 0.0, "drum"))
+    notes.append((1.45, 49.0, 0.3, 0.3, 0.0, "drum"))
+    notes.append((1.45, 293.7, 0.7, 0.2, -0.3, "bell"))
     l, r = fanfare(notes, 3.4)
     return stereo_room(lp(l, 3800), lp(r, 3800), 0.34, 0.3)
 
@@ -673,8 +685,8 @@ def chat_pop(v):
 def error_soft(v):
     x = zeros(0.36)
     for at in (0.0, 0.12):
-        add(x, wood(175, 0.18, 0.04), at, 0.8)
-        add(x, modes(0.18, [(233, 1, 0.05), (247, 0.8, 0.05)], 0.004), at, 0.3)
+        add(x, wood(262, 0.18, 0.042), at, 0.8)
+        add(x, modes(0.18, [(349, 1, 0.05), (370, 0.8, 0.05)], 0.004), at, 0.3)
     return room(lp(x, 2600), 0.2, 0.12)
 
 
@@ -881,8 +893,8 @@ def ambience():
         f = 1180 if i % 2 == 0 else 940
         tick = modes(0.08, [(f, 1, 0.008), (f * 2.4, 0.4, 0.004), (f * 0.37, 0.5, 0.014)])
         tick = lp(tick, 2600)
-        add_wrapped(cr[1], tick, secs(i + 0.5), 0.0085)
-        add_wrapped(cr[0], tick, secs(i + 0.5) + 26, 0.0042)
+        add_wrapped(cr[1], tick, secs(i + 0.5), 0.013)
+        add_wrapped(cr[0], tick, secs(i + 0.5) + 26, 0.0065)
 
     for side in range(2):
         mix[:, side] += circular_room(cr[side], side, 0.55)
@@ -904,6 +916,13 @@ def integrated(x):
     return -0.691 + 10 * np.log10(blocks[lk > max(rel, -70)].mean())
 
 
+BODY = {"spell-red": 1.5, "spell-black": 3, "hit-big": 1.5, "creature-land-big": 1.2, "defeat": 2.5, "life-lose": 5}
+
+
+def add_body(x, gain):
+    return x + gain * bp(x.T, 300, 2000, 1).T
+
+
 def main(only):
     OUT.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory() as tmp:
@@ -915,7 +934,7 @@ def main(only):
                 full = f"sfx-{name}-{v}" if variants > 1 else f"sfx-{name}"
                 reseed(full)
                 max_len = 1.95 if name == "your-turn" else 1.2 if name.startswith("spell-") else None
-                x = finish(make(v), target, max_len)
+                x = finish(add_body(make(v), BODY.get(name, 0)), target, max_len)
                 encode(full, x, work)
                 if name == "your-turn":
                     encode("sfx-your-turn-notify", x, work)
