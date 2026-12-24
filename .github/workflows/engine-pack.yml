@@ -1,0 +1,107 @@
+name: Engine pack
+
+on:
+  schedule:
+    - cron: "17 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: engine-pack
+  cancel-in-progress: false
+
+jobs:
+  pack:
+    runs-on: macos-15
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Look for a new XMage build
+        id: check
+        run: |
+          curl -fsS --max-time 60 https://xmage.today/config.json -o config.json
+          build=$(jq -r '.XMage.version' config.json)
+          url=$(jq -r '.XMage.full' config.json)
+          case "$url" in
+            https://xmage.today/*|https://beta.xmage.today/*) ;;
+            *) echo "Unexpected download address: $url"; exit 1 ;;
+          esac
+          if git fetch --depth 1 origin gh-pages && git show FETCH_HEAD:engine/manifest.json > previous.json; then
+            :
+          else
+            rm -f previous.json
+          fi
+          revision=$(grep '^engineRevision=' bridge/gradle.properties | cut -d= -f2)
+          new=true
+          if [ -f previous.json ] && jq -e --arg build "$build" --argjson revision "$revision" \
+              '.packs | any(.build == $build and (.revision % 100) == $revision)' previous.json >/dev/null; then
+            new=false
+          fi
+          {
+            echo "new=$new"
+            echo "build=$build"
+            echo "url=$url"
+          } >> "$GITHUB_OUTPUT"
+
+      - uses: actions/setup-java@v4
+        if: steps.check.outputs.new == 'true'
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Download XMage
+        if: steps.check.outputs.new == 'true'
+        env:
+          URL: ${{ steps.check.outputs.url }}
+        run: |
+          curl -fSL --retry 3 -o "$RUNNER_TEMP/xmage.zip" "$URL"
+          mkdir -p vendor/xmage
+          unzip -q "$RUNNER_TEMP/xmage.zip" '*mage-client/lib/*' -d vendor/xmage
+          client=$(find vendor/xmage -type d -name mage-client | head -1)
+          echo "XMAGE_HOME=$PWD/$(dirname "$client")" >> "$GITHUB_ENV"
+
+      - name: Build the pack
+        if: steps.check.outputs.new == 'true'
+        env:
+          BUILD: ${{ steps.check.outputs.build }}
+        run: scripts/build-engine-pack.sh
+
+      - name: Log in to xmage.today with the pack
+        if: steps.check.outputs.new == 'true'
+        run: |
+          . scripts/java-env.sh
+          "$JAVA" $OPENS host/smoke/Smoke.java "$(ls dist/engine-*.jar)" xmage.today 17171 "ci$(openssl rand -hex 4)"
+
+      - name: Sign the manifest
+        if: steps.check.outputs.new == 'true'
+        env:
+          ENGINE_SIGNING_KEY: ${{ secrets.ENGINE_SIGNING_KEY }}
+        run: |
+          jar=$(basename dist/engine-*.jar)
+          name=${jar%.jar}
+          echo "NAME=$name" >> "$GITHUB_ENV"
+          swift scripts/sign-engine-manifest.swift sign --pack "dist/$jar" --meta "dist/$name.json" \
+            --url "https://github.com/$GITHUB_REPOSITORY/releases/download/$name/$jar" \
+            --previous previous.json --out dist/manifest.json
+
+      - name: Publish
+        if: steps.check.outputs.new == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BUILD: ${{ steps.check.outputs.build }}
+        run: |
+          gh release view "$NAME" >/dev/null 2>&1 ||
+            gh release create "$NAME" --title "$NAME" --notes "Engine pack for XMage $BUILD" --latest=false
+          gh release upload "$NAME" "dist/$NAME.jar" --clobber
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch origin gh-pages
+          git worktree add "$RUNNER_TEMP/pages" FETCH_HEAD
+          mkdir -p "$RUNNER_TEMP/pages/engine"
+          cp dist/manifest.json "$RUNNER_TEMP/pages/engine/manifest.json"
+          git -C "$RUNNER_TEMP/pages" add engine/manifest.json
+          git -C "$RUNNER_TEMP/pages" commit -m "Engine pack $NAME"
+          git -C "$RUNNER_TEMP/pages" push origin HEAD:gh-pages

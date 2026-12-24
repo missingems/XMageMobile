@@ -1,6 +1,6 @@
 import Foundation
 import os
-import XMageBridge
+import XMageHost
 
 nonisolated final class EmbeddedEngine: @unchecked Sendable {
     static let shared = EmbeddedEngine()
@@ -13,6 +13,7 @@ nonisolated final class EmbeddedEngine: @unchecked Sendable {
     private(set) var startupCode: Int32 = 0
     private let sink = OSAllocatedUnfairLock<AsyncStream<BridgeEvent>.Continuation?>(initialState: nil)
     private let pollerStarted = OSAllocatedUnfairLock(initialState: false)
+    private let booted = OSAllocatedUnfairLock<InstalledPack?>(initialState: nil)
 
     private init() {
         var created: OpaquePointer?
@@ -38,12 +39,43 @@ nonisolated final class EmbeddedEngine: @unchecked Sendable {
 
     var isAvailable: Bool { isolate != nil }
 
+    var bootedPack: InstalledPack? { booted.withLock { $0 } }
+
+    static let hostVersion = 1
+
+    private func boot(on thread: OpaquePointer) -> Bool {
+        if bootedPack != nil { return true }
+        let store = EnginePackStore.shared
+        let host = Int(xmb_host_version(thread))
+        var candidates = [store.current(host: host)].compactMap { $0 }
+        if candidates.first?.isDownloaded == true, let bundled = store.bundled {
+            candidates.append(bundled)
+        }
+        for candidate in candidates {
+            store.willBoot(candidate)
+            let start = ContinuousClock.now
+            let result = candidate.file.path(percentEncoded: false).withCString { xmb_boot(thread, UnsafeMutablePointer(mutating: $0)) }
+            if result == 0 {
+                booted.withLock { $0 = candidate }
+                Self.log.notice("Booted engine pack \(candidate.pack.tag, privacy: .public) revision \(candidate.pack.revision) in \(String(describing: ContinuousClock.now - start), privacy: .public)")
+                return true
+            }
+            Self.log.error("Engine pack \(candidate.pack.revision) didn't boot: \(result)")
+        }
+        return false
+    }
+
     func open(decksPath: String, into continuation: AsyncStream<BridgeEvent>.Continuation) -> Bool {
         guard let thread = currentThread() else { return false }
+        guard boot(on: thread) else { return false }
         sink.withLock { $0 = continuation }
         startPollerIfNeeded()
+        let start = ContinuousClock.now
         let result = decksPath.withCString { xmb_open(thread, UnsafeMutablePointer(mutating: $0)) }
-        if result != 0 {
+        if result == 0, let pack = bootedPack {
+            EnginePackStore.shared.didBoot(pack)
+            Self.log.notice("Opened a session in \(String(describing: ContinuousClock.now - start), privacy: .public)")
+        } else {
             Self.log.error("xmb_open failed with \(result)")
         }
         return result == 0

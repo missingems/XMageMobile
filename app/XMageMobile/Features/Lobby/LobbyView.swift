@@ -39,6 +39,9 @@ struct LobbyView: View {
                     }
                 }
                 connectionSection
+                if !usesMacBridge {
+                    EngineStatusSection()
+                }
             }
             .navigationTitle("XMage")
             .toolbar {

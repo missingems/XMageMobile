@@ -310,6 +310,9 @@ final class GameStore {
                 send(.watchTables(true))
             case "error":
                 phase = .failed(text)
+                if text.localizedCaseInsensitiveContains("version") {
+                    EngineUpdater.shared.check()
+                }
             case "disconnected" where phase.isConnected:
                 phase = .failed(text)
             default:

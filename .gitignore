@@ -11,3 +11,5 @@ DerivedData/
 app/Frameworks/
 app/.product/
 app/.build.log
+dist/
+app/EnginePack/
