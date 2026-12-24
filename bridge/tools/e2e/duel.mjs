@@ -1,6 +1,6 @@
 import { player, check, done, basicAuto, PASSWORD, sleep } from "./lib.mjs";
 
-const DECK = process.env.DECK ?? "AI/FastRedHaste.dck";
+const DECK = process.env.DECK ?? "AI/White Honor.dck";
 const a = await player("Ada");
 const b = await player("Bob");
 await a.connect();
