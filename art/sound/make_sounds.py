@@ -660,10 +660,13 @@ def defeat(v):
     notes = []
     for at, f, pan in [(0.0, 293.7, -0.25), (0.45, 261.6, 0.25), (0.9, 233.1, -0.1)]:
         notes.append((at, f, 0.5, 0.4, pan, "bell"))
+        notes.append((at, f * 2, 0.35, 0.22, -pan, "bell"))
+    notes.append((1.45, 587.3, 0.6, 0.2, 0.25, "bell"))
     notes.append((1.45, 146.8, 0.9, 0.55, 0.0, "bell"))
     notes.append((1.45, 174.6, 0.7, 0.22, 0.3, "bell"))
     for f, pan in [(73.4, 0.0), (110.0, -0.4), (87.3, 0.4)]:
-        notes.append((0.9, f, 2.4, 0.11, pan, "pad"))
+        notes.append((0.9, f, 2.4, 0.07, pan, "pad"))
+        notes.append((0.9, f * 4, 2.4, 0.04, -pan, "pad"))
     notes.append((0.0, 55.0, 0.2, 0.22, 0.0, "drum"))
     notes.append((1.45, 49.0, 0.3, 0.3, 0.0, "drum"))
     notes.append((1.45, 293.7, 0.7, 0.2, -0.3, "bell"))
@@ -913,6 +916,13 @@ def integrated(x):
     return -0.691 + 10 * np.log10(blocks[lk > max(rel, -70)].mean())
 
 
+BODY = {"spell-red": 1.5, "spell-black": 3, "hit-big": 1.5, "creature-land-big": 1.2, "defeat": 2.5, "life-lose": 5}
+
+
+def add_body(x, gain):
+    return x + gain * bp(x.T, 300, 2000, 1).T
+
+
 def main(only):
     OUT.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory() as tmp:
@@ -924,7 +934,7 @@ def main(only):
                 full = f"sfx-{name}-{v}" if variants > 1 else f"sfx-{name}"
                 reseed(full)
                 max_len = 1.95 if name == "your-turn" else 1.2 if name.startswith("spell-") else None
-                x = finish(make(v), target, max_len)
+                x = finish(add_body(make(v), BODY.get(name, 0)), target, max_len)
                 encode(full, x, work)
                 if name == "your-turn":
                     encode("sfx-your-turn-notify", x, work)
