@@ -1,0 +1,51 @@
+import CoreGraphics
+
+nonisolated struct ScreenMetrics: Equatable, Sendable {
+    let viewport: TableViewport
+
+    var unit: CGFloat { viewport.unit }
+    var topBand: CGFloat { 42 * unit + viewport.insetTop }
+    var handPeek: CGFloat { 86 * unit }
+    var handCardWidth: CGFloat { 90 * unit }
+    var handCardHeight: CGFloat { handCardWidth / 0.716 }
+    var portraitSize: CGFloat { 66 * unit }
+    var dockWidth: CGFloat { 138 * unit }
+    var leading: CGFloat { max(10, viewport.insetLeading) }
+    var trailing: CGFloat { max(10, viewport.insetTrailing) }
+    var bottom: CGFloat { max(8, viewport.insetBottom) }
+
+    var portraitRect: CGRect {
+        CGRect(x: leading, y: viewport.height - bottom - portraitSize - 4, width: portraitSize + 26 * unit, height: portraitSize)
+    }
+
+    var dockRect: CGRect {
+        CGRect(x: viewport.width - trailing - dockWidth, y: viewport.height - bottom - 112 * unit, width: dockWidth, height: 112 * unit)
+    }
+
+    var handRegion: ClosedRange<CGFloat> {
+        var low = portraitRect.maxX + 6
+        let high = dockRect.minX - 8
+        if let fold = viewport.verticalFold, high - fold.maxX > handCardWidth * 2 {
+            low = max(low, fold.maxX + 4)
+        }
+        return low...max(low + 1, high)
+    }
+
+    func opponentRect(index: Int, of count: Int, projectedX: CGFloat) -> CGRect {
+        let width = (count > 2 ? 128 : 156) * unit
+        let height = 40 * unit
+        let low = leading + width / 2 + 4
+        let high = viewport.width - trailing - 96 * unit - width / 2
+        var x = min(high, max(low, projectedX))
+        if count > 1 {
+            let step = min(width + 8, (high - low) / CGFloat(count - 1))
+            let span = step * CGFloat(count - 1)
+            let centre = min(high - span / 2, max(low + span / 2, viewport.width / 2 - 24 * unit))
+            x = centre - span / 2 + step * CGFloat(index)
+        }
+        if let fold = viewport.verticalFold, x + width / 2 > fold.minX, x - width / 2 < fold.maxX {
+            x = x < fold.midX ? fold.minX - width / 2 : fold.maxX + width / 2
+        }
+        return CGRect(x: x - width / 2, y: viewport.insetTop + 3, width: width, height: height)
+    }
+}

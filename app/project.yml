@@ -54,6 +54,7 @@ targets:
         UIAppFonts:
           - Planewalker-Bold.otf
           - Skranji-Bold.ttf
+        CADisableMinimumFrameDurationOnPhone: true
         NSAppTransportSecurity:
           NSAllowsLocalNetworking: true
           NSAllowsArbitraryLoads: true

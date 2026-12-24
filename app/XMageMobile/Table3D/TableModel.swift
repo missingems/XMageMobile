@@ -1,0 +1,141 @@
+import RealityKit
+import SwiftUI
+
+@Observable
+final class TableModel {
+    private(set) var layout: TableLayout?
+    private(set) var viewport = TableViewport(size: .zero)
+    private(set) var floaters: [Floater] = []
+    private(set) var turnCall: TurnCall?
+    private(set) var focusedPlayerId: String?
+    var raisedCardId: String?
+    var draggedCardId: String?
+    var dragArrow: (from: CGPoint, to: CGPoint, valid: Bool)?
+    var inspected: Card?
+    var zone: ZoneRequest?
+
+    @ObservationIgnored let scene = TableScene()
+    @ObservationIgnored var dragPoint: CGPoint?
+    @ObservationIgnored private var state: GameState?
+    @ObservationIgnored private var prompt: Prompt?
+    @ObservationIgnored private lazy var director = TableDirector(scene: scene)
+    @ObservationIgnored private var turnTask: Task<Void, Never>?
+    #if DEBUG
+    @ObservationIgnored private var verifyTask: Task<Void, Never>?
+    #endif
+
+    var metrics: ScreenMetrics { ScreenMetrics(viewport: viewport) }
+
+    func resize(_ viewport: TableViewport) {
+        guard viewport != self.viewport, viewport.size.width > 100, viewport.size.height > 100 else { return }
+        self.viewport = viewport
+        relayout(animated: false)
+    }
+
+    func update(_ state: GameState?, prompt: Prompt?) {
+        self.prompt = prompt
+        guard let state else {
+            self.state = nil
+            return
+        }
+        if let previous = self.state, previous.gameId == state.gameId, let old = previous.stateId, let new = state.stateId, new < old {
+            return
+        }
+        let previous = self.state.flatMap { $0.gameId == state.gameId ? $0 : nil }
+        self.state = state
+        if let raisedCardId, !state.hand.contains(where: { $0.id == raisedCardId }) { self.raisedCardId = nil }
+        if let inspected, state.card(withId: inspected.id) == nil { self.inspected = nil }
+        if let focusedPlayerId, state.player(withId: focusedPlayerId) == nil { self.focusedPlayerId = nil }
+        let events = previous.map { GameDiff.events(from: $0, to: state) } ?? []
+        relayout(animated: previous != nil, events: events)
+    }
+
+    func focus(_ playerId: String?) {
+        guard focusedPlayerId != playerId else { return }
+        focusedPlayerId = playerId
+        SoundBox.shared.play(playerId == nil ? .panelClose : .panelOpen, volume: 0.5)
+        relayout()
+    }
+
+    func relayout(animated: Bool = true, events: [TableEvent] = []) {
+        guard let state, viewport.size.width > 100 else { return }
+        var input = LayoutInput(state: state, viewport: viewport)
+        input.promptMode = mode
+        input.targetIds = Set(prompt?.kind == .target ? prompt?.targetIds ?? [] : [])
+        input.focusedPlayerId = focusedPlayerId
+        input.raisedCardId = raisedCardId
+        input.draggedCardId = draggedCardId
+        input.dragPoint = dragPoint.map { SIMD2(Float($0.x), Float($0.y)) }
+        let next = TableLayout.make(input)
+        layout = next
+        var themes: [String: String] = [:]
+        for player in state.players {
+            themes[player.id] = Self.theme(ManaIdentity.colors(of: player, in: state))
+        }
+        scene.setMats(next.seats, themes: themes)
+        director.run(next, events: events, state: state, animated: animated, held: draggedCardId, model: self)
+        #if DEBUG
+        verifyTask?.cancel()
+        verifyTask = Task { [weak self] in
+            try? await Task.sleep(for: .seconds(1.1))
+            guard !Task.isCancelled, let self, let layout = self.layout else { return }
+            self.scene.verify(layout)
+        }
+        #endif
+    }
+
+    var mode: Prompt.Mode? {
+        guard let prompt, prompt.kind == .select else { return nil }
+        if let mode = prompt.mode { return mode }
+        if prompt.isPriority { return .priority }
+        switch state?.step.flatMap(GameStep.init(rawValue:)) {
+        case .DECLARE_ATTACKERS where state?.isMyTurn == true: return .attack
+        case .DECLARE_BLOCKERS where state?.isMyTurn == false: return .block
+        default: return .other
+        }
+    }
+
+    func screenPoint(of id: String) -> CGPoint? {
+        guard let layout else { return nil }
+        if let placement = layout.pieces[.card(id)] { return layout.camera.project(placement.position) }
+        if let index = state?.players.firstIndex(where: { $0.id == id }), let player = state?.players[index] {
+            let rect = portraitRect(for: player.id)
+            return CGPoint(x: rect.midX, y: rect.midY)
+        }
+        return nil
+    }
+
+    func portraitRect(for playerId: String) -> CGRect {
+        guard let state, let layout else { return .zero }
+        let metrics = metrics
+        if playerId == (state.me ?? state.players.first)?.id { return metrics.portraitRect }
+        let others = state.players.filter { $0.id != (state.me ?? state.players.first)?.id }
+        guard let index = others.firstIndex(where: { $0.id == playerId }), let seat = layout.seats[playerId] else { return .zero }
+        return metrics.opponentRect(index: index, of: others.count, projectedX: layout.camera.project(seat.origin).x)
+    }
+
+    func float(_ text: String, at point: CGPoint, color: Color, size: CGFloat = 26) {
+        let floater = Floater(point: point, text: text, color: color, size: size)
+        floaters.append(floater)
+        if floaters.count > 12 { floaters.removeFirst() }
+        Task { [weak self] in
+            try? await Task.sleep(for: .seconds(1.2))
+            self?.floaters.removeAll { $0.id == floater.id }
+        }
+    }
+
+    func callTurn(_ call: TurnCall) {
+        turnCall = call
+        turnTask?.cancel()
+        turnTask = Task { [weak self] in
+            try? await Task.sleep(for: .seconds(1.4))
+            guard !Task.isCancelled else { return }
+            self?.turnCall = nil
+        }
+    }
+
+    private static func theme(_ colors: [String]) -> String {
+        if colors.count > 1 { return "prism" }
+        return ["W": "dawn", "U": "tide", "B": "gloom", "R": "ember", "G": "grove"][colors.first ?? ""] ?? "slate"
+    }
+}
