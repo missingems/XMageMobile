@@ -10,6 +10,7 @@ final class TableDirector {
     }
 
     func run(_ layout: TableLayout, events: [TableEvent], state: GameState, animated: Bool, held: String?, model: TableModel) {
+        scene.attach(nil)
         scene.setCamera(layout.camera, animated: animated)
         var lifts: [String: Float] = [:]
         var arrivals: [String: () -> Void] = [:]

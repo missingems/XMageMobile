@@ -10,11 +10,14 @@ struct GameScreen: View {
     @State private var confirmsConcede = false
     @State private var seenReveals: Set<String> = []
     @State private var talk: ChatMessage?
+    @State private var insets = EdgeInsets()
 
     var body: some View {
         @Bindable var store = store
         ZStack {
             Theme.night.ignoresSafeArea()
+            Color.clear
+                .onGeometryChange(for: EdgeInsets.self, of: \.safeAreaInsets) { insets = $0 }
             GeometryReader { proxy in
                 ZStack {
                     TableSurface(model: model, input: input)
@@ -32,7 +35,10 @@ struct GameScreen: View {
                     input.store = store
                     input.model = model
                 }
-                .onChange(of: TableViewport(proxy: proxy), initial: true) { _, viewport in
+                .onChange(of: TableViewport(proxy: proxy, insets: insets), initial: true) { _, viewport in
+                    #if DEBUG
+                    print("table viewport \(viewport)")
+                    #endif
                     model.resize(viewport.applyingDebugShape())
                     model.update(store.game, prompt: store.prompt)
                 }
@@ -105,9 +111,14 @@ struct GameScreen: View {
         let unit = metrics.unit
         let viewport = model.viewport
         let actions = DockActions.make(prompt: store.prompt, mode: model.mode, state: state)
-        let line = PromptPhrase.line(prompt: store.prompt, mode: model.mode, state: state, waiting: store.waitingText)
+        let raised = state.hand.first { $0.id == model.raisedCardId }
+        let line = raised.map { $0.isActionable && store.prompt != nil ? "Tap again or drag up to play \($0.name)" : "Hold to read \($0.name)" }
+            ?? PromptPhrase.line(prompt: store.prompt, mode: model.mode, state: state, waiting: store.waitingText)
         let centre = model.layout?.camera.project([0, 0, 0]).y ?? viewport.height / 2
-        let lineX = viewport.verticalFold.map { ($0.minX) / 2 } ?? viewport.width / 2
+        let fighting = !state.combat.isEmpty || model.mode == .attack || model.mode == .block
+        let crowded = state.opponents.count > 1
+        let lineWidth = fighting ? 150 * unit : viewport.width * 0.46
+        let lineX = fighting ? metrics.leading + lineWidth / 2 : viewport.verticalFold.map { $0.minX / 2 } ?? viewport.width / 2
         return ZStack(alignment: .topLeading) {
             Color.clear.allowsHitTesting(false)
             ForEach(TableArrows.make(model: model, state: state), id: \.self) { arrow in
@@ -115,7 +126,7 @@ struct GameScreen: View {
             }
             if let line, model.draggedCardId == nil, model.focusedPlayerId == nil {
                 PromptLine(text: line, unit: unit)
-                    .frame(maxWidth: viewport.width * 0.46)
+                    .frame(maxWidth: lineWidth)
                     .position(x: lineX, y: centre)
                     .allowsHitTesting(false)
             }
@@ -127,9 +138,9 @@ struct GameScreen: View {
             }
             PhaseStrip(state: state, unit: unit)
                 .fixedSize()
-                .padding(.leading, metrics.leading)
-                .padding(.top, viewport.insetTop + 3)
-                .opacity(state.opponents.count > 1 ? 0 : 1)
+                .position(x: crowded ? (viewport.verticalFold.map { $0.minX / 2 } ?? viewport.width / 2) : metrics.leading + 62 * unit,
+                          y: crowded ? centre - 40 * unit : viewport.insetTop + 24 * unit)
+                .allowsHitTesting(false)
             ForEach(state.players) { player in
                 badge(player, state: state)
             }
@@ -153,7 +164,7 @@ struct GameScreen: View {
                                 onConcede: { confirmsConcede = true }, onReveal: reveal)
             }
             .fixedSize()
-            .frame(width: viewport.width - metrics.trailing, height: 40 * unit, alignment: .trailing)
+            .frame(width: viewport.width - metrics.topTrailing, height: 40 * unit, alignment: .trailing)
             .offset(y: viewport.insetTop + 3)
             if state.stack.count > 1 {
                 StackTray(cards: state.stack, unit: unit) { model.inspected = $0 }
@@ -189,7 +200,8 @@ struct GameScreen: View {
         .overlay(alignment: .topLeading) {
             if let talk, talk.user == player.name || (isMine && talk.isMine) {
                 TalkBubble(message: talk, unit: model.metrics.unit)
-                    .offset(x: rect.minX + 12, y: isMine ? rect.minY - 40 * model.metrics.unit : rect.maxY + 14)
+                    .offset(x: isMine ? rect.minX + 12 : state.opponents.count > 1 ? rect.minX : rect.maxX + 6,
+                            y: isMine ? rect.minY - 40 * model.metrics.unit : state.opponents.count > 1 ? rect.maxY + 24 * model.metrics.unit : rect.minY + 4)
                     .allowsHitTesting(false)
                     .transition(.scale(scale: 0.6).combined(with: .opacity))
             }

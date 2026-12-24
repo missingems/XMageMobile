@@ -57,7 +57,7 @@ final class TableFurniture {
             }
             holder.position = seat.origin + [0, 0.001, 0]
             holder.orientation = seat.rotation
-            holder.scale = SIMD3(repeating: seat.scale)
+            holder.scale = [seat.scale * seat.rowWidth / 6.1, seat.scale, seat.scale]
         }
     }
 

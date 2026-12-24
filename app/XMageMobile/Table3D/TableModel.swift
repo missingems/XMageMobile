@@ -47,7 +47,19 @@ final class TableModel {
         if let inspected, state.card(withId: inspected.id) == nil { self.inspected = nil }
         if let focusedPlayerId, state.player(withId: focusedPlayerId) == nil { self.focusedPlayerId = nil }
         let events = previous.map { GameDiff.events(from: $0, to: state) } ?? []
+        #if DEBUG
+        if !events.isEmpty { print("table events \(events)") }
+        #endif
         relayout(animated: previous != nil, events: events)
+    }
+
+    func drag(to point: CGPoint) {
+        dragPoint = point
+        guard let id = draggedCardId, let layout, let placement = layout.pieces[.card(id)] else { return }
+        let camera = layout.camera
+        var pose = Pose(placement)
+        pose.position = camera.world(at: point, depth: camera.depth(of: placement.position))
+        scene.place(.card(id), at: pose)
     }
 
     func focus(_ playerId: String?) {

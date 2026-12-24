@@ -79,6 +79,30 @@ nonisolated enum FaceArtist {
         }
     }
 
+    static func rift() -> CGImage? {
+        image(256, 256, opaque: true) { context, rect in
+            let colors = [UIColor(red: 0.93, green: 0.82, blue: 1, alpha: 1).cgColor, UIColor(red: 0.5, green: 0.28, blue: 0.82, alpha: 1).cgColor,
+                          UIColor(red: 0.12, green: 0.07, blue: 0.24, alpha: 1).cgColor]
+            guard let gradient = CGGradient(colorsSpace: CGColorSpaceCreateDeviceRGB(), colors: colors as CFArray, locations: [0, 0.3, 1]) else { return }
+            let centre = CGPoint(x: rect.midX, y: rect.midY)
+            context.drawRadialGradient(gradient, startCenter: centre, startRadius: 0, endCenter: centre, endRadius: rect.width / 2, options: .drawsAfterEndLocation)
+            context.setLineCap(.round)
+            for arm in 0..<5 {
+                let start = CGFloat(arm) / 5 * .pi * 2
+                let path = UIBezierPath()
+                path.move(to: centre)
+                for step in 1...24 {
+                    let t = CGFloat(step) / 24
+                    let angle = start + t * 3.6
+                    path.addLine(to: CGPoint(x: centre.x + cos(angle) * t * 108, y: centre.y + sin(angle) * t * 108))
+                }
+                UIColor(red: 0.82, green: 0.66, blue: 1, alpha: 0.7).setStroke()
+                path.lineWidth = 7
+                path.stroke()
+            }
+        }
+    }
+
     static func badge(plate: UIImage?, size: CGSize, text value: String, fill: UIColor) -> CGImage? {
         image(Int(size.width), Int(size.height)) { _, rect in
             if let plate {

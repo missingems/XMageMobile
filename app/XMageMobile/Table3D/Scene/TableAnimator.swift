@@ -4,6 +4,7 @@ import RealityKit
 final class TableAnimator {
     private var motions: [ObjectIdentifier: Motion] = [:]
     private var particles: [Particle] = []
+    private var retrying: Task<Void, Never>?
     private var subscription: (any Cancellable)?
     private var kickOffset: Float = 0
     private var kickVelocity: Float = 0
@@ -64,8 +65,22 @@ final class TableAnimator {
         wake()
     }
 
+    private func retry() {
+        guard retrying == nil else { return }
+        retrying = Task { [weak self] in
+            try? await Task.sleep(for: .milliseconds(100))
+            guard let self else { return }
+            self.retrying = nil
+            if !self.isIdle { self.wake() }
+        }
+    }
+
     private func wake() {
-        guard subscription == nil, let scene else { return }
+        if scene == nil { scene = camera?.scene }
+        guard subscription == nil, let scene else {
+            if scene == nil { retry() }
+            return
+        }
         subscription = scene.subscribe(to: SceneEvents.Update.self) { [weak self] event in
             self?.tick(Float(event.deltaTime))
         }

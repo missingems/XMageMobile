@@ -44,8 +44,7 @@ final class TableInput {
         case let .hand(id):
             let handTop = model.viewport.height - metrics.handPeek - metrics.handCardHeight * 0.55
             if current.pickedUp {
-                model.dragPoint = point
-                model.relayout()
+                model.drag(to: point)
             } else if point.y > handTop {
                 if let index = HandLayout.index(atX: point.x, count: state.hand.count, metrics: metrics),
                    state.hand.indices.contains(index), state.hand[index].id != id {
@@ -261,7 +260,7 @@ final class TableInput {
         state.opponents.first { player in
             guard let seat = layout.seats[player.id] else { return false }
             let local = seat.rotation.inverse.act(ground - seat.origin) / seat.scale
-            return abs(local.x) < 3.2 && abs(local.z) < 1.3
+            return abs(local.x) < seat.rowWidth / 2 + 0.2 && abs(local.z) < 1.3
         }?.id
     }
 

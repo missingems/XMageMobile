@@ -47,7 +47,10 @@ final class PiecePainter {
             if let back { replaceTop(view, Unlit.texture(back, tint: tint)) }
             return
         }
-        if visual.kind == .rift && visual.name.isEmpty { return }
+        if visual.kind == .rift {
+            if let texture = textures.now("rift", make: FaceArtist.rift) { replaceTop(view, Unlit.texture(texture)) }
+            return
+        }
         guard existing == nil else { return }
         let generation = view.generation
         Task { [weak self, weak view] in
@@ -156,9 +159,10 @@ final class PiecePainter {
         let aspect = CGFloat(size.y / size.x)
         let width = 160
         let height = Int(160 * aspect)
-        let inset: CGFloat = 26
-        guard let texture = textures.now("glow|\(glow)|\(round)|\(height)", make: {
-            FaceArtist.softShape(width, height, inset: inset, radius: round ? (CGFloat(width) - inset * 2) / 2 : 16, blur: 22, color: color, hollow: true)
+        let thin = visual.kind == .handCard || visual.kind == .stackCard
+        let inset: CGFloat = thin ? 14 : 26
+        guard let texture = textures.now("glow|\(glow)|\(round)|\(height)|\(thin)", make: {
+            FaceArtist.softShape(width, height, inset: inset, radius: round ? (CGFloat(width) - inset * 2) / 2 : 16, blur: thin ? 12 : 22, color: color, hollow: true)
         }) else { return }
         let entity = view.glow ?? ModelEntity()
         entity.stopAllAnimations()

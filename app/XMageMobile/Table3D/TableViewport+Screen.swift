@@ -1,15 +1,18 @@
 import SwiftUI
 
 extension TableViewport {
-    init(proxy: GeometryProxy) {
-        let insets = proxy.safeAreaInsets
+    init(proxy: GeometryProxy, insets: EdgeInsets) {
         var fold: CGRect?
+        var cameras: [CGRect] = []
         if #available(iOS 27.1, *) {
             fold = proxy.reservedRegions(kind: .division, layoutDirectionBehavior: .fixed)
                 .first { $0.isActive && !$0.frame.isEmpty }?.frame
+            cameras = proxy.reservedRegions(kind: .occlusion, layoutDirectionBehavior: .fixed)
+                .filter { $0.isActive && !$0.frame.isEmpty }
+                .map(\.frame)
         }
         self.init(size: CGSize(width: proxy.size.width, height: proxy.size.height),
-                  insetTop: 0, insetLeading: insets.leading, insetBottom: 0, insetTrailing: insets.trailing, fold: fold)
+                  insetTop: 0, insetLeading: insets.leading, insetBottom: 0, insetTrailing: insets.trailing, fold: fold, occlusions: cameras)
     }
 
     static var debugShape: CGSize? {
@@ -26,6 +29,7 @@ extension TableViewport {
         copy.insetLeading = 0
         copy.insetTrailing = 0
         copy.fold = nil
+        copy.occlusions = []
         return copy
     }
 }

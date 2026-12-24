@@ -29,7 +29,8 @@ final class TableScene {
     }
 
     func attach(_ scene: RealityKit.Scene?) {
-        animator.scene = scene ?? root.scene
+        guard animator.scene == nil, let found = scene ?? root.scene else { return }
+        animator.scene = found
     }
 
     func setCamera(_ pose: TableCamera, animated: Bool) {
@@ -63,6 +64,11 @@ final class TableScene {
         guard views[id] == nil else { return }
         let view = dequeue()
         views[id] = view
+        animator.place(view.root, at: pose)
+    }
+
+    func place(_ id: PieceID, at pose: Pose) {
+        guard let view = views[id] else { return }
         animator.place(view.root, at: pose)
     }
 

@@ -79,7 +79,7 @@ nonisolated struct TableLayout: Equatable, Sendable {
 
     private mutating func addBattlefield(of player: Player, seat: SeatFrame, input: LayoutInput) {
         let creatures = player.creatures
-        let row = RowLayout.fit(count: creatures.count, itemWidth: Self.tokenWidth, width: 6.1)
+        let row = RowLayout.fit(count: creatures.count, itemWidth: Self.tokenWidth, width: seat.rowWidth)
         for (index, card) in creatures.enumerated() {
             pieces[.card(card.id)] = permanent(card, kind: .token, zone: .creature, owner: player, seat: seat,
                                                x: row.offsets[index], forward: 0.58, height: Float(index) * 0.006, scale: row.scale, input: input)
@@ -87,7 +87,7 @@ nonisolated struct TableLayout: Equatable, Sendable {
 
         let others = player.otherPermanents
         let stacks = LandStacks.group(player.lands)
-        let total: Float = 6.1
+        let total = seat.rowWidth
         let otherNeed = Float(others.count) * (Self.tokenWidth * 0.86)
         let landNeed = Float(stacks.count) * (Self.coinSize + 0.08)
         var otherWidth = others.isEmpty ? 0 : min(otherNeed, total - min(landNeed, total * 0.55))
@@ -127,20 +127,20 @@ nonisolated struct TableLayout: Equatable, Sendable {
 
     private mutating func addPiles(of player: Player, seat: SeatFrame, input: LayoutInput) {
         let sideScale: Float = 0.82
-        var library = Placement(position: seat.point(3.72, -0.72), orientation: seat.rotation, scale: sideScale * seat.scale,
+        var library = Placement(position: seat.point(seat.sideX, -0.72), orientation: seat.rotation, scale: sideScale * seat.scale,
                                 kind: .pileCard, zone: .library, ownerId: player.id)
         library.faceDown = true
         library.pileCount = player.libraryCount
         pieces[.library(player.id)] = library
 
-        var grave = Placement(position: seat.point(3.72, 0.16), orientation: seat.rotation, scale: sideScale * 0.92 * seat.scale,
+        var grave = Placement(position: seat.point(seat.sideX, 0.16), orientation: seat.rotation, scale: sideScale * 0.92 * seat.scale,
                               kind: .pileCard, zone: .graveyard, ownerId: player.id, card: player.graveyard.last)
         grave.pileCount = player.graveyard.count
         grave.hidden = player.graveyard.isEmpty
         grave.glow = player.graveyard.contains(where: \.isActionable) ? .playable : nil
         pieces[.graveyard(player.id)] = grave
 
-        var exile = Placement(position: seat.point(3.72, 0.95), orientation: seat.rotation, scale: 0.8 * seat.scale,
+        var exile = Placement(position: seat.point(seat.sideX, 0.95), orientation: seat.rotation, scale: 0.8 * seat.scale,
                               kind: .rift, zone: .exile, ownerId: player.id, card: player.exile.last)
         exile.pileCount = player.exile.count
         exile.hidden = player.exile.isEmpty
@@ -149,7 +149,7 @@ nonisolated struct TableLayout: Equatable, Sendable {
 
         if input.state.isCommander || !player.command.isEmpty {
             let object = player.command.first(where: { $0.playable || $0.choosable }) ?? player.command.first
-            var pedestal = Placement(position: seat.point(-3.74, -0.55), orientation: seat.rotation, scale: seat.scale,
+            var pedestal = Placement(position: seat.point(-seat.sideX, 0.5), orientation: seat.rotation, scale: seat.scale,
                                      kind: .pedestal, zone: .command, ownerId: player.id, card: object?.asCard)
             pedestal.pileCount = player.command.count
             pedestal.glow = object.map { $0.playable ? .playable : $0.choosable ? .target : nil } ?? nil

@@ -14,6 +14,10 @@ nonisolated struct ScreenMetrics: Equatable, Sendable {
     var trailing: CGFloat { max(10, viewport.insetTrailing) }
     var bottom: CGFloat { max(8, viewport.insetBottom) }
 
+    var topTrailing: CGFloat {
+        max(trailing, viewport.trailingClearance(of: CGRect(x: viewport.width / 2, y: 0, width: viewport.width / 2, height: 46 * unit)))
+    }
+
     var portraitRect: CGRect {
         CGRect(x: leading, y: viewport.height - bottom - portraitSize - 4, width: portraitSize + 26 * unit, height: portraitSize)
     }
@@ -35,7 +39,7 @@ nonisolated struct ScreenMetrics: Equatable, Sendable {
         let width = (count > 2 ? 128 : 156) * unit
         let height = 40 * unit
         let low = leading + width / 2 + 4
-        let high = viewport.width - trailing - 96 * unit - width / 2
+        let high = viewport.width - topTrailing - 96 * unit - width / 2
         var x = min(high, max(low, projectedX))
         if count > 1 {
             let step = min(width + 8, (high - low) / CGFloat(count - 1))
