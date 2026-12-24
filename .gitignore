@@ -11,3 +11,7 @@ DerivedData/
 app/Frameworks/
 app/.product/
 app/.build.log
+art/build/
+*.blend
+*.blend1
+__pycache__/
