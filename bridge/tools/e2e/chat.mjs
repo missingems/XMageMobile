@@ -1,0 +1,64 @@
+import { player, check, done, basicAuto, PASSWORD, sleep } from "./lib.mjs";
+
+const a = await player("Ada");
+const b = await player("Bob");
+await a.connect();
+await b.connect();
+const tag = Math.random().toString(36).slice(2, 7);
+const chat = (p, channel, text) => p.wait((m) => m.type === "chat" && m.channel === channel && m.text === text, `${channel} ${text}`, 15000);
+
+a.send({ type: "chatSend", channel: "lobby", text: `before watching ${tag}` });
+await sleep(1500);
+check(!b.all.some((m) => m.type === "chat" || m.type === "log"), "lobby talk is silent until watched", b.all.filter((m) => m.type === "chat" || m.type === "log"));
+a.send({ type: "chatWatch", channel: "lobby", on: true });
+b.send({ type: "chatWatch", channel: "lobby", on: true });
+await sleep(500);
+let got = chat(b, "lobby", `hello lobby <3 ${tag}`);
+let echo = chat(a, "lobby", `hello lobby <3 ${tag}`);
+a.send({ type: "chatSend", channel: "lobby", text: `hello lobby <3 ${tag}` });
+let m = await got;
+check(m.user === a.name && m.kind === "talk" && m.mine === false && m.time > 0, "lobby chat arrives", m);
+check((await echo).mine === true, "own message is marked mine");
+
+a.send({ type: "createTable", deck: "AI/White Honor.dck", name: "e2e chat", password: PASSWORD });
+const waiting = await a.next("tableWaiting");
+b.send({ type: "joinTable", tableId: waiting.table.id, deck: "AI/White Honor.dck", password: "wrong" });
+const refused = await b.next("error", 20000);
+check(true, "wrong password is refused", refused.text);
+
+const c = await player("Cyn");
+await c.connect();
+a.send({ type: "leaveTable" });
+await sleep(500);
+a.send({ type: "createTable", deck: "AI/White Honor.dck", name: "e2e chat 2", seats: 3, password: PASSWORD });
+const three = await a.wait((x) => x.type === "tableWaiting" && x.table.name === "e2e chat 2", "3 seat table");
+check(three.table.seats.length === 3 && three.table.gameType === "Free For All", "3 seats picks Free For All", three.table.gameType);
+b.send({ type: "joinTable", tableId: three.table.id, deck: "AI/White Honor.dck", password: PASSWORD });
+await b.next("tableWaiting");
+await sleep(1000);
+got = chat(a, "table", `hello table ${tag}`);
+b.send({ type: "chatSend", channel: "table", text: `hello table ${tag}` });
+m = await got;
+check(m.user === b.name && m.kind === "talk", "table chat arrives", m);
+
+const started = [a, b, c].map((p) => p.next("gameStarted", 60000));
+c.send({ type: "joinTable", tableId: three.table.id, deck: "AI/White Honor.dck", password: PASSWORD });
+await Promise.all(started);
+await a.until(() => a.game && b.game, "game state");
+await sleep(2500);
+got = chat(b, "game", `good luck ${tag}`);
+const got2 = chat(c, "game", `good luck ${tag}`);
+a.send({ type: "chatSend", channel: "game", text: `good luck ${tag}` });
+m = await got;
+check(m.user === a.name && m.kind === "talk", "game chat arrives", m);
+await got2;
+check(true, "game chat reaches the third player");
+for (const p of [a, b, c]) p.setAuto(basicAuto());
+await b.until(() => b.log.length > 0, "a log line", 30000).catch(() => {});
+for (const p of [a, b, c]) p.auto = null;
+check(b.log.length > 0 && !b.log.some((t) => t.includes("good luck")) && !b.log.some((t) => t.includes("<font")), "log has game lines only, no talk and no HTML", b.log.slice(0, 2));
+console.log("  system lines:", [...new Set(a.all.filter((x) => x.type === "chat" && x.kind === "system").map((x) => `${x.channel}: ${x.text}`))].slice(-6));
+for (const p of [a, b, c]) p.send({ type: "disconnect" });
+await sleep(1000);
+[a, b, c].forEach((p) => p.close());
+done();

@@ -68,7 +68,8 @@ export class Player {
     this.auto = fn;
     if (fn && this.prompt) {
       const seq = this.promptSeq;
-      setTimeout(() => this.autoAnswer(this.prompt, seq), 60);
+      const prompt = this.prompt;
+      setTimeout(() => this.autoAnswer(prompt, seq), 60);
     }
   }
 
@@ -190,7 +191,7 @@ export function basicAuto({ attack = false, block = false, cast = true, keep = t
       failed.add(casting);
       return self.pass();
     }
-    if (p.kind === "ask") return self.answer({ type: "respondBoolean", value: !keep && /mulligan/i.test(p.message) });
+    if (p.kind === "ask") return self.answer({ type: "respondBoolean", value: /pass anyway/i.test(p.message) || (!keep && /mulligan/i.test(p.message)) });
     if (p.kind === "target") {
       if (p.cards?.length && p.required) return self.pick(p.cards[0].id);
       if (p.targetIds?.length) {
