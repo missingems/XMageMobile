@@ -42,7 +42,10 @@ def images():
         d = ImageDraw.Draw(image)
         d.ellipse([4, 4, w * 2 - 5, h * 2 - 5], fill=FRAME[name], outline=dark, width=12)
         r = M["coins"]["windowRadius"] * 2
-        d.ellipse([w - r, h - r, w + r, h + r], fill=(0, 0, 0, 0), outline=brass, width=14)
+        hole = Image.new("L", image.size, 0)
+        ImageDraw.Draw(hole).ellipse([w - r, h - r, w + r, h + r], fill=255)
+        image.paste((0, 0, 0, 0), (0, 0), hole)
+        d.ellipse([w - r - 14, h - r - 14, w + r + 14, h + r + 14], outline=brass, width=14)
         save(image, "coin-" + name)
     fills = {"pt": "#2A3540", "pt-hurt": "#B8323F", "pt-boost": "#1F8A6B", "loyalty": "#3A3050", "counter": "#35525A", "count": "#1E3440"}
     for name, (w, h) in M["badges"].items():
@@ -64,7 +67,9 @@ def images():
             d.polygon([(10, 60), (w * 2 - 10, 60), (w * 2 - 90, h), (w * 2 - 10, h * 2 - 60), (10, h * 2 - 60), (90, h)], fill="#A8323C", outline=brass, width=10)
         elif name == "ui-medallion":
             d.ellipse(box, fill=brass, outline=dark, width=6)
-            d.ellipse([56, 56, w * 2 - 56, h * 2 - 56], fill=(0, 0, 0, 0), outline=dark, width=6)
+            hole = Image.new("L", image.size, 0)
+            ImageDraw.Draw(hole).ellipse([56, 56, w * 2 - 56, h * 2 - 56], fill=255)
+            image.paste((0, 0, 0, 0), (0, 0), hole)
         else:
             d.ellipse(box, fill=brass, outline=dark, width=6)
             d.ellipse([36, 36, w * 2 - 36, h * 2 - 36], fill="#E0B660")
