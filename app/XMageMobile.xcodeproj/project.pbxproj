@@ -151,6 +151,7 @@
 		5A9D78EE3C2132B6906E9E73 /* PieceView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 591CD16C9B017118A515EF39 /* PieceView.swift */; };
 		5AC3ED61582354D604E1BEEA /* TitledPanel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00E3E85138898B1B426D90E2 /* TitledPanel.swift */; };
 		5BA25749B695F74339B19415 /* ManaCurveView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4703912D3959D340BACD8813 /* ManaCurveView.swift */; };
+		5BBB29F577CA3D0078CA94CC /* RevealPeek.swift in Sources */ = {isa = PBXBuildFile; fileRef = C438D9FF17EE7547718CE09C /* RevealPeek.swift */; };
 		5C6A2287510EC9F5B1A7C8DD /* SeatZone.swift in Sources */ = {isa = PBXBuildFile; fileRef = A94AB13A94E7B37339DAC3D3 /* SeatZone.swift */; };
 		5C8BA0872A64069333D40B84 /* sfx-card-hover-2.caf in Resources */ = {isa = PBXBuildFile; fileRef = 193F36EF2E33C22FC67A3DD8 /* sfx-card-hover-2.caf */; };
 		5D2BF2AA7D8CE912831B5E81 /* TableSurface.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3D1F9B23F5A64B06A619797F /* TableSurface.swift */; };
@@ -750,6 +751,7 @@
 		C25F22801693251959624ABF /* ComputerGameSetup.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ComputerGameSetup.swift; sourceTree = "<group>"; };
 		C274EB948D51220F1C72B6DF /* PieceID.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PieceID.swift; sourceTree = "<group>"; };
 		C374203E5307090730F342BF /* PortraitGrid.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PortraitGrid.swift; sourceTree = "<group>"; };
+		C438D9FF17EE7547718CE09C /* RevealPeek.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RevealPeek.swift; sourceTree = "<group>"; };
 		C4AD683DFE9D2DEEDA8CF81A /* AmountRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AmountRow.swift; sourceTree = "<group>"; };
 		C54917AC7DD2DE14209B25F5 /* DeckRole.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeckRole.swift; sourceTree = "<group>"; };
 		C5946FF74DC4F12F85597B72 /* SamplePrompts.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SamplePrompts.swift; sourceTree = "<group>"; };
@@ -1479,6 +1481,7 @@
 				73BCBC331B89A2B5EF7F2D0B /* PortraitFace.swift */,
 				82724558381D09455EBA8637 /* PromptLine.swift */,
 				F4D53C881492917B13F8EBB5 /* PromptPhrase.swift */,
+				C438D9FF17EE7547718CE09C /* RevealPeek.swift */,
 				4F706D3F32EBBA32002D0799 /* RoundIcon.swift */,
 				DABF3F9BF3A71E4C5302557D /* StackTray.swift */,
 				A795F3E7FE5CE45B1854FE72 /* StatChip.swift */,
@@ -1992,6 +1995,7 @@
 				5934D818C27541C8EE0CFA72 /* RandomDeckTile.swift in Sources */,
 				EA6A70645B169FD223AE0BB4 /* RemotePush.swift in Sources */,
 				650AEE3E9F900ED701BBF3DE /* RenameDeckPanel.swift in Sources */,
+				5BBB29F577CA3D0078CA94CC /* RevealPeek.swift in Sources */,
 				9A2E70225FC3F6F28887989F /* RevealedGroup.swift in Sources */,
 				8852308255A86727EB4C8299 /* Ribbon.swift in Sources */,
 				A2063703818129E8F3C80825 /* RibbonShape.swift in Sources */,

@@ -112,7 +112,8 @@ final class TableModel {
         if let placement = layout.pieces[.card(id)] { return layout.camera.project(placement.position) }
         if let index = state?.players.firstIndex(where: { $0.id == id }), let player = state?.players[index] {
             let rect = portraitRect(for: player.id)
-            return CGPoint(x: rect.midX, y: rect.midY)
+            let isMine = player.id == (state?.me ?? state?.players.first)?.id
+            return CGPoint(x: rect.midX, y: isMine ? rect.minY : rect.minY + 46 * metrics.unit)
         }
         return nil
     }

@@ -27,6 +27,7 @@ struct PlayerBadge: View {
     }
 
     private var colors: [String] { ManaIdentity.colors(of: player, in: state) }
+    private var shortName: String { player.name.replacing(/^Computer (?=\d)/, with: "CPU ") }
     private var stats: [PlayerStat] { PlayerStats.stats(for: player, in: state, showsHand: !isMine) }
 
     private var description: String {
@@ -60,7 +61,7 @@ struct PlayerBadge: View {
             HStack(spacing: 5 * unit) {
                 face
                 if isFocused == false {
-                    Text(player.name)
+                    Text(shortName)
                         .font(.display(13 * unit))
                         .foregroundStyle(Theme.parchment)
                         .lineLimit(1)

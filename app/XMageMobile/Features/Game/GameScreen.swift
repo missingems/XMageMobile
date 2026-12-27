@@ -9,6 +9,7 @@ struct GameScreen: View {
     @State private var showsChat = false
     @State private var confirmsConcede = false
     @State private var seenReveals: Set<String> = []
+    @State private var peek: RevealedGroup?
     @State private var talk: ChatMessage?
     @State private var insets = EdgeInsets()
 
@@ -58,9 +59,13 @@ struct GameScreen: View {
         .onChange(of: store.game?.revealed?.map(\.signature) ?? []) { _, signatures in
             let fresh = (store.game?.revealed ?? []).filter { !seenReveals.contains($0.signature) }
             seenReveals.formUnion(signatures)
-            if let newest = fresh.last, store.presentedPrompt == nil, model.zone == nil {
-                reveal(newest)
-            }
+            if let newest = fresh.last { peek = newest }
+        }
+        .task(id: peek?.signature) {
+            guard peek != nil else { return }
+            try? await Task.sleep(for: .seconds(5))
+            guard !Task.isCancelled else { return }
+            peek = nil
         }
         .task(id: store.latestTalk?.id) {
             guard let line = store.latestTalk else {
@@ -222,6 +227,14 @@ struct GameScreen: View {
                     .allowsHitTesting(false)
                     .transition(.scale(scale: 0.7).combined(with: .opacity))
             }
+            if let peek, model.inspected == nil, model.zone == nil {
+                RevealPeek(group: peek, unit: model.metrics.unit) { reveal(peek) }
+                    .fixedSize()
+                    .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+                    .padding(.leading, model.metrics.leading)
+                    .padding(.top, viewport.insetTop + 60 * model.metrics.unit)
+                    .transition(.move(edge: .leading).combined(with: .opacity))
+            }
             if let card = model.inspected {
                 Theme.ink.opacity(0.35)
                     .contentShape(.rect)
@@ -261,6 +274,7 @@ struct GameScreen: View {
         }
         .animation(.snappy(duration: 0.25), value: model.inspected?.id)
         .animation(.snappy(duration: 0.25), value: model.zone?.id)
+        .animation(.snappy(duration: 0.25), value: peek?.signature)
         .animation(.snappy(duration: 0.25), value: model.turnCall)
         .animation(.snappy(duration: 0.25), value: showsChat)
     }
@@ -271,6 +285,7 @@ struct GameScreen: View {
     }
 
     private func reveal(_ group: RevealedGroup) {
+        peek = nil
         model.zone = ZoneRequest(title: group.heading, cards: group.cards)
     }
 
