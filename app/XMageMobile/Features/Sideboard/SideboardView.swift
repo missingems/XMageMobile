@@ -59,7 +59,7 @@ struct SideboardView: View {
         }
         .presentationBackground(Theme.ink)
         .interactiveDismissDisabled()
-        .task(id: session.id) {
+        .task(id: session.deadline) {
             let wait = session.deadline.timeIntervalSinceNow - Self.autoSubmitLead
             if wait > 0 {
                 try? await Task.sleep(for: .seconds(wait))

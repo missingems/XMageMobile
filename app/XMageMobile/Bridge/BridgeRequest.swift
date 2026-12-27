@@ -1,7 +1,7 @@
 import Foundation
 
 nonisolated enum BridgeRequest: Sendable {
-    case connect(server: String, port: Int, username: String)
+    case connect(server: String, port: Int, username: String, restoreSessionId: String?, resumeToken: String?)
     case disconnect
     case reconnect
     case startAIGame(ComputerGameSetup)
@@ -23,8 +23,10 @@ nonisolated enum BridgeRequest: Sendable {
 
     private var fields: [String: Any] {
         switch self {
-        case let .connect(server, port, username):
-            ["type": "connect", "server": server, "port": port, "username": username]
+        case let .connect(server, port, username, restoreSessionId, resumeToken):
+            Self.compact(["type": "connect", "server": server, "username": username,
+                          "restoreSessionId": restoreSessionId, "resumeToken": resumeToken])
+                .merging(["port": port]) { _, new in new }
         case .disconnect:
             ["type": "disconnect"]
         case .reconnect:

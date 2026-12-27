@@ -17,6 +17,7 @@ struct RootView: View {
             if store.isInGame {
                 GameScreen()
                     .overlay { PromptOverlay() }
+                    .overlay { ConnectionLostOverlay() }
                     .transition(.opacity)
             } else {
                 ShellView()
@@ -45,6 +46,7 @@ struct RootView: View {
             if !playing {
                 StayAtTable.shared.release()
                 if router.screen != .online { router.home() }
+                if store.phase == .idle, !isStaged { ConnectionKeeper.shared.connectIfNeeded(store) }
             }
         }
         .onChange(of: store.waitingTable?.id) { _, id in
@@ -102,6 +104,8 @@ struct RootView: View {
             self.leftAt = nil
             if store.phase.isConnected {
                 if Date.now.timeIntervalSince(leftAt) > 5 { store.reconnect() }
+            } else if store.isInGame {
+                store.reconnect()
             } else {
                 ConnectionKeeper.shared.connectIfNeeded(store)
             }

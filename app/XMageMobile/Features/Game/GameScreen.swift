@@ -80,14 +80,18 @@ struct GameScreen: View {
         }
         .sheet(item: $store.presentedPrompt) { prompt in
             PromptSheet(prompt: prompt)
+                .overlay { ConnectionLostOverlay() }
         }
         .sheet(item: sideSheet) { sheet in
-            switch sheet {
-            case let .sideboard(session):
-                SideboardView(session: session)
-            default:
-                NextGameWaitView(onLeave: store.leaveGame)
+            Group {
+                switch sheet {
+                case let .sideboard(session):
+                    SideboardView(session: session)
+                default:
+                    NextGameWaitView(onLeave: store.leaveGame)
+                }
             }
+            .overlay { ConnectionLostOverlay() }
         }
         .sheet(isPresented: $showsLog) {
             GameLogView(lines: store.log)

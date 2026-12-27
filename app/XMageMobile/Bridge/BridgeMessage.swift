@@ -3,12 +3,13 @@ import Foundation
 nonisolated enum BridgeMessage: Sendable {
     case hello(xmageVersion: String, defaultServer: String, defaultPort: Int)
     case decks([String])
-    case status(state: String, message: String, username: String?, allowsComputer: Bool?, deckTypes: [String], gameTypes: [GameType])
+    case status(state: String, message: String, username: String?, allowsComputer: Bool?, deckTypes: [String], gameTypes: [GameType],
+                sessionId: String?, resumeToken: String?, resumed: Bool)
     case tables([OnlineTable], rating: Int?)
     case tableWaiting(OnlineTable, isOwner: Bool)
     case tableClosed(String)
     case tableReady(deck: String, opponentDeck: String)
-    case gameStarted(gameId: String, playerId: String)
+    case gameStarted(gameId: String, playerId: String, online: Bool?)
     case game(GameState)
     case prompt(Prompt)
     case waiting(String)
@@ -32,6 +33,7 @@ extension BridgeMessage: Decodable {
         case deck, opponentDeck, gameId, playerId, prompt, text, won, gameInfo, matchInfo
         case allowsComputer, deckTypes, tables, table, isOwner, rating
         case seconds, main, sideboard, automatic, gameTypes, problems
+        case sessionId, resumeToken, resumed, online
     }
 
     init(from decoder: Decoder) throws {
@@ -54,7 +56,10 @@ extension BridgeMessage: Decodable {
                 username: try c.decodeIfPresent(String.self, forKey: .username),
                 allowsComputer: try c.decodeIfPresent(Bool.self, forKey: .allowsComputer),
                 deckTypes: try c.decodeIfPresent([String].self, forKey: .deckTypes) ?? [],
-                gameTypes: try c.decodeIfPresent([GameType].self, forKey: .gameTypes) ?? [])
+                gameTypes: try c.decodeIfPresent([GameType].self, forKey: .gameTypes) ?? [],
+                sessionId: try c.decodeIfPresent(String.self, forKey: .sessionId),
+                resumeToken: try c.decodeIfPresent(String.self, forKey: .resumeToken),
+                resumed: try c.decodeIfPresent(Bool.self, forKey: .resumed) ?? false)
         case "tables":
             self = .tables(
                 try c.decodeIfPresent([OnlineTable].self, forKey: .tables) ?? [],
@@ -66,7 +71,7 @@ extension BridgeMessage: Decodable {
         case "tableReady":
             self = .tableReady(deck: try text(.deck), opponentDeck: try text(.opponentDeck))
         case "gameStarted":
-            self = .gameStarted(gameId: try text(.gameId), playerId: try text(.playerId))
+            self = .gameStarted(gameId: try text(.gameId), playerId: try text(.playerId), online: try c.decodeIfPresent(Bool.self, forKey: .online))
         case "game":
             self = .game(try c.decode(GameState.self, forKey: .state))
         case "prompt":

@@ -3,7 +3,13 @@ import Observation
 
 @Observable
 final class GameStore {
-    private(set) var phase: ConnectionPhase = .idle
+    private(set) var phase: ConnectionPhase = .idle {
+        didSet {
+            guard case .failed = phase else { return }
+            isReconnecting = false
+            StayAtTable.shared.release()
+        }
+    }
     private(set) var xmageVersion: String?
     private(set) var username: String?
     private(set) var decks: [String] = []
@@ -71,11 +77,21 @@ final class GameStore {
     private var outgoing: Task<Void, Never>?
     private var pendingLogin: ServerSettings?
     private var lastComputerGame: ComputerGameSetup?
+    private var leftGameId: String?
+    private var hasLeftGame = false
+    private var acceptsTable = false
+    private var resumeCheck: Task<Void, Never>?
 
     var isInGame: Bool { game != nil || phase == .playing || (phase == .startingGame && lastComputerGame != nil) }
 
     func connect(_ settings: ServerSettings) {
         disconnect()
+        phase = .reachingBridge
+        pendingLogin = settings
+        open(settings)
+    }
+
+    private func open(_ settings: ServerSettings) {
         let connection: any BridgeTransport
         if settings.usesMacBridge {
             guard let url = settings.bridgeURL else {
@@ -91,8 +107,6 @@ final class GameStore {
             let folders = [Bundle.main.url(forResource: "decks", withExtension: nil), samples].compactMap { $0 }
             connection = EmbeddedBridge(decksPath: folders.map { $0.path(percentEncoded: false) }.joined(separator: ":"))
         }
-        phase = .reachingBridge
-        pendingLogin = settings
         self.connection = connection
         listener = Task { [weak self] in
             for await event in connection.events() {
@@ -115,6 +129,9 @@ final class GameStore {
         leaveTable()
         isOnlineMatch = false
         lastComputerGame = setup
+        leftGameId = game?.gameId ?? leftGameId
+        hasLeftGame = false
+        rememberMatch(online: false)
         resetGame()
         phase = .startingGame
         send(.startAIGame(setup))
@@ -125,9 +142,18 @@ final class GameStore {
     }
 
     func reconnect() {
-        guard connection != nil, phase.isConnected else { return }
-        isReconnecting = true
-        send(.reconnect)
+        if case .failed = phase {
+            guard isInGame, !isReconnecting, let pendingLogin else { return }
+            isReconnecting = true
+            if connection == nil {
+                open(pendingLogin)
+            } else {
+                send(loginRequest(pendingLogin))
+            }
+        } else if connection != nil, phase.isConnected {
+            isReconnecting = true
+            send(.reconnect)
+        }
     }
 
     func say(_ text: String, in channel: ChatChannel) {
@@ -149,20 +175,23 @@ final class GameStore {
     }
 
     func leaveGame() {
+        leftGameId = game?.gameId ?? leftGameId
+        hasLeftGame = true
+        lastComputerGame = nil
+        guard connection != nil, phase.isConnected, !isReconnecting else {
+            disconnect()
+            return
+        }
         send(.leaveGame)
         resetGame()
-        lastComputerGame = nil
         isOnlineMatch = false
-        phase = connection == nil ? .idle : .lobby
-        if connection != nil {
-            send(.watchTables(true))
-        }
+        phase = .lobby
+        send(.watchTables(true))
     }
 
     func createTable(_ setup: TableSetup) {
         guard phase == .lobby else { return }
-        isSeating = true
-        tableChat = []
+        prepareSeat()
         send(.createTable(setup))
     }
 
@@ -175,12 +204,19 @@ final class GameStore {
 
     func joinTable(_ table: OnlineTable, deck: DeckChoice, password: String?) {
         guard phase == .lobby else { return }
-        isSeating = true
-        tableChat = []
+        prepareSeat()
         send(.joinTable(id: table.id, deck: deck, password: password))
     }
 
+    private func prepareSeat() {
+        isSeating = true
+        hasLeftGame = false
+        tableChat = []
+        rememberMatch(online: true)
+    }
+
     func leaveTable() {
+        acceptsTable = false
         guard waitingTable != nil || isSeating else { return }
         send(.leaveTable)
         waitingTable = nil
@@ -189,13 +225,14 @@ final class GameStore {
     }
 
     func concede() {
-        send(.playerAction(.concede))
+        perform(.concede)
     }
 
     func perform(_ action: PlayerAction) {
         send(.playerAction(action))
-        if prompt?.kind == .select {
+        if action.endsWait(stackIsEmpty: game?.stack.isEmpty ?? true) {
             prompt = nil
+            presentedPrompt = nil
         }
     }
 
@@ -317,7 +354,57 @@ final class GameStore {
         }
     }
 
+    private func loginRequest(_ login: ServerSettings) -> BridgeRequest {
+        let ticket = ResumeTicket.load(for: login)
+        return .connect(server: login.serverHost, port: login.serverPort, username: login.username,
+                        restoreSessionId: ticket.sessionId, resumeToken: ticket.resumeToken)
+    }
+
+    private func rememberMatch(online: Bool) {
+        guard let pendingLogin else { return }
+        var ticket = ResumeTicket.load(for: pendingLogin)
+        ticket.isOnlineMatch = online
+        ticket.save()
+    }
+
+    private func rememberSession(id: String?, token: String?) {
+        guard let pendingLogin else { return }
+        var ticket = ResumeTicket.load(for: pendingLogin)
+        ticket.sessionId = id ?? ticket.sessionId
+        ticket.resumeToken = token ?? ticket.resumeToken
+        ticket.save()
+    }
+
+    private func expectGame() {
+        guard !isAwaitingNextGame, sideboarding == nil, result == nil else { return }
+        resumeCheck?.cancel()
+        resumeCheck = Task {
+            try? await Task.sleep(for: .seconds(17))
+            guard !Task.isCancelled else { return }
+            endMatch("That game ended while you were away.")
+        }
+    }
+
+    private func endMatch(_ text: String) {
+        clearBetweenGames()
+        StayAtTable.shared.release()
+        if game == nil {
+            phase = .lobby
+            lobbyAlert = text
+            send(.watchTables(true))
+        } else {
+            result = GameResult(won: true, summary: text)
+        }
+    }
+
+    private func abandonStart() {
+        lastComputerGame = nil
+        phase = .lobby
+        send(.watchTables(true))
+    }
+
     private func resetGame() {
+        resumeCheck?.cancel()
         game = nil
         prompt = nil
         presentedPrompt = nil
@@ -349,6 +436,7 @@ final class GameStore {
         isTableOwner = false
         isSeating = false
         isOnlineMatch = false
+        acceptsTable = false
         allowsComputer = true
         deckTypes = []
         gameTypes = [.duel]
@@ -364,6 +452,7 @@ final class GameStore {
         case let .closed(reason):
             connection = nil
             listener = nil
+            isReconnecting = false
             if phase == .reachingBridge {
                 phase = .failed("Couldn't reach the bridge. \(reason ?? "")")
             } else if phase != .idle {
@@ -372,26 +461,59 @@ final class GameStore {
         }
     }
 
+    private func isFromLeftGame(_ message: BridgeMessage) -> Bool {
+        switch message {
+        case let .gameStarted(gameId, _, _):
+            guard hasLeftGame else { return false }
+            if gameId == leftGameId {
+                send(.leaveGame)
+                return true
+            }
+            hasLeftGame = false
+            return false
+        case .sideboard:
+            if hasLeftGame { send(.leaveGame) }
+            return hasLeftGame
+        case let .game(state):
+            return hasLeftGame || (leftGameId != nil && state.gameId == leftGameId)
+        case let .prompt(next):
+            return hasLeftGame || (leftGameId != nil && next.gameId == leftGameId)
+        case .gameEnd:
+            return hasLeftGame || game == nil
+        case .waiting, .gameOver, .sideboardDone, .sideboardRejected, .matchEnded:
+            return hasLeftGame
+        default:
+            return false
+        }
+    }
+
     private func handle(_ message: BridgeMessage) {
+        guard !isFromLeftGame(message) else { return }
         switch message {
         case let .hello(version, _, _):
             xmageVersion = version
-            if let login = pendingLogin {
-                phase = .loggingIn
-                send(.connect(server: login.serverHost, port: login.serverPort, username: login.username))
+            if let pendingLogin {
+                if case .failed = phase {} else { phase = .loggingIn }
+                send(loginRequest(pendingLogin))
             }
         case let .decks(names):
             decks = names
-        case let .status(state, text, name, computer, types, games):
+        case let .status(state, text, name, computer, types, games, sessionId, token, resumed):
             switch state {
             case "connected":
                 username = name
                 allowsComputer = computer ?? true
                 deckTypes = types
                 if !games.isEmpty { gameTypes = games }
+                rememberSession(id: sessionId, token: token)
                 if isReconnecting {
                     isReconnecting = false
+                    if case .failed = phase {
+                        phase = .playing
+                        expectGame()
+                    }
                 } else {
+                    acceptsTable = resumed
                     phase = .lobby
                     send(.watchTables(true))
                 }
@@ -404,7 +526,7 @@ final class GameStore {
                 if text.localizedCaseInsensitiveContains("version") {
                     EngineUpdater.shared.check()
                 }
-            case "disconnected" where phase.isConnected:
+            case "disconnected" where phase.isConnected || isReconnecting:
                 isReconnecting = false
                 phase = .failed(text)
             default:
@@ -412,9 +534,12 @@ final class GameStore {
             }
         case let .tableReady(deck, opponent):
             matchup = (deck, opponent)
-        case .gameStarted:
-            if waitingTable != nil || isOnlineMatch {
-                isOnlineMatch = true
+        case let .gameStarted(_, _, online):
+            resumeCheck?.cancel()
+            acceptsTable = false
+            let remembered = pendingLogin.flatMap { ResumeTicket.load(for: $0).isOnlineMatch }
+            isOnlineMatch = online ?? (waitingTable != nil || isOnlineMatch || remembered == true)
+            if isOnlineMatch {
                 waitingTable = nil
                 isSeating = false
                 result = nil
@@ -432,18 +557,21 @@ final class GameStore {
             rating = myRating ?? rating
             hasLoadedTables = true
         case let .tableWaiting(table, owner):
-            if isSeating || waitingTable != nil {
+            if isSeating || waitingTable != nil || acceptsTable {
                 waitingTable = table
                 isTableOwner = owner
                 isSeating = false
             }
         case let .tableClosed(text):
+            acceptsTable = false
+            StayAtTable.shared.release()
             if waitingTable != nil {
                 waitingTable = nil
                 isTableOwner = false
                 lobbyAlert = text
             }
         case let .game(state):
+            resumeCheck?.cancel()
             matchStats.record(state, previous: game)
             game = state
             if phase != .playing { phase = .playing }
@@ -463,7 +591,10 @@ final class GameStore {
             if isSeating || (phase == .lobby && !text.isEmpty) {
                 isSeating = false
                 lobbyAlert = text
-            } else if phase == .startingGame || phase == .loggingIn {
+            } else if phase == .startingGame {
+                abandonStart()
+                lobbyAlert = text
+            } else if phase == .loggingIn {
                 phase = .failed(text)
             } else {
                 showBanner(text)
@@ -476,12 +607,27 @@ final class GameStore {
             let matchContinues = isOnlineMatch && matchInfo.localizedStandardContains("need")
             let showsMatch = isOnlineMatch && !matchInfo.isEmpty
             let ended = GameResult(won: won, summary: showsMatch ? "\(info)\n\(matchInfo)" : info)
+            resumeCheck?.cancel()
+            if !matchContinues { StayAtTable.shared.release() }
             if matchContinues {
                 holdResultForSideboarding(ended)
             } else {
                 result = ended
             }
         case let .sideboard(deck, seconds, main, sideboard):
+            resumeCheck?.cancel()
+            let deadline = Date.now.addingTimeInterval(TimeInterval(seconds))
+            if var current = sideboarding, current.holdsSameCards(main: main, sideboard: sideboard) {
+                current.deadline = deadline
+                sideboarding = current
+                isSubmittingDeck = false
+                break
+            }
+            if game == nil, phase == .lobby {
+                isOnlineMatch = true
+                phase = .playing
+                send(.watchTables(false))
+            }
             let previous = pendingResult ?? result
             pendingResultTask?.cancel()
             pendingResultTask = nil
@@ -496,7 +642,7 @@ final class GameStore {
                 deckName: deck,
                 main: main,
                 sideboard: sideboard,
-                deadline: .now.addingTimeInterval(TimeInterval(seconds)),
+                deadline: deadline,
                 previousGame: previous)
         case let .sideboardDone(automatic):
             guard sideboarding != nil else { break }
@@ -510,13 +656,14 @@ final class GameStore {
             isSubmittingDeck = false
             sideboardMessage = text
         case let .matchEnded(text):
-            clearBetweenGames()
-            result = GameResult(won: true, summary: text)
+            resumeCheck?.cancel()
+            endMatch(text)
         case let .chat(line):
             receive(line)
         case let .deckProblems(problems):
             deckProblems = problems
             isSeating = false
+            if phase == .startingGame { abandonStart() }
         case .unknown:
             break
         }
