@@ -6,6 +6,7 @@ struct MulliganScreen: View {
 
     @Environment(GameStore.self) private var store
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.scenePhase) private var scenePhase
     @State private var zoomed: Card?
     @State private var isDealt = false
 
@@ -48,9 +49,10 @@ struct MulliganScreen: View {
                 TableCardZoom(card: zoomed) { self.zoomed = nil }
             }
         }
-        .task(id: prompt.id) {
-            isDealt = false
+        .task(id: scenePhase) {
+            guard scenePhase == .active, !isDealt else { return }
             try? await Task.sleep(for: .milliseconds(120))
+            guard !Task.isCancelled else { return }
             SoundBox.shared.play(.cardDraw)
             withAnimation(reduceMotion ? nil : .spring(duration: 0.45, bounce: 0.25)) { isDealt = true }
         }

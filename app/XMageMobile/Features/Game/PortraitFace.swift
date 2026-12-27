@@ -26,8 +26,10 @@ struct PortraitFace: View {
         .frame(width: size, height: size)
         .overlay {
             if isSelectable {
-                Circle().stroke(Theme.azure, lineWidth: 4).padding(-4)
-                    .phaseAnimator([1.0, 0.35]) { view, opacity in view.opacity(opacity) } animation: { _ in .easeInOut(duration: 0.6) }
+                Circle().stroke(Theme.azure, lineWidth: 5).padding(-4)
+                    .shadow(color: Theme.azure, radius: 8)
+                Circle().stroke(Theme.azure.opacity(0.6), lineWidth: 6).padding(-10)
+                    .phaseAnimator([1.0, 0.2]) { view, opacity in view.opacity(opacity) } animation: { _ in .easeInOut(duration: 0.6) }
             } else if isActive {
                 Circle().stroke(Theme.ember, lineWidth: 3).padding(-3)
             }

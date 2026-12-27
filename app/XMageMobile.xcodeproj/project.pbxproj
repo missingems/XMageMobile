@@ -21,6 +21,7 @@
 		08F5D3B3213BA3698CF13D91 /* sfx-creature-land-2.caf in Resources */ = {isa = PBXBuildFile; fileRef = 9C4659F379CD8F69063E2A93 /* sfx-creature-land-2.caf */; };
 		096BD88E95E1D89BCBFB54DC /* ModalLayer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 763CD4BF1862D592FE3C163F /* ModalLayer.swift */; };
 		09A9137779C77947A23BAD0A /* MulliganScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 536635539347D4403E9184EB /* MulliganScreen.swift */; };
+		09EBCBACD8540E4DAA9B392C /* GameState+Targets.swift in Sources */ = {isa = PBXBuildFile; fileRef = CFA72D663BE704392BAFCB2B /* GameState+Targets.swift */; };
 		0A5DA23A35700CA64CFE57AA /* ShellRouter.swift in Sources */ = {isa = PBXBuildFile; fileRef = D9C43C9C01B2F9E350D722DE /* ShellRouter.swift */; };
 		0AA07C6FA288DAF42F44D432 /* SampleScriptSteps.swift in Sources */ = {isa = PBXBuildFile; fileRef = A17984A053AD9F040DC80BE0 /* SampleScriptSteps.swift */; };
 		0B0A9076C045B2CD646C63CC /* sfx-spell-white.caf in Resources */ = {isa = PBXBuildFile; fileRef = DF4030A8C135D87235EFE022 /* sfx-spell-white.caf */; };
@@ -791,6 +792,7 @@
 		CDEB7A17A7553EA7FD2014CD /* sfx-toy-bell.caf */ = {isa = PBXFileReference; path = "sfx-toy-bell.caf"; sourceTree = "<group>"; };
 		CE7B6045A348C230B11D405B /* TableFilter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TableFilter.swift; sourceTree = "<group>"; };
 		CEA6DB3B76671960FB06CD6B /* BrassSegments.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BrassSegments.swift; sourceTree = "<group>"; };
+		CFA72D663BE704392BAFCB2B /* GameState+Targets.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "GameState+Targets.swift"; sourceTree = "<group>"; };
 		CFAE1CBF6BA014BF470BE06E /* table.usdz */ = {isa = PBXFileReference; lastKnownFileType = file.usdz; path = table.usdz; sourceTree = "<group>"; };
 		D0798FC36CCE6FE5DC3DF8F7 /* TurnRibbon.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TurnRibbon.swift; sourceTree = "<group>"; };
 		D0B0EE8960445925B046B47E /* HandLayout.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HandLayout.swift; sourceTree = "<group>"; };
@@ -1049,6 +1051,7 @@
 				56AF62197AFF71F542E3BD38 /* DeckChoice.swift */,
 				994DC5A5360A4AAEAB6AEFE4 /* DeckProblem.swift */,
 				491E4725ED6472C2FFE5F80D /* GameState.swift */,
+				CFA72D663BE704392BAFCB2B /* GameState+Targets.swift */,
 				EA9F3457BF8B7788DBBC5E07 /* GameStep.swift */,
 				8DDB5E27360D9518A3BB4961 /* GameType.swift */,
 				3C3C0497EDE649F4ECF7915F /* ManaPool.swift */,
@@ -1970,6 +1973,7 @@
 				01EF69F451C220F79F304DA7 /* GamePanel.swift in Sources */,
 				222ED943DCD66C7FA5B034F7 /* GameResult.swift in Sources */,
 				76A725569567DE4BA949ABD1 /* GameScreen.swift in Sources */,
+				09EBCBACD8540E4DAA9B392C /* GameState+Targets.swift in Sources */,
 				0C4477C3244B0D778C7C51F4 /* GameState.swift in Sources */,
 				D0A3A449202A6A21F2772919 /* GameStep.swift in Sources */,
 				3A1E1D60F9562F17E055A234 /* GameStore+Chat.swift in Sources */,

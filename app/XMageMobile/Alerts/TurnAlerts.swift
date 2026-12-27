@@ -73,7 +73,7 @@ final class TurnAlerts {
         content.sound = copy.group == .chat ? .default
             : UNNotificationSound(named: UNNotificationSoundName("sfx-your-turn-notify.caf"))
         content.threadIdentifier = gameId ?? "table"
-        content.interruptionLevel = copy.group == .chat ? .passive : .active
+        content.interruptionLevel = .active
         content.userInfo = AlertRoute(kind: copy.group.rawValue, gameId: gameId).userInfo
         let identifier = "\(copy.group.rawValue)-\(gameId ?? "table")"
         let center = UNUserNotificationCenter.current()

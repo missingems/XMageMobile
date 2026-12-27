@@ -18,7 +18,11 @@ nonisolated enum PromptPhrase {
             return state.isMyTurn ? "Your \(step?.phrase ?? "turn")" : "Their \(step?.phrase ?? "turn")"
         }
         switch prompt.kind {
-        case .target: return "\(prompt.message) · Tap a blue glow"
+        case .target:
+            let offered = Set(prompt.targetIds ?? [])
+            let players = state.players.filter { offered.contains($0.id) }
+            if !players.isEmpty, players.count == offered.count { return "\(prompt.message) · Tap a glowing player" }
+            return "\(prompt.message) · Tap a blue glow"
         case .mana, .xmana: return "\(prompt.message) · Tap your lands"
         default: return prompt.message.isEmpty ? nil : prompt.message
         }

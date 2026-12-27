@@ -573,10 +573,11 @@ final class GameStore {
         case let .game(state):
             resumeCheck?.cancel()
             matchStats.record(state, previous: game)
-            game = state
+            game = state.marking(prompt)
             if phase != .playing { phase = .playing }
         case let .prompt(next):
             prompt = next
+            game = game?.marking(next)
             waitingText = nil
             presentedPrompt = next.needsSheet ? next : nil
             onEvent?(.prompt(next))

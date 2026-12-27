@@ -27,7 +27,7 @@ struct PhaseStrip: View {
                         }
                 }
             }
-            Text("\(state.isMyTurn ? "You" : "Them") · \(current?.title ?? "") · \(state.turn)")
+            Text(current.map { "\(state.isMyTurn ? "You" : "Them") · \($0.title) · \(state.turn)" } ?? "Getting ready")
                 .font(.display(10.5 * unit))
                 .foregroundStyle(Theme.parchment)
         }
@@ -36,6 +36,6 @@ struct PhaseStrip: View {
         .background { HUDPlate(fill: Theme.night, radius: 14 * unit) }
         .animation(.snappy, value: current)
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel("\(state.isMyTurn ? "Your" : "Opponent’s") turn \(state.turn), \(current?.title ?? "")")
+        .accessibilityLabel(current.map { "\(state.isMyTurn ? "Your" : "Opponent’s") turn \(state.turn), \($0.title)" } ?? "Getting ready")
     }
 }
