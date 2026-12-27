@@ -34,7 +34,7 @@ struct ChoicePlaque: View {
                 Spacer(minLength: 0)
             }
             .foregroundStyle(.white)
-            .padding(.horizontal, 14)
+            .padding(.horizontal, 24)
             .frame(maxWidth: .infinity, minHeight: height, maxHeight: height)
             .background { plate }
             .contentShape(.rect)

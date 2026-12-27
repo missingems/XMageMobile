@@ -10,9 +10,9 @@ struct TitledPanel<Content: View>: View {
 
     var body: some View {
         content
-            .padding(.horizontal, 20)
-            .padding(.top, 34)
-            .padding(.bottom, 18)
+            .padding(.horizontal, 32)
+            .padding(.top, 44)
+            .padding(.bottom, 28)
             .background { PanelSurface(surface: surface) }
             .foregroundStyle(surface == .wood ? Theme.parchment : Theme.ink)
             .overlay(alignment: .top) {

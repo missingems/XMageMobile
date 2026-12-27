@@ -14,7 +14,6 @@ struct GameScreen: View {
     @State private var insets = EdgeInsets()
 
     var body: some View {
-        @Bindable var store = store
         ZStack {
             Theme.night.ignoresSafeArea()
             Color.clear
@@ -78,11 +77,7 @@ struct GameScreen: View {
             guard !Task.isCancelled else { return }
             talk = nil
         }
-        .sheet(item: $store.presentedPrompt) { prompt in
-            PromptSheet(prompt: prompt)
-                .overlay { ConnectionLostOverlay() }
-        }
-        .sheet(item: sideSheet) { sheet in
+        .fullScreenCover(item: sideSheet) { sheet in
             Group {
                 switch sheet {
                 case let .sideboard(session):
@@ -92,6 +87,8 @@ struct GameScreen: View {
                 }
             }
             .overlay { ConnectionLostOverlay() }
+            .statusBarHidden()
+            .persistentSystemOverlays(.hidden)
         }
         .sheet(isPresented: $showsLog) {
             GameLogView(lines: store.log)

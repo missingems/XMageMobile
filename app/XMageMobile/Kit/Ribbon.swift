@@ -12,8 +12,8 @@ struct Ribbon: View {
             .minimumScaleFactor(0.6)
             .foregroundStyle(Theme.parchment)
             .shadow(color: .black.opacity(0.55), radius: 0, y: 1.5)
-            .padding(.horizontal, size * 1.7)
-            .padding(.vertical, size * 0.3)
+            .padding(.horizontal, size * 2.2)
+            .padding(.vertical, size * 0.6)
             .background {
                 NineSlice(name: "ui-ribbon") {
                     ZStack {

@@ -8,7 +8,7 @@ struct GamePanel<Content: View>: View {
 
     var body: some View {
         content
-            .padding(18)
+            .padding(28)
             .background { PanelSurface(surface: surface == .wood ? .wood : .parchment) }
             .foregroundStyle(surface == .wood ? Theme.parchment : Theme.ink)
     }

@@ -270,7 +270,6 @@
 		9CA749CE5BD805CD01D0F642 /* badge-count.png in Resources */ = {isa = PBXBuildFile; fileRef = 633DD1F7876C508990945441 /* badge-count.png */; };
 		9CB3DD5A8FA916517B1570D3 /* LifeGem.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7722C5C256D257DE1E8D2CA5 /* LifeGem.swift */; };
 		9D06D3C568A69C1B9591FBC0 /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2D8990B7047370DC757611F /* RootView.swift */; };
-		9D1B111C70EEAC88A4EED98B /* PromptSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 767D91350D447D72C1E8A148 /* PromptSheet.swift */; };
 		9D324C2E14DB1C6CCD0ED645 /* ScreenHeader.swift in Sources */ = {isa = PBXBuildFile; fileRef = B8832EB5233E8CCE6F784247 /* ScreenHeader.swift */; };
 		9DC650FD1499A3DE6498D283 /* PromptOverlay.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9D18DC31EE191B1781088A5F /* PromptOverlay.swift */; };
 		9E99B6192F03333DA32D4D18 /* ChatBubble.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0FEA6A0D693393BEE1C4F55 /* ChatBubble.swift */; };
@@ -639,7 +638,6 @@
 		761161383D77D8DA91A3A900 /* XMageMobileApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = XMageMobileApp.swift; sourceTree = "<group>"; };
 		763CD4BF1862D592FE3C163F /* ModalLayer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ModalLayer.swift; sourceTree = "<group>"; };
 		764D8F6C1CAFA0CCA67592C3 /* BridgeTransport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BridgeTransport.swift; sourceTree = "<group>"; };
-		767D91350D447D72C1E8A148 /* PromptSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PromptSheet.swift; sourceTree = "<group>"; };
 		768C993B446B4670A7D55583 /* WelcomePanel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WelcomePanel.swift; sourceTree = "<group>"; };
 		770CBD1ECA49AF30D78F1FCF /* DockAction.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DockAction.swift; sourceTree = "<group>"; };
 		7722C5C256D257DE1E8D2CA5 /* LifeGem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LifeGem.swift; sourceTree = "<group>"; };
@@ -1028,7 +1026,6 @@
 				EC8BC301CC3975107E702437 /* PromptBoard.swift */,
 				DC7B91C6303EEDF940573CA2 /* PromptCard.swift */,
 				9D18DC31EE191B1781088A5F /* PromptOverlay.swift */,
-				767D91350D447D72C1E8A148 /* PromptSheet.swift */,
 				74614EDB1C2DDACCB3EE1D05 /* TableCardZoom.swift */,
 				91A8EA9E696A10D7A7224969 /* TargetBoard.swift */,
 			);
@@ -2050,7 +2047,6 @@
 				F4306A81A8483292C22587A3 /* PromptLine.swift in Sources */,
 				9DC650FD1499A3DE6498D283 /* PromptOverlay.swift in Sources */,
 				FAC4051C3AAA85320B506E38 /* PromptPhrase.swift in Sources */,
-				9D1B111C70EEAC88A4EED98B /* PromptSheet.swift in Sources */,
 				5934D818C27541C8EE0CFA72 /* RandomDeckTile.swift in Sources */,
 				EA6A70645B169FD223AE0BB4 /* RemotePush.swift in Sources */,
 				650AEE3E9F900ED701BBF3DE /* RenameDeckPanel.swift in Sources */,
