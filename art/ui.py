@@ -35,7 +35,7 @@ def candy(name, top, bottom, half):
     g.set("Coat Roughness", 0.12)
     g.set("Specular IOR Level", 0.25)
     g.set("Emission Color", colour)
-    g.set("Emission Strength", 0.12)
+    g.set("Emission Strength", 0.04)
     return g.material
 
 
@@ -44,15 +44,15 @@ def button(name):
     kind = name.split("-")[2]
     pressed = name.endswith("pressed")
     flat.scene(w, h)
-    brass = materials.metal("brass", rough=0.28, hammer=0.0, patina=0.55)
+    brass = materials.metal("brass", rough=0.34, hammer=0.0, patina=0.15)
     well = materials.plain("well", "#1A100A", rough=0.7)
     top, bottom, deep = {
-        "primary": ("#FF9238", "#E0521A", "#7C2708"),
-        "secondary": ("#4F8791", "#27505C", "#102A33"),
-        "danger": ("#FF6070", "#C4243C", "#6A0C1E"),
+        "primary": ("#F2781C", "#BC3A0A", "#6A1F05"),
+        "secondary": ("#3C727C", "#1C3F4A", "#0B2028"),
+        "danger": ("#DC2E46", "#90102A", "#500614"),
     }[kind]
     if pressed:
-        top, bottom = {"primary": ("#D96A20", "#C25014"), "secondary": ("#32606B", "#244B56"), "danger": ("#C93A4C", "#A81E34")}[kind]
+        top, bottom = {"primary": ("#C25310", "#A83A08"), "secondary": ("#244F59", "#1A3B45"), "danger": ("#A81830", "#860E24")}[kind]
     flat.slab(w - 6, h - 6, 66, [(0, 14), (10, 32), (17, 36), (24, 33), (27, 14)], brass)
     flat.slab(w - 56, h - 56, 44, [(0, 15), (2, 15)], well)
     face_w, face_h = w - 64, h - 74
@@ -67,6 +67,17 @@ def button(name):
     flat.finish(name, common.out(name + ".png"), 128)
 
 
+def calm(material, colour, amount):
+    tree = material.node_tree
+    socket = tree.nodes["Principled BSDF"].inputs["Base Color"]
+    mix = tree.nodes.new("ShaderNodeMix")
+    mix.data_type = "RGBA"
+    mix.inputs[0].default_value = amount
+    mix.inputs[7].default_value = (*common.linear(colour), 1)
+    tree.links.new(socket.links[0].from_socket, mix.inputs[6])
+    tree.links.new(mix.outputs[2], socket)
+
+
 def corner_plate(sx, sy, w, h, arm, thick, material, z):
     ox, oy = sx * (w / 2 - 4), sy * (h / 2 - 4)
     shape = [(34, 0), (arm, 0), (arm + 12, thick * 0.5), (arm, thick), (thick + 22, thick), (thick, thick + 22), (thick, arm), (thick * 0.5, arm + 12), (0, arm), (0, 34), (10, 10)]
@@ -79,7 +90,8 @@ def corner_plate(sx, sy, w, h, arm, thick, material, z):
 def panel_wood():
     w, h = M["ui"]["ui-panel-wood"]
     flat.scene(w, h)
-    field = materials.wood("field", tint=(0.55, 0.5, 0.48), along=0.11, across=0.16, rough=0.5, wear=0)
+    field = materials.wood("field", tint=(0.55, 0.5, 0.48), along=0.11, across=0.42, rough=0.55, wear=0)
+    calm(field, "#3A2214", 0.55)
     moulding = materials.wood("moulding", tint=(1.05, 0.95, 0.88), along=0.13, across=0.8, rough=0.3, wear=0.7, offset=(0.2, 0.1))
     brass = materials.metal("brass", rough=0.3, hammer=0.12, patina=0.7)
     flat.slab(w - 8, h - 8, 58, [(0, 14), (2, 24), (10, 42), (22, 50), (34, 46), (44, 34), (52, 26), (54, 16)], moulding)
@@ -102,14 +114,14 @@ def paper(name, w, h):
     edge = g.math("MINIMUM", from_x, from_y)
     colour = g.mix(common.linear("#F6E9C9"), common.linear("#EEDDB4"), g.range(g.noise(0.9, 6, roughness=0.6), 0.35, 0.7))
     colour = g.mix(colour, common.linear("#E4CD9C"), g.math("MULTIPLY", g.range(g.noise(30, 2), 0.55, 0.75), 0.3))
-    colour = g.mix(colour, common.linear("#B98B4E"), g.range(edge, 0.62, 0.0, 0.0, 0.85))
-    colour = g.mix(colour, common.linear("#7A5328"), g.range(edge, 0.16, 0.0, 0.0, 0.7))
+    colour = g.mix(colour, common.linear("#B98B4E"), g.range(edge, 0.72, 0.0, 0.0, 1.0))
+    colour = g.mix(colour, common.linear("#7A5328"), g.range(edge, 0.2, 0.0, 0.0, 0.85))
     g.set("Base Color", colour)
     g.set("Roughness", 0.9)
     g.set("Specular IOR Level", 0.1)
     g.set("Normal", g.bump(g.noise(26, 6), 0.12, 0.02))
     g.set("Emission Color", colour)
-    g.set("Emission Strength", 0.14)
+    g.set("Emission Strength", 0.08)
     return g.material
 
 
@@ -120,16 +132,16 @@ def panel_parchment():
     edge = paper("underside", w, h)
     flat.slab(w - 14, h - 14, 34, [(0, 6), (5, 10), (10, 9)], edge, offset=(0, -4))
     flat.slab(w - 16, h - 16, 32, [(0, 10), (8, 24), (18, 29), (30, 25), (46, 17), (70, 14)], material, offset=(0, 2))
-    ink = materials.plain("ink", "#8A6434", rough=0.6)
-    flat.ring(w - 140, h - 140, 18, [(0, 14), (1.5, 17), (3, 17), (4.5, 14)], ink)
-    flat.ring(w - 120, h - 120, 26, [(0, 14), (0.8, 16), (1.6, 14)], ink)
+    ink = materials.plain("ink", "#6E4A22", rough=0.6)
+    flat.ring(w - 140, h - 140, 18, [(0, 14), (1.5, 18), (4.5, 18), (6, 14)], ink)
+    flat.ring(w - 114, h - 114, 26, [(0, 16), (1, 19), (2.2, 16)], ink)
     brass = materials.metal("brass", rough=0.3, hammer=0.1, patina=0.7)
     for sx in (-1, 1):
         for sy in (-1, 1):
-            x, y = sx * (w / 2 - 68), sy * (h / 2 - 68)
-            points = [(x + math.cos(a) * r, y + math.sin(a) * r) for a, r in ((i * math.pi / 4, 26 if i % 2 == 0 else 8) for i in range(8))]
-            tokens.polygon(points, brass, 16, 7, 3)
-            flat.dome(x, y, 7, brass, z=23)
+            x, y = sx * (w / 2 - 66), sy * (h / 2 - 66)
+            points = [(x + math.cos(a) * r, y + math.sin(a) * r) for a, r in ((i * math.pi / 4, 34 if i % 2 == 0 else 11) for i in range(8))]
+            tokens.polygon(points, brass, 24, 8, 3)
+            flat.dome(x, y, 9, brass, z=32)
     flat.finish("ui-panel-parchment", common.out("ui-panel-parchment.png"), 128)
 
 
@@ -145,9 +157,9 @@ def cloth(name, colour, sheen=0.4):
 def ribbon():
     w, h = M["ui"]["ui-ribbon"]
     flat.scene(w, h)
-    red = cloth("red", "#B42E36")
-    dark = cloth("dark", "#76171F")
-    shade = cloth("shade", "#45090F")
+    red = cloth("red", "#8E1C2A", 0.25)
+    dark = cloth("dark", "#5A0E18", 0.2)
+    shade = cloth("shade", "#30040A", 0.1)
     gold = materials.metal("thread", base="#D3A84C", bright="#FFEAB0", dark="#6B4A16", rough=0.34, hammer=0.0, patina=0.4)
     for side in (-1, 1):
         tail = [(side * 330, 70), (side * 532, 62), (side * 464, -26), (side * 532, -116), (side * 330, -108)]
@@ -165,7 +177,7 @@ def ribbon():
             fold.reverse()
         tokens.polygon(fold, shade, 6, 8, 2)
     band_height = 186
-    profile = [(-93, 24), (-86, 38), (-70, 44), (-40, 34), (0, 40), (40, 34), (70, 44), (86, 38), (93, 24)]
+    profile = [(-93, 14), (-86, 36), (-70, 46), (-48, 26), (-18, 46), (12, 30), (44, 48), (70, 44), (86, 34), (93, 14)]
     strip(-412, 412, profile, 22, red)
     for y in (-70, 70):
         strip(-412, 412, [(y - 6, 42), (y - 3, 49), (y + 3, 49), (y + 6, 42)], 22, gold)
@@ -192,7 +204,7 @@ def strip(x0, x1, profile, y_shift, material):
 def medallion():
     w, h = M["ui"]["ui-medallion"]
     flat.scene(w, h)
-    brass = materials.metal("brass", rough=0.26, hammer=0.0, patina=0.8)
+    brass = materials.metal("brass", rough=0.3, hammer=0.0, patina=0.3)
     light = materials.metal("light", base="#D4AA58", rough=0.24, hammer=0.0, patina=0.5)
     enamel = glaze.enamel("seat", "#263846", "#10191F", amount=0.7)
     flat.disc(0, 4, [(104, 4), (105, 20), (109, 27), (114, 22), (116, 16), (120, 24), (127, 32), (134, 28), (139, 16), (140, 0)], brass, segments=128)
@@ -224,7 +236,7 @@ def round_button():
 
 
 def write_insets():
-    table = {name: {"top": t / 3, "left": l / 3, "bottom": b / 3, "right": r / 3, "scale": 3} for name, (t, l, b, r) in INSETS.items()}
+    table = {name: {"top": t, "left": l, "bottom": b, "right": r, "scale": 3} for name, (t, l, b, r) in INSETS.items()}
     with open(os.path.join(common.ART, "ui-insets.json"), "w") as f:
         json.dump(table, f, indent=2)
         f.write("\n")

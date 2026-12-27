@@ -27,6 +27,7 @@ def main():
     sections = [
         ("Table: beauty render", [("table_beauty", common.work("shots", "table_beauty.png"))], 1180),
         ("Table: baked mesh, unlit", [("table_baked", common.work("shots", "table_baked.png"))], 1180),
+        ("Table with two mats and the toys, baked models", [("toys_on_table", common.work("shots", "toys_on_table.png"))], 1180),
         ("Mats", [(f"mat-{t}", common.work("shots", f"mat_{t}.png")) for t in M["mats"]["themes"]], 780),
         ("Token frames", [(f"frame-{n}", common.out(f"frame-{n}.png")) for n in M["frames"]["names"]], 384),
         ("Land coins", [(f"coin-{n}", common.out(f"coin-{n}.png")) for n in M["coins"]["names"]], 384),
@@ -47,6 +48,8 @@ def main():
             if not os.path.exists(path):
                 continue
             picture = load(path)
+            if name.startswith("mat-"):
+                picture = picture.crop((340, 230, 1160, 540))
             if picture.width > cell:
                 picture = picture.resize((cell, round(picture.height * cell / picture.width)), Image.LANCZOS)
             if x + picture.width > width - 10:
