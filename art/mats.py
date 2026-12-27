@@ -251,14 +251,15 @@ def ember():
     glow = basalt.math("MULTIPLY", basalt.range(cracks, 0.04, 0.0), heat)
     halo = basalt.math("MULTIPLY", basalt.range(cracks, 0.14, 0.0), heat)
     rock = basalt.mix(common.linear("#2C211F"), common.linear("#4A3630"), basalt.range(basalt.noise(3.0, 8), 0.3, 0.7))
-    rock = basalt.mix(rock, common.linear("#120C0B"), basalt.range(cracks, 0.06, 0.0))
+    near = basalt.math("MINIMUM", basalt.math("ADD", heat, 0.14), 1.0)
+    rock = basalt.mix(rock, common.linear("#120C0B"), basalt.math("MULTIPLY", basalt.range(cracks, 0.06, 0.0), near))
     rock = basalt.mix(rock, common.linear("#7A2A12"), basalt.math("MULTIPLY", halo, 0.6))
     basalt.set("Base Color", rock)
     basalt.set("Roughness", 0.85)
     basalt.set("Specular IOR Level", 0.2)
     basalt.set("Emission Color", basalt.mix(common.linear("#C9330B"), common.linear("#FFB23E"), basalt.range(glow, 0.5, 1.0)))
     basalt.set("Emission Strength", basalt.math("MULTIPLY", glow, 1.8))
-    basalt.set("Normal", basalt.bump(basalt.range(cracks, 0.0, 0.1), 0.7, 0.05, basalt.bump(basalt.noise(12, 8), 0.5, 0.04)))
+    basalt.set("Normal", basalt.bump(basalt.math("SUBTRACT", 1.0, basalt.math("MULTIPLY", basalt.range(cracks, 0.1, 0.0), near)), 0.7, 0.05, basalt.bump(basalt.noise(12, 8), 0.5, 0.04)))
     iron = materials.metal("iron", base="#6B504A", bright="#FFB58A", dark="#1A1010", rough=0.4, hammer=0.55, scale=12)
     rock2 = glaze.stone("shard", "#3A2B28", "#171010", "#7A4A38", rough=0.6, pits=0.6, scale=2)
     coal = materials.plain("coal", "#FF7A2F", emission="#FF6A1C", strength=2.4)
@@ -328,6 +329,7 @@ def prism():
     enamels = [glaze.enamel(f"enamel{i}", c, "#201830", rough=0.14, mottle=2.0, amount=0.45) for i, c in enumerate(hues)]
     deep = [matte(glaze.enamel(f"deep{i}", c, "#141024", rough=0.3, mottle=2.0, amount=0.5)) for i, c in enumerate(("#2F2A4E", "#27354F", "#382A46"))]
     gold = materials.metal("gilt", base="#C9A255", bright="#FFEDB8", dark="#4C3612", rough=0.3, hammer=0.1)
+    wire = materials.metal("wire", base="#5E4A2C", bright="#8A7040", dark="#241A0E", rough=0.6, hammer=0.0)
     parts = slab(deep[0], gold, gold)
     nx, ny = 7, 3
     xs, ys = np.linspace(-W + 0.125, W - 0.125, nx + 1), np.linspace(-D + 0.125, D - 0.125, ny + 1)
@@ -340,12 +342,12 @@ def prism():
             parts.append(geo.mesh_object("patch", verts, [(0, 1, 2, 3)], uvs, uvs, deep[(i * 2 + j) % 3]))
     for i in range(nx + 1):
         if 0 < i < nx:
-            parts.append(line(grid[i], 0.011, gold, 0.008))
+            parts.append(line(grid[i], 0.009, wire, 0.006))
     for j in range(1, ny):
-        parts.append(line([grid[i][j] for i in range(nx + 1)], 0.011, gold, 0.008))
+        parts.append(line([grid[i][j] for i in range(nx + 1)], 0.009, wire, 0.006))
     for i in range(1, nx):
         for j in range(1, ny):
-            parts.append(bead(*grid[i][j], 0.032, gold, 10))
+            parts.append(bead(*grid[i][j], 0.022, wire, 10))
     k = 0
     for sy in (-1, 1):
         count = 26

@@ -43,5 +43,6 @@ def main(output, near, far, toys):
     studio.post("flat", path, common.work("shots", output + ".png"), common.out("backdrop.heic"))
 
 
-args = sys.argv[sys.argv.index("--") + 1:]
-main(args[0], args[1], args[2], len(args) > 3)
+if __name__ == "__main__":
+    args = sys.argv[sys.argv.index("--") + 1:]
+    main(args[0], args[1], args[2], len(args) > 3)
