@@ -30,6 +30,7 @@ final class GameStore {
     private(set) var latestTalk: ChatMessage?
     private(set) var deckProblems: [DeckProblem] = []
     private(set) var mutedPlayers: Set<String> = []
+    private(set) var matchStats = MatchStats()
     var stops: TurnStops = .standard {
         didSet {
             guard stops != oldValue else { return }
@@ -231,6 +232,29 @@ final class GameStore {
     }
     #endif
 
+    #if DEBUG
+    func loadShellSample(_ sample: ShellSample) {
+        phase = sample.phase
+        username = sample.username
+        tables = sample.tables
+        hasLoadedTables = true
+        waitingTable = sample.waitingTable
+        isTableOwner = sample.waitingTable != nil
+        gameTypes = sample.gameTypes
+        deckTypes = sample.deckTypes
+        lobbyChat = sample.lobbyChat
+        tableChat = sample.tableChat
+        gameChat = sample.gameChat
+        deckProblems = sample.deckProblems
+        game = sample.game
+        matchStats = sample.stats
+        prompt = sample.prompt
+        presentedPrompt = sample.prompt.flatMap { $0.needsSheet ? $0 : nil }
+        sideboarding = sample.sideboarding
+        result = sample.result
+    }
+    #endif
+
     func payMana(_ symbol: String) {
         guard let kind = prompt?.kind, kind == .mana || kind == .xmana else { return }
         respond(.respondManaType(symbol))
@@ -303,6 +327,7 @@ final class GameStore {
         latestTalk = nil
         result = nil
         matchup = nil
+        matchStats = MatchStats()
         clearBetweenGames()
     }
 
@@ -396,6 +421,7 @@ final class GameStore {
             }
             clearBetweenGames()
             gameChat = []
+            matchStats = MatchStats()
             phase = .playing
             onEvent?(.gameStarted)
         case let .tables(list, myRating):
@@ -415,6 +441,7 @@ final class GameStore {
                 lobbyAlert = text
             }
         case let .game(state):
+            matchStats.record(state, previous: game)
             game = state
             if phase != .playing { phase = .playing }
         case let .prompt(next):

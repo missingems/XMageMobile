@@ -2,12 +2,14 @@ import UIKit
 
 @MainActor
 enum Haptics {
-    static func tick() { selection.selectionChanged() }
-    static func light() { lightImpact.impactOccurred() }
-    static func thump(_ strength: CGFloat = 1) { heavyImpact.impactOccurred(intensity: strength) }
-    static func rigid(_ strength: CGFloat = 1) { rigidImpact.impactOccurred(intensity: strength) }
-    static func success() { notice.notificationOccurred(.success) }
-    static func warning() { notice.notificationOccurred(.warning) }
+    static var isOff: Bool { UserDefaults.standard.bool(forKey: "muteHaptics") }
+
+    static func tick() { if !isOff { selection.selectionChanged() } }
+    static func light() { if !isOff { lightImpact.impactOccurred() } }
+    static func thump(_ strength: CGFloat = 1) { if !isOff { heavyImpact.impactOccurred(intensity: strength) } }
+    static func rigid(_ strength: CGFloat = 1) { if !isOff { rigidImpact.impactOccurred(intensity: strength) } }
+    static func success() { if !isOff { notice.notificationOccurred(.success) } }
+    static func warning() { if !isOff { notice.notificationOccurred(.warning) } }
 
     private static let selection = UISelectionFeedbackGenerator()
     private static let lightImpact = UIImpactFeedbackGenerator(style: .light)

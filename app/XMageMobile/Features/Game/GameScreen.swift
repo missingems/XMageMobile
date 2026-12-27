@@ -158,6 +158,7 @@ struct GameScreen: View {
                     showsChat.toggle()
                 } label: {
                     RoundIcon(symbol: "bubble.fill", unit: unit)
+                        .overlay(alignment: .topTrailing) { ChatBadge(channel: .game) }
                 }
                 .accessibilityLabel("Chat")
                 TableMenuButton(unit: unit, revealed: state.revealed ?? [], onLog: { showsLog = true },
@@ -251,9 +252,7 @@ struct GameScreen: View {
                             onClose: { model.zone = nil })
             }
             if showsChat {
-                TableChatPanel(unit: model.metrics.unit) { showsChat = false }
-                    .padding(.trailing, model.metrics.trailing)
-                    .frame(maxWidth: .infinity, alignment: .trailing)
+                ChatDrawer(channel: .game) { showsChat = false }
                     .transition(.move(edge: .trailing))
             }
             if case let .result(result) = store.matchSheet {
