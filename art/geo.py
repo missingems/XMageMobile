@@ -121,7 +121,7 @@ def join(objects, name):
     return obj
 
 
-def pack(objects, margin=0.004):
+def pack(objects, margin=0.004, rotate=True):
     bpy.ops.object.select_all(action="DESELECT")
     for o in objects:
         o.select_set(True)
@@ -130,7 +130,7 @@ def pack(objects, margin=0.004):
     bpy.ops.object.mode_set(mode="EDIT")
     bpy.context.scene.tool_settings.use_uv_select_sync = True
     bpy.ops.mesh.select_all(action="SELECT")
-    bpy.ops.uv.pack_islands(rotate=True, scale=True, margin_method="FRACTION", margin=margin, shape_method="CONCAVE")
+    bpy.ops.uv.pack_islands(rotate=rotate, scale=True, margin_method="FRACTION", margin=margin, shape_method="CONCAVE")
     bpy.ops.object.mode_set(mode="OBJECT")
 
 

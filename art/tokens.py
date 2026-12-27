@@ -91,19 +91,19 @@ def coin(key):
 def badge(name):
     w, h = M["badges"][name]
     flat.scene(w, h)
-    brass = materials.metal("brass", rough=0.24, hammer=0.0, patina=0.7)
+    brass = materials.metal("brass", rough=0.24, hammer=0.0, patina=0.3)
     if name == "pt":
-        face = glaze.enamel("face", "#33485A", "#142130", amount=0.8)
+        face = glaze.enamel("face", "#33485A", "#142130", amount=0.18)
     elif name == "pt-hurt":
-        face, brass = glaze.enamel("face", "#D5303F", "#6E0C1B", amount=0.8), materials.metal("rosegold", base="#C98A62", bright="#FFD9BE", dark="#5A2416", rough=0.24, hammer=0.0)
+        face, brass = glaze.enamel("face", "#D5303F", "#6E0C1B", amount=0.18), materials.metal("rosegold", base="#C98A62", bright="#FFD9BE", dark="#5A2416", rough=0.24, hammer=0.0)
     elif name == "pt-boost":
-        face, brass = glaze.enamel("face", "#17A876", "#064C38", amount=0.8), gold()
+        face, brass = glaze.enamel("face", "#17A876", "#064C38", amount=0.18), gold()
     elif name == "loyalty":
-        face, brass = glaze.enamel("face", "#4A3A6A", "#1B1230", amount=0.8), silver("trim", 0.6)
+        face, brass = glaze.enamel("face", "#4A3A6A", "#1B1230", amount=0.18), silver("trim", 0.6)
     elif name == "counter":
-        face = glaze.enamel("face", "#1F6E96", "#0A2F45", amount=0.8)
+        face = glaze.enamel("face", "#1F6E96", "#0A2F45", amount=0.18)
     else:
-        face = glaze.enamel("face", "#263846", "#10191F", amount=0.7)
+        face = glaze.enamel("face", "#263846", "#10191F", amount=0.18)
     if name == "loyalty":
         outline = [(-90, 92), (90, 92), (90, -26), (0, -98), (-90, -26)]
         polygon(outline, brass, 0, 30, 14)

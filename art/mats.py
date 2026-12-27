@@ -3,6 +3,7 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import bmesh
 import bpy
 import numpy as np
 
@@ -15,6 +16,7 @@ import usdz
 
 W, D, TOP = common.MANIFEST["mats"]["size"][0] / 2, common.MANIFEST["mats"]["size"][1] / 2, common.MANIFEST["mats"]["top"]
 RNG = np.random.default_rng(4)
+STRIP = 0.27
 
 
 def jitter(obj, amount, seed):
@@ -25,20 +27,29 @@ def jitter(obj, amount, seed):
         v.co.z += rng.uniform(-amount, amount) * 0.5
 
 
-def unfold(obj):
-    mesh = obj.data
-    layer = mesh.uv_layers["atlas"].uv
-    for polygon in mesh.polygons:
-        for loop in polygon.loop_indices:
-            v = mesh.vertices[mesh.loops[loop].vertex_index].co
-            drop = max(0.0, TOP - v.z)
-            x = v.x + math.copysign(drop, v.x) * (abs(v.x) > W - 0.2)
-            y = v.y + math.copysign(drop, v.y) * (abs(v.y) > D - 0.2)
-            layer[loop].vector = (x / (2 * W + 0.12) + 0.5, y / (2 * D + 0.12) + 0.5)
+def layout(parts):
+    top = [o for o in parts if o.name.startswith(("face", "patch"))]
+    rest = [o for o in parts if o not in top]
+    for obj in top:
+        mesh = obj.data
+        layer = mesh.uv_layers["atlas"].uv
+        for loop in mesh.loops:
+            v = mesh.vertices[loop.vertex_index].co
+            layer[loop.index].vector = (v.x / (2 * W) + 0.5, STRIP + 0.005 + (v.y / (2 * D) + 0.5) * (0.99 - STRIP))
+    squeeze = STRIP * common.MANIFEST["mats"]["texture"][1] / common.MANIFEST["mats"]["texture"][0]
+    for obj in rest:
+        for loop in obj.data.uv_layers["atlas"].uv:
+            loop.vector = (loop.vector.x * squeeze, loop.vector.y)
+    geo.pack(rest, margin=0.003, rotate=False)
+    for obj in rest:
+        for loop in obj.data.uv_layers["atlas"].uv:
+            loop.vector = (loop.vector.x, loop.vector.y * STRIP)
 
 
 def place(name, profile, material, x, y, segments=16, sx=1.0, sy=1.0, turn=0.0, z=0.0):
     obj = geo.lathe(name, (0, 0), profile, material, segments=segments)
+    for loop in obj.data.uv_layers["atlas"].uv:
+        loop.vector = loop.vector * ((sx + sy) / 2)
     c, s = math.cos(turn), math.sin(turn)
     for v in obj.data.vertices:
         u, w = v.co.x * sx, v.co.y * sy
@@ -52,11 +63,21 @@ def bead(x, y, r, material, segments=12, z=TOP, squash=0.7):
     return place("bead", profile, material, x, y, segments, z=z)
 
 
+def matte(material, rough=0.72, specular=0.2):
+    shader = material.node_tree.nodes["Principled BSDF"]
+    for name, value in (("Roughness", rough), ("Coat Weight", 0.0), ("Specular IOR Level", specular)):
+        socket = shader.inputs[name]
+        for link in list(socket.links):
+            material.node_tree.links.remove(link)
+        socket.default_value = value
+    return material
+
+
 def slab(face, lip, side):
     path = geo.rounded_rect(W - 0.13, D - 0.13, 0.12, corner=8, step=0.6)
     parts = [geo.fan("face", path, face, z=TOP, size=(2 * W, 2 * D))]
-    parts.append(geo.loft("lip", path, [(0.0, TOP), (0.012, TOP + 0.024), (0.035, TOP + 0.034), (0.065, TOP + 0.03), (0.082, TOP + 0.012), (0.09, TOP + 0.008)], lip, chunk=99))
-    parts.append(geo.loft("edge", path, [(0.09, TOP + 0.008), (0.115, TOP + 0.01), (0.128, TOP - 0.004), (0.13, 0.0)], side, chunk=99))
+    parts.append(geo.loft("lip", path, [(0.0, TOP), (0.012, TOP + 0.024), (0.035, TOP + 0.034), (0.065, TOP + 0.03), (0.082, TOP + 0.012), (0.09, TOP + 0.008)], lip, chunk=2.2))
+    parts.append(geo.loft("edge", path, [(0.09, TOP + 0.008), (0.115, TOP + 0.01), (0.128, TOP - 0.004), (0.13, 0.0)], side, chunk=2.2))
     return parts
 
 
@@ -84,20 +105,46 @@ def tapered(points, width, material, height=0.018):
     return obj
 
 
+BRAID = {"dawn": ("#C69C4A", "#E6D3A6"), "tide": ("#A9C2C4", "#2C8C8C"), "gloom": ("#77738A", "#4A3566"), "ember": ("#7A4030", "#3A2622"),
+         "grove": ("#8C6A38", "#5E7030"), "prism": ("#B89450", "#5B3E8C"), "slate": ("#8A969E", "#5A4030")}
+
+
+def braid(theme):
+    path = geo.rounded_rect(W - 0.158, D - 0.158, 0.1, corner=12, step=0.02)
+    points = [p for p, _ in path]
+    points.append(points[0])
+    lengths = [0.0]
+    for a, b in zip(points, points[1:]):
+        lengths.append(lengths[-1] + math.dist(a, b))
+    total = lengths[-1]
+    count = int(total / 0.052)
+    cords = [materials.metal("cord0", base=BRAID[theme][0], bright="#F4EAD0", dark="#20170E", rough=0.45, hammer=0.0, patina=0.6),
+             materials.plain("cord1", BRAID[theme][1], rough=0.6)]
+    template = [(0.0, 0.016), (0.75, 0.011), (1.0, -0.004)]
+    parts, k = [], 0
+    for i in range(count):
+        s = total * i / count
+        while lengths[k + 1] < s:
+            k += 1
+        a, b = points[k], points[k + 1]
+        t = (s - lengths[k]) / max(1e-6, lengths[k + 1] - lengths[k])
+        angle = math.atan2(b[1] - a[1], b[0] - a[0])
+        parts.append(place("strand", template, cords[i % 2], a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, 6, sx=0.042, sy=0.02, turn=angle + 0.75, z=TOP))
+    return parts
+
+
 def corners():
     return ((1, 1), (-1, 1), (-1, -1), (1, -1))
 
 
 def dawn():
-    g = glaze.stone("palestone", "#C9BC9C", "#A8997B", "#E4DAC0", rough=0.6, pits=0.18, scale=0.8)
+    g = glaze.stone("dawnstone", "#6E5F47", "#584A35", "#7E7056", rough=0.7, pits=0.14, scale=0.8)
     gold = materials.metal("leaf", base="#D9AD52", bright="#FFF0B4", dark="#80591C", rough=0.28, hammer=0.3, scale=30, patina=0.6)
-    stone = glaze.stone("edge", "#D8CBA8", "#9C8A66", "#F3EAD0", rough=0.55, pits=0.3)
+    stone = glaze.stone("edge", "#C4B28C", "#86734F", "#E2D4B0", rough=0.55, pits=0.3)
     parts = slab(g, gold, stone)
     for sx, sy in corners():
         cx, cy = sx * (W - 0.17), sy * (D - 0.17)
         base = math.atan2(-sy, -sx)
-        for i in range(7):
-            a = math.atan2(0, -sx) + (math.atan2(-sy, 0) - math.atan2(0, -sx) + math.pi) % (2 * math.pi) * 0 + (i / 6) * 0
         angles = np.linspace(0.04, math.pi / 2 - 0.04, 7)
         for i, a in enumerate(angles):
             length = 0.62 if i % 2 == 0 else 0.4
@@ -113,7 +160,8 @@ def dawn():
 
 
 def tide():
-    face = glaze.enamel("teal", "#1E6B73", "#0E3C49", rough=0.22, mottle=1.3, amount=0.9)
+    face = glaze.enamel("teal", "#1B5660", "#123F49", rough=0.34, mottle=1.3, amount=0.8)
+    matte(face)
     tile = glaze.enamel("tile", "#2C9C9A", "#0F4F61", rough=0.1, mottle=5.0, amount=0.95)
     pearl = glaze.veined("pearl", "#E7E2D6", "#A9C4C6", rough=0.14, scale=2.4, width=0.05)
     shell = glaze.veined("shell", "#E9B8A0", "#A8685A", rough=0.25, scale=3.0, width=0.04)
@@ -197,19 +245,21 @@ def ember():
     cracks = basalt.voronoi(1.6, "DISTANCE_TO_EDGE", warp.outputs[0])
     position = basalt.node("ShaderNodeSeparateXYZ")
     basalt.link(vector, position.inputs[0])
-    edge_x = basalt.range(basalt.math("ABSOLUTE", position.outputs["X"]), W - 1.5, W - 0.2)
-    edge_y = basalt.range(basalt.math("ABSOLUTE", position.outputs["Y"]), D - 0.75, D - 0.1)
-    heat = basalt.math("MINIMUM", basalt.math("ADD", basalt.math("ADD", edge_x, edge_y), 0.08), 1.0)
+    edge_x = basalt.range(basalt.math("ABSOLUTE", position.outputs["X"]), W - 0.8, W - 0.15)
+    edge_y = basalt.range(basalt.math("ABSOLUTE", position.outputs["Y"]), D - 0.42, D - 0.1)
+    heat = basalt.math("MINIMUM", basalt.math("ADD", edge_x, edge_y), 1.0)
     glow = basalt.math("MULTIPLY", basalt.range(cracks, 0.04, 0.0), heat)
     halo = basalt.math("MULTIPLY", basalt.range(cracks, 0.14, 0.0), heat)
     rock = basalt.mix(common.linear("#2C211F"), common.linear("#4A3630"), basalt.range(basalt.noise(3.0, 8), 0.3, 0.7))
-    rock = basalt.mix(rock, common.linear("#120C0B"), basalt.range(cracks, 0.06, 0.0))
+    near = basalt.math("MINIMUM", basalt.math("ADD", heat, 0.14), 1.0)
+    rock = basalt.mix(rock, common.linear("#120C0B"), basalt.math("MULTIPLY", basalt.range(cracks, 0.06, 0.0), near))
     rock = basalt.mix(rock, common.linear("#7A2A12"), basalt.math("MULTIPLY", halo, 0.6))
     basalt.set("Base Color", rock)
-    basalt.set("Roughness", 0.75)
+    basalt.set("Roughness", 0.85)
+    basalt.set("Specular IOR Level", 0.2)
     basalt.set("Emission Color", basalt.mix(common.linear("#C9330B"), common.linear("#FFB23E"), basalt.range(glow, 0.5, 1.0)))
-    basalt.set("Emission Strength", basalt.math("MULTIPLY", glow, 2.6))
-    basalt.set("Normal", basalt.bump(basalt.range(cracks, 0.0, 0.1), 0.7, 0.05, basalt.bump(basalt.noise(12, 8), 0.5, 0.04)))
+    basalt.set("Emission Strength", basalt.math("MULTIPLY", glow, 1.8))
+    basalt.set("Normal", basalt.bump(basalt.math("SUBTRACT", 1.0, basalt.math("MULTIPLY", basalt.range(cracks, 0.1, 0.0), near)), 0.7, 0.05, basalt.bump(basalt.noise(12, 8), 0.5, 0.04)))
     iron = materials.metal("iron", base="#6B504A", bright="#FFB58A", dark="#1A1010", rough=0.4, hammer=0.55, scale=12)
     rock2 = glaze.stone("shard", "#3A2B28", "#171010", "#7A4A38", rough=0.6, pits=0.6, scale=2)
     coal = materials.plain("coal", "#FF7A2F", emission="#FF6A1C", strength=2.4)
@@ -232,8 +282,8 @@ def ember():
 def grove():
     moss = materials.Graph("moss")
     clump = moss.range(moss.noise(2.2, 8, roughness=0.65), 0.32, 0.68)
-    base = moss.mix(common.linear("#25401F"), common.linear("#47632C"), clump)
-    base = moss.mix(base, common.linear("#7C8F3D"), moss.math("MULTIPLY", moss.range(moss.noise(16, 4), 0.58, 0.75), 0.55))
+    base = moss.mix(common.linear("#1E3519"), common.linear("#365026"), clump)
+    base = moss.mix(base, common.linear("#5E7030"), moss.math("MULTIPLY", moss.range(moss.noise(16, 4), 0.58, 0.75), 0.55))
     base = moss.mix(base, common.linear("#17260F"), moss.range(moss.voronoi(14), 0.25, 0.75, 0.0, 0.5))
     moss.set("Base Color", base)
     moss.set("Roughness", 0.95)
@@ -277,11 +327,12 @@ def grove():
 def prism():
     hues = ["#5B3E8C", "#1F7C86", "#A33E5C", "#C07A2C", "#3D7A45", "#2C569B"]
     enamels = [glaze.enamel(f"enamel{i}", c, "#201830", rough=0.14, mottle=2.0, amount=0.45) for i, c in enumerate(hues)]
-    deep = [glaze.enamel(f"deep{i}", c, "#141024", rough=0.3, mottle=2.0, amount=0.5) for i, c in enumerate(("#2F2A4E", "#27354F", "#382A46"))]
+    deep = [matte(glaze.enamel(f"deep{i}", c, "#141024", rough=0.3, mottle=2.0, amount=0.5)) for i, c in enumerate(("#2F2A4E", "#27354F", "#382A46"))]
     gold = materials.metal("gilt", base="#C9A255", bright="#FFEDB8", dark="#4C3612", rough=0.3, hammer=0.1)
+    wire = materials.metal("wire", base="#5E4A2C", bright="#8A7040", dark="#241A0E", rough=0.6, hammer=0.0)
     parts = slab(deep[0], gold, gold)
     nx, ny = 7, 3
-    xs, ys = np.linspace(-W + 0.14, W - 0.14, nx + 1), np.linspace(-D + 0.14, D - 0.14, ny + 1)
+    xs, ys = np.linspace(-W + 0.125, W - 0.125, nx + 1), np.linspace(-D + 0.125, D - 0.125, ny + 1)
     grid = [[(x + (RNG.uniform(-0.2, 0.2) if 0 < i < nx else 0), y + (RNG.uniform(-0.13, 0.13) if 0 < j < ny else 0)) for j, y in enumerate(ys)] for i, x in enumerate(xs)]
     for i in range(nx):
         for j in range(ny):
@@ -291,12 +342,12 @@ def prism():
             parts.append(geo.mesh_object("patch", verts, [(0, 1, 2, 3)], uvs, uvs, deep[(i * 2 + j) % 3]))
     for i in range(nx + 1):
         if 0 < i < nx:
-            parts.append(line(grid[i], 0.016, gold, 0.01))
+            parts.append(line(grid[i], 0.009, wire, 0.006))
     for j in range(1, ny):
-        parts.append(line([grid[i][j] for i in range(nx + 1)], 0.016, gold, 0.01))
+        parts.append(line([grid[i][j] for i in range(nx + 1)], 0.009, wire, 0.006))
     for i in range(1, nx):
         for j in range(1, ny):
-            parts.append(bead(*grid[i][j], 0.032, gold, 10))
+            parts.append(bead(*grid[i][j], 0.022, wire, 10))
     k = 0
     for sy in (-1, 1):
         count = 26
@@ -318,7 +369,7 @@ def slate():
     bolt = materials.metal("bolt", base="#A9B3BC", bright="#F2F8FF", dark="#2A3138", rough=0.26, hammer=0.0)
     hide = materials.Graph("leather")
     tone = hide.range(hide.noise(1.6, 7), 0.3, 0.7)
-    hide.set("Base Color", hide.mix(common.linear("#39434A"), common.linear("#242C32"), tone))
+    hide.set("Base Color", hide.mix(common.linear("#2F414E"), common.linear("#1D2A34"), tone))
     hide.set("Roughness", hide.range(hide.noise(3, 4), 0.3, 0.7, 0.45, 0.62))
     hide.set("Normal", hide.bump(hide.voronoi(24, "SMOOTH_F1"), 0.45, 0.025))
     strap = materials.plain("strap", "#4A3426", rough=0.5)
@@ -331,10 +382,13 @@ def slate():
         verts += [(x, y, TOP - 0.002) for x, y, _ in verts]
         n = len(shape)
         faces = [tuple(range(n))] + [(i, i + n, (i + 1) % n + n, (i + 1) % n) for i in range(n)]
-        if sx * sy > 0:
-            faces = [f[::-1] for f in faces]
         uvs = [[(verts[i][0], verts[i][1]) for i in f] for f in faces]
         plate = geo.mesh_object("gusset", verts, faces, uvs, uvs, steel, smooth_angle=20)
+        shape_mesh = bmesh.new()
+        shape_mesh.from_mesh(plate.data)
+        bmesh.ops.recalc_face_normals(shape_mesh, faces=shape_mesh.faces)
+        shape_mesh.to_mesh(plate.data)
+        shape_mesh.free()
         modifier = plate.modifiers.new("bevel", "BEVEL")
         modifier.width, modifier.segments = 0.012, 2
         bpy.context.view_layer.objects.active = plate
@@ -366,22 +420,24 @@ def stage():
 
 def build(theme, mode):
     studio.init()
-    parts = THEMES[theme]()
+    parts = THEMES[theme]() + braid(theme)
+    if theme == "prism":
+        bpy.data.objects.remove(parts.pop(0))
+    layout(parts)
     mat = geo.join(parts, "Body")
-    unfold(mat)
     mat.data.uv_layers.active = mat.data.uv_layers["atlas"]
     stage()
     studio.camera(58, 40, 9.2, (0, 0, 0), (1500, 760))
     mat.data.calc_loop_triangles()
     print("TRIANGLES", theme, len(mat.data.loop_triangles))
-    path = studio.render("mat_" + theme, 48 if mode == "look" else 128)
+    path = studio.render("mat_" + theme, 32 if mode == "look" else 64)
     studio.post("over", path, common.work("shots", f"mat_{theme}.png"), "none")
     if mode == "look":
         return
     size = common.MANIFEST["mats"]["texture"]
-    baked = studio.bake(mat, "mat_" + theme, size[0], size[1], 256, margin=6)
+    baked = studio.bake(mat, "mat_" + theme, size[0], size[1], 160, margin=6)
     texture = common.work("bake", f"mat_{theme}.jpg")
-    studio.post("solid", baked, texture, 1.0, 90)
+    studio.post("solid", baked, texture, 1.0, 85)
     usdz.write(common.out(f"mat-{theme}.usdz"), "mat-" + theme, [geo.data(mat, "Body")], texture)
 
 
