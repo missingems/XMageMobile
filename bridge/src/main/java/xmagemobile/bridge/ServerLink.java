@@ -191,6 +191,7 @@ final class ServerLink {
         o.addProperty("server", target.server());
         o.addProperty("username", target.username());
         o.addProperty("sessionId", restoreSessionId);
+        o.addProperty("resumeToken", owner.token());
         o.addProperty("resumed", resumed);
         List<PlayerType> offered = Arrays.asList(s.getPlayerTypes());
         o.addProperty("allowsComputer", offered.contains(PlayerType.COMPUTER_MAD) || offered.contains(PlayerType.COMPUTER_MONTE_CARLO));

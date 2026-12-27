@@ -11,6 +11,7 @@ import java.util.HashMap;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Optional;
+import java.util.Set;
 import java.util.zip.GZIPInputStream;
 
 final class CardIndex {
@@ -53,6 +54,24 @@ final class CardIndex {
         int colon = sets[0].indexOf(':');
         String first = sets[0].substring(colon + 1).split(",")[0];
         return Optional.of(new Printing(canonical, sets[0].substring(0, colon), first));
+    }
+
+    static Map<String, String> names(Set<String> wanted) {
+        Map<String, String> found = new HashMap<>();
+        for (String entry : entries().values()) {
+            int tab = entry.indexOf('\t');
+            for (String printings : entry.substring(tab + 1).split(";")) {
+                int colon = printings.indexOf(':');
+                String set = printings.substring(0, colon);
+                for (String number : printings.substring(colon + 1).split(",")) {
+                    String key = set + ":" + number;
+                    if (wanted.contains(key)) {
+                        found.put(key, entry.substring(0, tab));
+                    }
+                }
+            }
+        }
+        return found;
     }
 
     static boolean knows(String name) {

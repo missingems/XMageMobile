@@ -63,7 +63,7 @@ check(!b.all.some((m) => m.type === "gameEnd"), "game survives the app socket cl
 const again = new Player(name);
 await again.open();
 mark = 0;
-again.send({ type: "reconnect", username: name, server: SERVER, port: PORT });
+again.send({ type: "reconnect", username: name, server: SERVER, port: PORT, resumeToken: a.status.resumeToken });
 try {
   await again.until(() => again.game && again.prompt && again.gameId, "replayed state", 20000);
   check(again.game.gameId === b.game.gameId && again.prompt.kind === "select", "new app socket gets the same game and prompt back", again.prompt.message);

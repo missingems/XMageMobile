@@ -36,11 +36,13 @@ Requirements: macOS, Homebrew `openjdk@21`, Xcode 27.1, `xcodegen`, `gh`.
 brew install openjdk@21 xcodegen
 scripts/fetch-xmage.sh      # downloads the XMage release pinned in bridge/gradle.properties
 scripts/run-server.sh       # XMage server on 127.0.0.1:17171
-scripts/run-bridge.sh       # bridge on ws://0.0.0.0:8765/ws
+scripts/run-bridge.sh       # bridge on ws://127.0.0.1:8765/ws
 cd app && xcodegen generate && open XMageMobile.xcodeproj
 ```
 
 In the app, turn on **Use a Mac Bridge**, set **Bridge** to your Mac's address (`localhost` in the simulator), keep **XMage Server** at `127.0.0.1`, connect, pick decks and tap **Play vs Computer**.
+
+The bridge only accepts connections from the Mac itself. To reach it from an iPhone or iPad, run `scripts/run-bridge.sh --lan` on a network you trust: anyone on it can then use the bridge.
 
 The XMage version is pinned in one place, `bridge/gradle.properties` (`xmageVersion`). The server rejects clients built against a different release, so bump it together with `scripts/fetch-xmage.sh`.
 

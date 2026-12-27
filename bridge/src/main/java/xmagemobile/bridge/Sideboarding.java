@@ -6,16 +6,23 @@ import mage.cards.decks.DeckCardInfo;
 import mage.cards.decks.DeckCardLists;
 import mage.constants.TableState;
 import mage.remote.Session;
+import mage.view.DeckView;
+import mage.view.SimpleCardView;
 import mage.view.TableView;
 
 import java.util.ArrayList;
+import java.util.Collection;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.ScheduledFuture;
+import java.util.concurrent.TimeUnit;
+import java.util.stream.Collectors;
+import java.util.stream.Stream;
 
 final class Sideboarding {
 
@@ -29,6 +36,7 @@ final class Sideboarding {
     private volatile ScheduledFuture<?> fallback;
     private volatile UUID betweenGamesTableId;
     private volatile ScheduledFuture<?> betweenGamesPoll;
+    private volatile long deadlineNanos;
 
     Sideboarding(ClientSession owner, ServerLink link) {
         this.owner = owner;
@@ -48,13 +56,21 @@ final class Sideboarding {
         return id != null ? id : betweenGamesTableId;
     }
 
-    void begin(UUID table, int seconds) {
+    int remaining() {
+        return (int) Math.max(0, TimeUnit.NANOSECONDS.toSeconds(deadlineNanos - System.nanoTime()));
+    }
+
+    void begin(UUID table, int seconds, DeckView held) {
+        if (matchDeck == null && held != null) {
+            matchDeck = restore(held);
+        }
         DeckCardLists deck = matchDeck;
         if (deck == null || table == null) {
             return;
         }
         end();
         tableId = table;
+        deadlineNanos = System.nanoTime() + TimeUnit.SECONDS.toNanos(seconds);
         watchBetweenGames(table);
         JsonObject o = Json.message("sideboard");
         o.addProperty("seconds", seconds);
@@ -163,6 +179,31 @@ final class Sideboarding {
             o.addProperty("text", "Your opponent left the match.");
             owner.send(o);
         }
+    }
+
+    private static DeckCardLists restore(DeckView view) {
+        Set<String> wanted = Stream.of(view.getCards().values(), view.getSideboard().values())
+                .flatMap(Collection::stream)
+                .map(card -> card.getExpansionSetCode() + ":" + card.getCardNumber())
+                .collect(Collectors.toSet());
+        Map<String, String> names = CardIndex.names(wanted);
+        if (names.size() != wanted.size()) {
+            return null;
+        }
+        DeckCardLists deck = new DeckCardLists();
+        deck.setName(view.getName());
+        for (SimpleCardView card : view.getCards().values()) {
+            deck.getCards().add(restore(card, names));
+        }
+        for (SimpleCardView card : view.getSideboard().values()) {
+            deck.getSideboard().add(restore(card, names));
+        }
+        return deck;
+    }
+
+    private static DeckCardInfo restore(SimpleCardView card, Map<String, String> names) {
+        String name = names.get(card.getExpansionSetCode() + ":" + card.getCardNumber());
+        return new DeckCardInfo(name, card.getCardNumber(), card.getExpansionSetCode(), 1);
     }
 
     private static JsonArray deckCards(List<DeckCardInfo> cards) {

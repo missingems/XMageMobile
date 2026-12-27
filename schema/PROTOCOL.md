@@ -1,6 +1,6 @@
 # Bridge ⇄ App protocol
 
-On a Mac: one WebSocket per app session, `ws://<bridge-host>:8765/ws`. In the app: the same messages passed in process.
+On a Mac: one WebSocket per app session, `ws://<bridge-host>:8765/ws`. The bridge listens on `127.0.0.1` only; start it with `--lan` (or `--host <address>`) to reach it from another device. In the app: the same messages passed in process.
 Every frame is a JSON object with a `type` field. Both sides ignore unknown types and unknown fields.
 A field that has no value is usually sent as `null`; some are left out (marked `?`).
 
@@ -8,8 +8,8 @@ A field that has no value is usually sent as `null`; some are left out (marked `
 
 | type | fields | meaning |
 |---|---|---|
-| `connect` | `server`, `port`, `username` (default `Mobile`), `restoreSessionId`? | Log in. With the same server, port and name while a game, waiting table or sideboarding is open, it behaves like `reconnect` |
-| `reconnect` | `server`?, `port`?, `username`? | Log in again with the last `connect` and pick the game up. The optional fields are for a bridge that has no earlier `connect` (see Reconnecting) |
+| `connect` | `server`, `port`, `username` (default `Mobile`), `restoreSessionId`?, `resumeToken`? | Log in. With the same server, port and name while a game, waiting table or sideboarding is open, it behaves like `reconnect` |
+| `reconnect` | `server`?, `port`?, `username`?, `resumeToken`? | Log in again with the last `connect` and pick the game up. The optional fields are for a bridge that has no earlier `connect` (see Reconnecting) |
 | `disconnect` | | Leave everything and log out |
 | `startAIGame` | `deck` or `deckText`+`deckName`, `gameType`?, `opponents` 1–3, `opponentDecks`?, `opponentDeck`?, `deckType`? | Create a table against the computer and start it |
 | `createTable` | `deck` or `deckText`+`deckName`, `name`, `password`, `bestOf` 1 or 3, `rated`, `gameType`?, `seats` 2–4, `computers` 0–3, `computerDecks`?, `deckType`? | Create a table, take a seat, start it when full |
@@ -25,7 +25,7 @@ A field that has no value is usually sent as `null`; some are left out (marked `
 | `respondInteger` | `gameId`?, `value` | Answer an amount |
 | `respondString` | `gameId`?, `value` | Answer a choice; `"special"` presses the special button; multi-amounts are space separated |
 | `respondManaType` | `gameId`?, `manaType` W/U/B/R/G/C | Pay from the pool |
-| `playerAction` | `gameId`?, `action` | XMage `PlayerAction` name, e.g. `UNDO`, `CONCEDE`, `PASS_PRIORITY_UNTIL_NEXT_TURN` |
+| `playerAction` | `gameId`?, `action` | XMage `PlayerAction` name, e.g. `UNDO`, `CONCEDE`, `PASS_PRIORITY_UNTIL_NEXT_TURN`. Only `CONCEDE` and the `PASS_PRIORITY_UNTIL_…` actions answer the open prompt (`…_STACK_RESOLVED` only while something is on the stack); after any other action the prompt still stands |
 | `leaveGame` | | Concede and quit the match |
 
 Declaring attackers: send `respondUUID` for a creature to add it (and again to remove it); in a multiplayer game a `target` prompt then asks which player. `respondBoolean false` finishes.
@@ -40,13 +40,13 @@ Declaring attackers: send `respondUUID` for a creature to add it (and again to r
 |---|---|
 | `hello` | `bridgeVersion`, `xmageVersion`, `defaultServer`, `defaultPort` |
 | `decks` | `names` |
-| `status` | `state` `connecting`/`connected`/`reconnecting`/`disconnected`/`error`, `message`. With `connected`: `server`, `username`, `sessionId`, `resumed`, `allowsComputer`, `deckTypes`, `gameTypes: [{name,minPlayers,maxPlayers,commander}]` |
+| `status` | `state` `connecting`/`connected`/`reconnecting`/`disconnected`/`error`, `message`. With `connected`: `server`, `username`, `sessionId`, `resumeToken`, `resumed`, `allowsComputer`, `deckTypes`, `gameTypes: [{name,minPlayers,maxPlayers,commander}]` |
 | `tables` | `tables: [Table]`, `rating` |
 | `tableWaiting` | `table`, `isOwner` (every 2 s until the game starts) |
 | `tableClosed` | `text` |
 | `tableReady` | `deck`, `opponentDeck`, `opponentDecks` (computer games) |
 | `deckProblems` | `problems: [{line,reason}]`; `line` is `""` for a problem with the whole deck |
-| `gameStarted` | `gameId`, `playerId` (once per game) |
+| `gameStarted` | `gameId`, `playerId`, `online`? (once per game). `online` is `false` for a computer game and is left out when this bridge did not create or join the table |
 | `game` | `state`: `GameState`. Full snapshot: replace, don't merge |
 | `prompt` | `prompt`: `Prompt`. The server is waiting on you |
 | `waiting` | `text` (waiting on someone else) |
@@ -59,6 +59,8 @@ Declaring attackers: send `respondUUID` for a creature to add it (and again to r
 | `sideboardDone` | `automatic` |
 | `sideboardRejected` | `text` |
 | `matchEnded` | `text` (the match ended between games, or while you were away) |
+
+After `leaveGame` the bridge sends no more `game` or `prompt` messages for that game.
 
 `Table`: `id`, `name`, `owner`, `ownerRating`, `gameType`, `commander`, `deckType`, `state`, `info`, `passworded`, `rated`, `skill`, `createdAt`, `freeSeats`, `seats: [{name,rating,type}]`.
 `tables` lists waiting constructed tables of 2–4 seats with a free seat; tournaments and limited are left out.
@@ -115,8 +117,9 @@ Card art is never shipped by the bridge or the app repo: the app fetches it from
 
 ## Reconnecting
 
-- `reconnect` (or a lost XMage connection the bridge notices itself) sends `status reconnecting`, logs in again, then `status connected` with `resumed: true`, the current `game` and `prompt`, or `tableWaiting` / `sideboard`. No second `gameStarted`. The bridge retries for 150 s, then sends `status error`.
+- `reconnect` (or a lost XMage connection the bridge notices itself) sends `status reconnecting`, logs in again, then `status connected` with `resumed: true`, the current `game` and `prompt`, or `tableWaiting` / `sideboard`. No second `gameStarted`. The bridge retries for 150 s, then sends `status disconnected`. A later `reconnect` or `connect` tries again.
 - If the game is gone by the time it is back, `matchEnded` follows about 15 s later.
 - XMage removes a silent player after 3 minutes. The bridge pings every 20 s while it is running, so the clock starts when iOS suspends the app.
-- Mac bridge: if the app's WebSocket closes while something is open, the bridge keeps playing host for 175 s. On a new socket, `reconnect` (or `connect` with the same server, port and name) takes that session over, and the current state is sent again.
-- A new app process that lost the bridge (built-in bridge) sends `connect` with its old name, or `reconnect` with `server`, `port`, `username`. XMage lets the same name back in from the same IP address. From a different IP it needs `restoreSessionId` = the last `status.sessionId`, so the app should store that value.
+- Mac bridge: if the app's WebSocket closes while something is open, the bridge keeps playing host for 175 s. On a new socket, `reconnect` or `connect` with the same server, port and name **and** the session's `resumeToken` takes that session over. The current state is sent again, with `resumed: true` on the `status` and the time that is left on `sideboard`. Without the right token the socket gets a new session, which logs in to XMage like any other.
+- A new app process that lost the bridge (built-in bridge) sends `connect` with its old name, or `reconnect` with `server`, `port`, `username`. XMage lets the same name back in from the same IP address. From a different IP it needs `restoreSessionId` = the last `status.sessionId`. The app stores it, with `resumeToken`, for the server and name, and sends both on `connect`.
+- A bridge that never saw the match deck (a new process) rebuilds it from the deck the XMage server sends with the sideboard step.

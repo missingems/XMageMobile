@@ -1,12 +1,17 @@
 package xmagemobile.bridge;
 
 import com.google.gson.JsonObject;
+import com.google.gson.JsonParser;
 import mage.constants.ManaType;
 import mage.constants.PlayerAction;
 import mage.interfaces.callback.ClientCallback;
 import mage.players.net.UserData;
 import mage.remote.Session;
 
+import java.nio.charset.StandardCharsets;
+import java.security.MessageDigest;
+import java.security.SecureRandom;
+import java.util.HexFormat;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
@@ -40,6 +45,7 @@ final class ClientSession {
     });
     private final Map<String, String> snapshot = new ConcurrentHashMap<>();
     private final AtomicInteger prompts = new AtomicInteger();
+    private final String token = newToken();
 
     private final Stops stops = new Stops();
     private final ServerLink link;
@@ -125,8 +131,12 @@ final class ClientSession {
             }
             case "playerAction" -> {
                 Session s = link.session();
-                answered();
-                s.sendPlayerAction(PlayerAction.valueOf(json.get("action").getAsString()), games.game(json), null);
+                PlayerAction action = PlayerAction.valueOf(json.get("action").getAsString());
+                UUID game = games.game(json);
+                if (games.endsWait(action)) {
+                    answered();
+                }
+                s.sendPlayerAction(action, game, null);
             }
             case "leaveGame" -> games.leave();
             case "watchTables" -> lobby.watchTables(Json.bool(json, "on", true));
@@ -170,6 +180,7 @@ final class ClientSession {
         sideboarding.reset();
         lobby.stopWatchingTables();
         lobby.leaveTable();
+        lobby.forgetMatch();
         games.clear();
         chats.reset();
         link.disconnect();
@@ -186,6 +197,14 @@ final class ClientSession {
 
     String username() {
         return link.username();
+    }
+
+    String token() {
+        return token;
+    }
+
+    boolean hasToken(String given) {
+        return MessageDigest.isEqual(token.getBytes(StandardCharsets.UTF_8), given.getBytes(StandardCharsets.UTF_8));
     }
 
     void detach() {
@@ -206,9 +225,27 @@ final class ClientSession {
         for (String type : REPLAY) {
             String message = snapshot.get(type);
             if (message != null && next.isOpen()) {
-                next.send(message);
+                next.send(current(type, message));
             }
         }
+        run(() -> {
+            if (link.sessionOrNull() == null && busy()) {
+                link.reconnect();
+            }
+        });
+    }
+
+    private String current(String type, String message) {
+        if (!type.equals("status") && !type.equals("sideboard")) {
+            return message;
+        }
+        JsonObject o = JsonParser.parseString(message).getAsJsonObject();
+        if (type.equals("status")) {
+            o.addProperty("resumed", true);
+        } else {
+            o.addProperty("seconds", sideboarding.remaining());
+        }
+        return o.toString();
     }
 
     void resumed() {
@@ -364,6 +401,12 @@ final class ClientSession {
             case "sideboardDone" -> forget("sideboard");
             default -> { }
         }
+    }
+
+    private static String newToken() {
+        byte[] bytes = new byte[32];
+        new SecureRandom().nextBytes(bytes);
+        return HexFormat.of().formatHex(bytes);
     }
 
     private static ManaType manaType(String code) {

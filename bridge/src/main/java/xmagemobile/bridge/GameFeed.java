@@ -12,6 +12,7 @@ import mage.view.GameEndView;
 import mage.view.GameView;
 import mage.view.TableClientMessage;
 
+import java.util.EnumSet;
 import java.util.List;
 import java.util.Set;
 import java.util.UUID;
@@ -21,6 +22,14 @@ final class GameFeed {
 
     private static final int RESUME_SECONDS = 15;
     private static final int PROMPT_REPLAY_SECONDS = 4;
+    private static final Set<PlayerAction> PASSES = EnumSet.of(
+            PlayerAction.PASS_PRIORITY_UNTIL_MY_NEXT_TURN,
+            PlayerAction.PASS_PRIORITY_UNTIL_TURN_END_STEP,
+            PlayerAction.PASS_PRIORITY_UNTIL_NEXT_TURN,
+            PlayerAction.PASS_PRIORITY_UNTIL_NEXT_TURN_SKIP_STACK,
+            PlayerAction.PASS_PRIORITY_UNTIL_NEXT_MAIN_PHASE,
+            PlayerAction.PASS_PRIORITY_UNTIL_END_STEP_BEFORE_MY_NEXT_TURN,
+            PlayerAction.CONCEDE);
 
     private final ClientSession owner;
     private final ServerLink link;
@@ -38,6 +47,7 @@ final class GameFeed {
     private volatile GameMemory memory = new GameMemory();
     private volatile int playerCount;
     private volatile boolean resuming;
+    private volatile boolean stackEmpty = true;
 
     GameFeed(ClientSession owner, ServerLink link, Lobby lobby, Sideboarding sideboarding, Chats chats) {
         this.owner = owner;
@@ -70,10 +80,18 @@ final class GameFeed {
         priorityPlayable = null;
     }
 
+    boolean endsWait(PlayerAction action) {
+        if (action == PlayerAction.PASS_PRIORITY_UNTIL_STACK_RESOLVED) {
+            return !stackEmpty;
+        }
+        return PASSES.contains(action);
+    }
+
     void clear() {
         gameId = null;
         priorityPlayable = null;
         resuming = false;
+        stackEmpty = true;
     }
 
     void leave() {
@@ -85,9 +103,7 @@ final class GameFeed {
             abandonedTableId = between;
             s.leaveTable(link.roomId(), between);
         } else if (s != null && g != null) {
-            if (playerCount > 2) {
-                abandonedGameId = g;
-            }
+            abandonedGameId = g;
             s.sendPlayerAction(PlayerAction.CONCEDE, g, null);
             s.quitMatch(g);
         }
@@ -124,7 +140,7 @@ final class GameFeed {
                 case START_GAME -> started((TableClientMessage) data);
                 case SIDEBOARD -> {
                     TableClientMessage m = (TableClientMessage) data;
-                    owner.run(() -> sideboarding.begin(m.getCurrentTableId(), m.getTime()));
+                    owner.run(() -> sideboarding.begin(m.getCurrentTableId(), m.getTime(), m.getDeck()));
                 }
                 case GAME_INIT -> {
                     gameId = callback.getObjectId();
@@ -202,6 +218,10 @@ final class GameFeed {
                 JsonObject o = Json.message("gameStarted");
                 o.addProperty("gameId", ViewMapper.str(m.getGameId()));
                 o.addProperty("playerId", ViewMapper.str(m.getPlayerId()));
+                Boolean online = lobby.online();
+                if (online != null) {
+                    o.addProperty("online", online);
+                }
                 owner.send(o);
             }
             Session s = link.sessionOrNull();
@@ -245,6 +265,9 @@ final class GameFeed {
     }
 
     private void ask(mage.interfaces.callback.ClientCallbackMethod method, Object data) {
+        if (gameId == null) {
+            return;
+        }
         Prompts.Request request = Prompts.build(method, data, gameId, playerId, memory);
         if (method == mage.interfaces.callback.ClientCallbackMethod.GAME_SELECT) {
             priorityPlayable = request.view() == null ? null : request.view().getCanPlayObjects();
@@ -256,9 +279,10 @@ final class GameFeed {
     }
 
     private void sendGame(GameView view, Set<UUID> targets) {
-        if (view == null) {
+        if (view == null || gameId == null) {
             return;
         }
+        stackEmpty = view.getStack().isEmpty();
         PlayableObjectsList playable = priorityPlayable;
         if (playable != null && !playable.isEmpty()
                 && (view.getCanPlayObjects() == null || view.getCanPlayObjects().isEmpty())) {

@@ -7,8 +7,6 @@ import org.java_websocket.handshake.ClientHandshake;
 import org.java_websocket.server.WebSocketServer;
 
 import java.net.InetSocketAddress;
-import java.util.ArrayList;
-import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
@@ -106,17 +104,19 @@ final class BridgeServer extends WebSocketServer {
             return false;
         }
         untouched.remove(conn);
-        List<ClientSession> matches = new ArrayList<>(parked.keySet());
-        if (json.has("username")) {
-            matches.removeIf(s -> !s.connectedAs(Json.string(json, "server", defaultServer),
-                    Json.integer(json, "port", defaultServerPort), Json.string(json, "username", "")));
-        } else if (!reconnecting) {
-            matches.clear();
-        }
-        if (matches.size() != 1) {
+        String name = Json.string(json, "username", null);
+        String token = Json.string(json, "resumeToken", null);
+        if (name == null || token == null) {
             return false;
         }
-        ClientSession session = matches.get(0);
+        ClientSession session = parked.keySet().stream()
+                .filter(s -> s.hasToken(token) && s.connectedAs(Json.string(json, "server", defaultServer),
+                        Json.integer(json, "port", defaultServerPort), name))
+                .findFirst()
+                .orElse(null);
+        if (session == null) {
+            return false;
+        }
         ScheduledFuture<?> timer = parked.remove(session);
         if (timer == null) {
             return false;

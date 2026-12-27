@@ -41,6 +41,7 @@ final class Lobby {
     private volatile UUID waitingTableId;
     private volatile boolean waitingAsOwner;
     private volatile boolean startRequested;
+    private volatile Boolean online;
     private volatile ScheduledFuture<?> waitingPoll;
     private volatile ScheduledFuture<?> tablesPoll;
 
@@ -54,6 +55,14 @@ final class Lobby {
 
     boolean waiting() {
         return waitingTableId != null;
+    }
+
+    Boolean online() {
+        return online;
+    }
+
+    void forgetMatch() {
+        online = null;
     }
 
     void startAIGame(JsonObject json) {
@@ -105,6 +114,7 @@ final class Lobby {
             return;
         }
         sideboarding.remember(mine.get());
+        online = false;
         chats.joinTable(tableId);
         JsonObject o = Json.message("tableReady");
         o.addProperty("deck", mine.get().getName());
@@ -167,6 +177,7 @@ final class Lobby {
             return;
         }
         sideboarding.remember(mine.get());
+        online = true;
         startWaiting(tableId, true);
     }
 
@@ -186,6 +197,7 @@ final class Lobby {
             return;
         }
         sideboarding.remember(mine.get());
+        online = true;
         startWaiting(tableId, false);
     }
 
