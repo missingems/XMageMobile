@@ -117,7 +117,7 @@ final class TableInput {
         case let .piece(pieceId):
             if current.arrowing, let id = pieceId.cardId {
                 if let drop = dropTarget(at: point, from: id, state: state), let card = state.card(withId: id) {
-                    followUp = (drop, .now + .seconds(4))
+                    followUp = asksForDefender(state) ? (drop, .now + .seconds(4)) : nil
                     store.activate(card)
                 }
             } else if !current.moved {
@@ -161,15 +161,11 @@ final class TableInput {
 
     func promptChanged() {
         guard let store, let follow = followUp, let prompt = store.prompt, let state = store.game else { return }
-        guard follow.expires > .now else {
-            followUp = nil
-            return
-        }
+        followUp = nil
         let offered = prompt.targetIds?.contains(follow.id) == true
             || state.player(withId: follow.id)?.choosable == true
             || state.card(withId: follow.id)?.choosable == true
-        guard prompt.kind == .target, offered else { return }
-        followUp = nil
+        guard follow.expires > .now, prompt.kind == .target, offered else { return }
         store.activateId(follow.id)
     }
 
@@ -189,10 +185,11 @@ final class TableInput {
             open("\(player.name) · Exile", player.exile + player.companion)
         case let .command(owner):
             guard let player = state.player(withId: owner) else { return }
-            if let playable = player.command.first(where: { $0.playable || $0.choosable }), store.prompt != nil {
+            let ready = player.command.filter { $0.playable || $0.choosable }
+            if ready.count == 1, store.prompt != nil {
                 SoundBox.shared.play(.cardPick)
                 Haptics.light()
-                store.activateId(playable.id)
+                store.activateId(ready[0].id)
             } else {
                 open("\(player.name) · Command Zone", player.command.map(\.asCard))
             }
@@ -262,6 +259,13 @@ final class TableInput {
             let local = seat.rotation.inverse.act(ground - seat.origin) / seat.scale
             return abs(local.x) < seat.rowWidth / 2 + 0.2 && abs(local.z) < 1.3
         }?.id
+    }
+
+    private func asksForDefender(_ state: GameState) -> Bool {
+        guard model?.mode == .attack else { return true }
+        return state.opponents.filter { !$0.hasLeft }.count > 1
+            || state.opponents.contains { $0.battlefield.contains { $0.loyalty != nil } }
+            || state.players.contains { $0.battlefield.contains { $0.defense != nil } }
     }
 
     private func canDrag(_ id: String, state: GameState) -> Bool {

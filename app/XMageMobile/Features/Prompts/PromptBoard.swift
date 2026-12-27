@@ -64,8 +64,7 @@ struct PromptBoard: View {
             ChoiceBoard(choices: prompt.choices ?? [], isAbility: prompt.kind == .ability,
                         onSkip: canSkip ? { store.done() } : nil) { store.choose($0) }
         case .amount:
-            AmountBoard(range: (prompt.min ?? 0)...max(prompt.min ?? 0, prompt.max ?? 0),
-                        onSkip: canSkip ? { store.done() } : nil) { store.chooseAmount($0) }
+            AmountBoard(range: (prompt.min ?? 0)...max(prompt.min ?? 0, prompt.max ?? 0)) { store.chooseAmount($0) }
         case .multiAmount:
             MultiAmountBoard(rows: prompt.rows ?? [], total: (prompt.min ?? 0)...max(prompt.min ?? 0, prompt.max ?? Int.max)) {
                 store.chooseAmounts($0)

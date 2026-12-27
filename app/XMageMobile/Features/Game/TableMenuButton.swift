@@ -25,6 +25,7 @@ struct TableMenuButton: View {
                 Button("To End of Turn") { store.perform(.passUntilEndOfTurn) }
                 Button("To Next Main Phase") { store.perform(.passUntilNextMain) }
                 Button("Until Stack Resolves") { store.perform(.passUntilStackResolved) }
+                    .disabled(store.game?.stack.isEmpty ?? true)
                 Button("To My Next Turn") { store.perform(.passUntilMyNextTurn) }
                 Divider()
                 Button("Stop Skipping") { store.perform(.cancelPasses) }
