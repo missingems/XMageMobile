@@ -54,6 +54,30 @@ targets:
         UIAppFonts:
           - Planewalker-Bold.otf
           - Skranji-Bold.ttf
+        CADisableMinimumFrameDurationOnPhone: true
         NSAppTransportSecurity:
           NSAllowsLocalNetworking: true
           NSAllowsArbitraryLoads: true
+  XMageMobileTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: XMageMobileTests
+    dependencies:
+      - target: XMageMobile
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.missingems.XMageMobileTests
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_HOST: "$(BUILT_PRODUCTS_DIR)/XMage.app/XMage"
+        BUNDLE_LOADER: "$(TEST_HOST)"
+schemes:
+  XMageMobile:
+    build:
+      targets:
+        XMageMobile: all
+    run:
+      config: Debug
+    test:
+      targets:
+        - XMageMobileTests

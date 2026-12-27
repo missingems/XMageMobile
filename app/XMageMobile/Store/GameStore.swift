@@ -219,6 +219,16 @@ final class GameStore {
         self.prompt = prompt
         phase = .playing
     }
+
+    func loadSampleTalk(_ message: ChatMessage) {
+        gameChat.append(message)
+        latestTalk = message
+    }
+
+    func loadSampleResult(_ ended: GameResult) {
+        prompt = nil
+        result = ended
+    }
     #endif
 
     func payMana(_ symbol: String) {

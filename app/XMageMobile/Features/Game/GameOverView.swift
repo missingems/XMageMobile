@@ -5,41 +5,43 @@ struct GameOverView: View {
     let onRematch: (() -> Void)?
     let onLeave: () -> Void
 
+    @State private var shown = false
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
     var body: some View {
-        VStack(spacing: 18) {
-            Image(systemName: result.won ? "trophy.fill" : "flag.fill")
-                .font(.system(size: 56))
-                .foregroundStyle(result.won ? AnyShapeStyle(.yellow.gradient) : AnyShapeStyle(.secondary))
-                .symbolEffect(.bounce, value: result.id)
-            Text(result.won ? "Victory" : "Defeat")
-                .font(.largeTitle.bold())
-            if !result.summary.isEmpty {
-                Text(result.summary)
-                    .multilineTextAlignment(.center)
-                    .foregroundStyle(.secondary)
-            }
-            VStack(spacing: 10) {
-                if let onRematch {
-                    Button(action: onRematch) {
-                        Text("Play Again").frame(maxWidth: .infinity)
+        ZStack {
+            Theme.ink.opacity(0.65).ignoresSafeArea()
+            GamePanel {
+                VStack(spacing: 12) {
+                    Image(systemName: result.won ? "trophy.fill" : "flag.fill")
+                        .font(.system(size: 44))
+                        .foregroundStyle(result.won ? Theme.brassLight : Theme.parchment.opacity(0.7))
+                    Text(result.won ? "Victory" : "Defeat")
+                        .font(.display(38))
+                        .foregroundStyle(result.won ? Theme.brassLight : Theme.parchment)
+                    if !result.summary.isEmpty {
+                        Text(result.summary)
+                            .font(.system(.callout, design: .rounded))
+                            .multilineTextAlignment(.center)
+                            .lineLimit(4)
                     }
-                    .buttonStyle(.glassProminent)
-                    Button(action: onLeave) {
-                        Text("Back to Lobby").frame(maxWidth: .infinity)
+                    HStack(spacing: 10) {
+                        if let onRematch {
+                            Button("Play Again", action: onRematch).buttonStyle(.game)
+                        }
+                        Button("Lobby", action: onLeave).buttonStyle(.game(onRematch == nil ? .primary : .secondary))
                     }
-                    .buttonStyle(.glass)
-                } else {
-                    Button(action: onLeave) {
-                        Text("Back to Lobby").frame(maxWidth: .infinity)
-                    }
-                    .buttonStyle(.glassProminent)
                 }
+                .frame(width: 300)
             }
-            .controlSize(.large)
-            .frame(maxWidth: 320)
+            .scaleEffect(shown || reduceMotion ? 1 : 0.7)
+            .opacity(shown ? 1 : 0)
         }
-        .padding(28)
-        .presentationDetents([.medium])
-        .interactiveDismissDisabled()
+        .accessibilityAddTraits(.isModal)
+        .onAppear {
+            withAnimation(.spring(duration: 0.4, bounce: 0.3)) { shown = true }
+            SoundBox.shared.play(result.won ? .victory : .defeat)
+            if result.won { Haptics.success() } else { Haptics.warning() }
+        }
     }
 }

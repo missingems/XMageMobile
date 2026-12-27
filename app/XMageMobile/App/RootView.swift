@@ -48,8 +48,8 @@ struct RootView: View {
     private func autoStartIfRequested() async {
         let defaults = UserDefaults.standard
         #if DEBUG
-        if defaults.bool(forKey: "sampleTable") {
-            store.loadSample(SampleGame.state, prompt: SampleGame.prompt)
+        if defaults.string(forKey: "sampleTable") != nil {
+            SampleGame.start(store)
             return
         }
         #endif
