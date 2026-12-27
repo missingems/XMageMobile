@@ -1,0 +1,28 @@
+import { player, check, done, basicAuto, sleep } from "./lib.mjs";
+
+const a = await player("Ada");
+await a.connect();
+check(a.status.allowsComputer, "server allows computer players");
+a.send({ type: "startAIGame", gameType: "Commander Free For All", opponents: 3, deck: "Commander/Commander 2013/Nature of the Beast .dck", opponentDecks: ["Commander/Commander 2013/Evasive Maneuvers.dck"] });
+const ready = await a.next("tableReady", 60000);
+check(ready.opponentDecks.length === 3, "three computer decks seated", ready.opponentDecks);
+await a.next("gameStarted", 60000);
+a.send({ type: "setStops", yours: ["main1"], theirs: [], stack: false });
+a.setAuto(basicAuto());
+await a.until(() => a.game?.players.length === 4 && a.game.players.every((p) => p.commanders.length), "four commanders", 60000);
+check(a.game.commander && a.game.players.every((p) => p.life === 40), "commander game with 40 life", a.game.players.map((p) => p.name));
+check(new Set(a.game.players.map((p) => p.name)).size === 4, "computer names are distinct");
+await a.until(() => a.game.turn >= 9, "turn 9", 240000).then(() => check(true, "AI game advances", { turn: a.game.turn }), (e) => check(false, "AI game advances", { e: e.message, turn: a.game.turn, prompt: a.prompt }));
+const stacks = a.all.filter((m) => m.type === "game").flatMap((m) => m.state.stack);
+const missing = stacks.filter((s) => !s.controllerId || !s.sourceId);
+check(stacks.length > 0 && missing.length === 0, "every stack item has controllerId and sourceId", { seen: stacks.length, missing: missing.length, example: missing[0]?.name });
+const casts = a.all.filter((m) => m.type === "log" && / casts /.test(m.text)).slice(0, 3).map((m) => m.text);
+console.log("  cast log lines:", casts);
+console.log("  commanders:", JSON.stringify(a.game.players.map((p) => p.commanders)));
+a.stopped = true;
+a.send({ type: "leaveGame" });
+await sleep(1500);
+a.send({ type: "disconnect" });
+await sleep(500);
+a.close();
+done();

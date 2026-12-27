@@ -1,0 +1,5 @@
+{
+  "resources": [
+    { "glob": "xmagemobile/bridge/cards.tsv.gz" }
+  ]
+}
