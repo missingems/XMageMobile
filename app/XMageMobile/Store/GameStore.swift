@@ -401,6 +401,9 @@ final class GameStore {
             case "error":
                 isReconnecting = false
                 phase = .failed(text)
+                if text.localizedCaseInsensitiveContains("version") {
+                    EngineUpdater.shared.check()
+                }
             case "disconnected" where phase.isConnected:
                 isReconnecting = false
                 phase = .failed(text)

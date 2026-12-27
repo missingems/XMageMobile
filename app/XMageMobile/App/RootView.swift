@@ -120,6 +120,7 @@ struct RootView: View {
             return
         }
         #endif
+        if !UserDefaults.standard.bool(forKey: "usesMacBridge") { EngineUpdater.shared.check() }
         await autoStartIfRequested()
     }
 

@@ -2,37 +2,29 @@ package xmagemobile.bridge;
 
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
-import org.graalvm.nativeimage.IsolateThread;
-import org.graalvm.nativeimage.UnmanagedMemory;
-import org.graalvm.nativeimage.c.function.CEntryPoint;
-import org.graalvm.nativeimage.c.type.CCharPointer;
-import org.graalvm.nativeimage.c.type.CTypeConversion;
-import org.graalvm.word.WordFactory;
 
 import java.io.File;
-import java.nio.charset.StandardCharsets;
 import java.nio.file.Paths;
 import java.util.Arrays;
 import java.util.concurrent.LinkedBlockingQueue;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicBoolean;
 
-public final class Embedded {
+public final class PackEntry {
 
     private static final LinkedBlockingQueue<String> OUTBOX = new LinkedBlockingQueue<>();
     private static volatile ClientSession session;
     private static volatile AtomicBoolean sessionAlive;
     private static volatile DeckLibrary decks;
 
-    private Embedded() {
+    private PackEntry() {
     }
 
-    @CEntryPoint(name = "xmb_open")
-    static int open(IsolateThread thread, CCharPointer decksDir) {
+    public static int open(String decksDirs) {
         try {
-            close(thread);
+            close();
             if (decks == null) {
-                decks = new DeckLibrary(Arrays.stream(CTypeConversion.toJavaString(decksDir).split(File.pathSeparator))
+                decks = new DeckLibrary(Arrays.stream(decksDirs.split(File.pathSeparator))
                         .filter(path -> !path.isEmpty())
                         .map(Paths::get)
                         .toList());
@@ -60,14 +52,13 @@ public final class Embedded {
         }
     }
 
-    @CEntryPoint(name = "xmb_send")
-    static int send(IsolateThread thread, CCharPointer json) {
+    public static int send(String json) {
         ClientSession s = session;
         if (s == null) {
             return 1;
         }
         try {
-            JsonObject o = JsonParser.parseString(CTypeConversion.toJavaString(json)).getAsJsonObject();
+            JsonObject o = JsonParser.parseString(json).getAsJsonObject();
             s.handle(o);
             return 0;
         } catch (RuntimeException e) {
@@ -76,35 +67,16 @@ public final class Embedded {
         }
     }
 
-    @CEntryPoint(name = "xmb_poll")
-    static CCharPointer poll(IsolateThread thread, int timeoutMillis) {
+    public static String poll(int timeoutMillis) {
         try {
-            String m = OUTBOX.poll(timeoutMillis, TimeUnit.MILLISECONDS);
-            if (m == null) {
-                return WordFactory.nullPointer();
-            }
-            byte[] bytes = m.getBytes(StandardCharsets.UTF_8);
-            CCharPointer out = UnmanagedMemory.malloc(bytes.length + 1);
-            for (int i = 0; i < bytes.length; i++) {
-                out.write(i, bytes[i]);
-            }
-            out.write(bytes.length, (byte) 0);
-            return out;
+            return OUTBOX.poll(timeoutMillis, TimeUnit.MILLISECONDS);
         } catch (InterruptedException e) {
             Thread.currentThread().interrupt();
-            return WordFactory.nullPointer();
+            return null;
         }
     }
 
-    @CEntryPoint(name = "xmb_free")
-    static void free(IsolateThread thread, CCharPointer pointer) {
-        if (pointer.isNonNull()) {
-            UnmanagedMemory.free(pointer);
-        }
-    }
-
-    @CEntryPoint(name = "xmb_close")
-    static void close(IsolateThread thread) {
+    public static void close() {
         ClientSession s = session;
         AtomicBoolean alive = sessionAlive;
         session = null;

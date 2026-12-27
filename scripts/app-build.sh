@@ -8,6 +8,7 @@ CONFIG="${CONFIG:-Debug}"
 if [ "$1" = device ]; then DEST="generic/platform=iOS"; else DEST="generic/platform=iOS Simulator"; fi
 mkdir -p "$DD"
 if [ -z "$XM_LOCKED" ]; then XM_LOCKED=1 exec lockf -k "$DD/.build-lock" "$0" "$@"; fi
+[ -f "$ROOT/app/EnginePack/engine.jar" ] || "$ROOT/scripts/build-engine-pack.sh"
 cd "$ROOT/app" && xcodegen generate --quiet
 LOG="$ROOT/app/.build.log"
 if xcodebuild build -project XMageMobile.xcodeproj -scheme XMageMobile -configuration "$CONFIG" -destination "$DEST" \

@@ -25,13 +25,16 @@ targets:
       - path: ../decks
         type: folder
         buildPhase: resources
+      - path: EnginePack
+        type: folder
+        buildPhase: resources
     postBuildScripts:
       - name: Copy UI insets
         basedOnDependencyAnalysis: false
         script: |
           if [ -f "$SRCROOT/../art/ui-insets.json" ]; then cp "$SRCROOT/../art/ui-insets.json" "$TARGET_BUILD_DIR/$UNLOCALIZED_RESOURCES_FOLDER_PATH/"; fi
     dependencies:
-      - framework: Frameworks/XMageBridge.xcframework
+      - framework: Frameworks/XMageHost.xcframework
         embed: false
       - sdk: CFNetwork.framework
       - sdk: CoreServices.framework

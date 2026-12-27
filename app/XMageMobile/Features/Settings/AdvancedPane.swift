@@ -1,6 +1,7 @@
 import SwiftUI
 
 struct AdvancedPane: View {
+    private let updater = EngineUpdater.shared
     @Environment(GameStore.self) private var store
     @AppStorage("serverHost") private var serverHost = "xmage.today"
     @AppStorage("serverPort") private var serverPort = 17171
@@ -17,8 +18,9 @@ struct AdvancedPane: View {
             if usesMacBridge {
                 row("Bridge", host: $bridgeHost, port: $bridgePort)
             }
-            EngineStatusRow(installed: store.xmageVersion ?? "XMage",
-                            stateText: store.xmageVersion == nil ? "Version shows once connected." : "Built into this app.")
+            if !usesMacBridge {
+                EngineStatusRow(installed: updater.installedVersion ?? "missing", stateText: updater.detail) { updater.check() }
+            }
             HStack {
                 Text(ConnectionStatus(store).detail)
                     .font(.body(13, weight: .semibold))
