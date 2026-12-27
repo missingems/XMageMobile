@@ -6,7 +6,7 @@ BLENDER="$HOME/Developer/Tools3D/Blender.app/Contents/MacOS/Blender"
 run() {
   local script="$1"
   shift
-  "$BLENDER" -b --factory-startup --python-exit-code 1 -P "$script" -- "$@" | grep -E 'TRIANGLES|USDZ|DONE|Error|Traceback|File "' || [ "${PIPESTATUS[0]}" -eq 0 ]
+  "$BLENDER" -b -t 4 --factory-startup --python-exit-code 1 -P "$script" -- "$@" | grep -E 'TRIANGLES|USDZ|DONE|Error|Traceback|File "' || [ "${PIPESTATUS[0]}" -eq 0 ]
 }
 
 what="${1:-all}"
