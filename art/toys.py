@@ -106,12 +106,12 @@ def candle():
     flame = materials.Graph("flame")
     z = flame.node("ShaderNodeSeparateXYZ")
     flame.link(flame.position(), z.inputs[0])
-    hue = flame.mix(common.linear("#FFF3B0"), common.linear("#FF6A1A"), flame.range(z.outputs["Z"], 0.53, 0.7))
+    hue = flame.mix(common.linear("#FFD03A"), common.linear("#FF4A08"), flame.range(z.outputs["Z"], 0.53, 0.7))
     hue = flame.mix(common.linear("#4A7BFF"), hue, flame.range(z.outputs["Z"], 0.495, 0.53))
     flame.set("Base Color", (0, 0, 0, 1))
     flame.set("Specular IOR Level", 0.0)
     flame.set("Emission Color", hue)
-    flame.set("Emission Strength", 1.4)
+    flame.set("Emission Strength", 1.0)
     fire = [turned([(0, 0.72), (0.018, 0.68), (0.045, 0.62), (0.062, 0.565), (0.056, 0.525), (0.032, 0.498), (0, 0.492)], flame.material, segments=20, weight=1.5)]
     return {"Body": (body, (0, 0, 0)), "Flame": (fire, (0, 0, 0.495))}
 
@@ -182,12 +182,12 @@ def hourglass():
     body = [turned([(0, 0.045), (0.24, 0.045), (0.27, 0.03), (0.28, 0.0)], b, segments=32)]
     frame = []
     for z0, z1 in ((0.05, 0.125), (0.645, 0.72)):
-        frame.append(turned([(0, z1), (0.22, z1), (0.25, z1 - 0.012), (0.255, z0 + 0.012), (0.23, z0), (0, z0)], w, segments=32))
-    frame.append(turned([(0.2, 0.721), (0.215, 0.738), (0.235, 0.721)], b, segments=32))
+        frame.append(turned([(0, z1), (0.19, z1), (0.215, z1 - 0.012), (0.22, z0 + 0.012), (0.2, z0), (0, z0)], w, segments=32))
+    frame.append(turned([(0.165, 0.721), (0.18, 0.738), (0.2, 0.721)], b, segments=32))
     frame.append(turned([(0, 0.75), (0.05, 0.738), (0.065, 0.72)], b))
     for i in range(3):
         a = math.radians(90 + i * 120)
-        x, y = math.cos(a) * 0.205, math.sin(a) * 0.205
+        x, y = math.cos(a) * 0.182, math.sin(a) * 0.182
         frame.append(tube([(x, y, 0.12), (x, y, 0.65)], 0.02, b))
         for zz in (0.2, 0.385, 0.57):
             frame.append(ball((x, y, zz), 0.033, b, (1, 1, 0.75), segments=10))
