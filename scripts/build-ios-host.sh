@@ -65,7 +65,9 @@ for target in "$@"; do
   build "$target" -Dsvm.platform="$(prop native-image.platform)" $(prop native-image.flags) \
     -H:+ExitAfterRelocatableImageWrite -H:TempDirectory="$OUT/$target/tmp"
   OBJ="$(find "$OUT/$target/tmp" -name xmagehost.o | head -1)"
-  libtool -static -o "$OUT/$target/libXMageHost.a" "$OBJ" "$KIT"/lib/*.a 2>/dev/null
+  if [ "$target" = sim ]; then SDK=iphonesimulator; TRIPLE=arm64-apple-ios27.0-simulator; else SDK=iphoneos; TRIPLE=arm64-apple-ios27.0; fi
+  xcrun --sdk "$SDK" clang -target "$TRIPLE" -O2 -c "$ROOT/host/ios/stubs.c" -o "$OUT/$target/tmp/stubs.o"
+  libtool -static -o "$OUT/$target/libXMageHost.a" "$OBJ" "$OUT/$target/tmp/stubs.o" "$KIT"/lib/*.a 2>/dev/null
   headers "$target"
   rm -rf "$OUT/$target/tmp"
   apple="yes"
