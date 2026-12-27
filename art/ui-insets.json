@@ -1,0 +1,65 @@
+{
+  "ui-button-primary": {
+    "top": 80,
+    "left": 80,
+    "bottom": 80,
+    "right": 80,
+    "scale": 3
+  },
+  "ui-button-primary-pressed": {
+    "top": 80,
+    "left": 80,
+    "bottom": 80,
+    "right": 80,
+    "scale": 3
+  },
+  "ui-button-secondary": {
+    "top": 80,
+    "left": 80,
+    "bottom": 80,
+    "right": 80,
+    "scale": 3
+  },
+  "ui-button-secondary-pressed": {
+    "top": 80,
+    "left": 80,
+    "bottom": 80,
+    "right": 80,
+    "scale": 3
+  },
+  "ui-button-danger": {
+    "top": 80,
+    "left": 80,
+    "bottom": 80,
+    "right": 80,
+    "scale": 3
+  },
+  "ui-button-danger-pressed": {
+    "top": 80,
+    "left": 80,
+    "bottom": 80,
+    "right": 80,
+    "scale": 3
+  },
+  "ui-panel-wood": {
+    "top": 156,
+    "left": 156,
+    "bottom": 156,
+    "right": 156,
+    "scale": 3
+  },
+  "ui-panel-parchment": {
+    "top": 120,
+    "left": 120,
+    "bottom": 120,
+    "right": 120,
+    "scale": 3
+  },
+  "ui-ribbon": {
+    "top": 96,
+    "left": 330,
+    "bottom": 96,
+    "right": 330,
+    "scale": 3
+  }
+}
