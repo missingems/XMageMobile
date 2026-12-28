@@ -198,7 +198,7 @@ final class PiecePainter {
         let upright = simd_quatf(angle: -visual.turn, axis: [0, 1, 0])
         let top: Float = switch visual.kind {
         case .token: 0.125
-        case .tile: 0.15
+        case .tile: LandTile.thickness + 0.03
         case .pedestal: 0.19
         case .pileCard: min(0.34, 0.012 + Float(visual.pileCount ?? 1) * 0.005) + 0.03
         default: 0.03
@@ -219,7 +219,7 @@ final class PiecePainter {
                   at: [-size.x * 0.4 + Float(index) * size.x * 0.27, top + Float(index) * 0.002, -size.y * 0.4])
         }
         if let count = visual.stackCount {
-            badge(view, "count", "×\(count)", CGSize(width: 156, height: 96), TableColors.night, width: size.x * 0.66, at: [0, top + 0.01, size.y * 0.46])
+            badge(view, "count", "×\(count)", CGSize(width: 156, height: 96), TableColors.night, width: size.x * 0.66, at: [0, top + 0.01, visual.kind == .tile ? size.y * 0.08 : size.y * 0.46])
         }
         if let count = visual.pileCount, visual.kind == .pileCard || visual.kind == .rift || (visual.kind == .pedestal && count > 1) {
             badge(view, "count", "\(count)", CGSize(width: 156, height: 96), TableColors.night, width: size.x * 0.66, at: [0, top, size.y * 0.42])

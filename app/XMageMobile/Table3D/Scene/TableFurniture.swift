@@ -67,7 +67,7 @@ final class TableFurniture {
     }
 
     private static func color(_ theme: String) -> UIColor {
-        let keys = ["dawn": "w", "tide": "u", "gloom": "b", "ember": "r", "grove": "g", "prism": "gold"]
-        return keys[theme].map { TableColors.color($0).scaled(1.35) } ?? TableColors.line
+        let keys = ["dawn": "w", "tide": "u", "gloom": "b", "ember": "r", "grove": "g"]
+        return keys[theme].map { TableColors.color($0).scaled(1.15) } ?? TableColors.line
     }
 }

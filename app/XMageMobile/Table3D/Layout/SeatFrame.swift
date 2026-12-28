@@ -15,7 +15,7 @@ nonisolated struct SeatFrame: Equatable, Sendable {
     var creatureRow: Float { style == .slim ? 0.32 : 0.62 }
     var otherRow: Float { -0.27 }
     var landRow: Float { style == .slim ? -0.46 : -0.97 }
-    var back: Float { style == .slim ? -0.78 : -1.28 }
+    var back: Float { style == .slim ? -0.94 : -1.28 }
     var front: Float { style == .slim ? 0.82 : 1.13 }
 
     var landLean: Float {
@@ -34,9 +34,9 @@ nonisolated struct SeatFrame: Equatable, Sendable {
 
     func pile(_ zone: SeatZone) -> PileSpot {
         switch (style, zone) {
-        case (.wide, .library): PileSpot(x: sideX, forward: -0.86, scale: 0.82)
-        case (.wide, .graveyard): PileSpot(x: sideX, forward: -0.03, scale: 0.75)
-        case (.wide, .exile): PileSpot(x: sideX, forward: 0.7, scale: 0.8)
+        case (.wide, .library): PileSpot(x: sideX, forward: -0.62, scale: 0.82)
+        case (.wide, .graveyard): PileSpot(x: sideX, forward: 0.17, scale: 0.75)
+        case (.wide, .exile): PileSpot(x: sideX, forward: 0.85, scale: 0.8)
         case (.wide, _): PileSpot(x: -sideX, forward: 0.5, scale: 1)
         case (.side, .command): PileSpot(x: -1.05, forward: 1.46, scale: 0.82)
         case (.side, .library): PileSpot(x: -0.25, forward: 1.46, scale: 0.78)

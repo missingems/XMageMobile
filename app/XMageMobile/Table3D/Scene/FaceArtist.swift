@@ -62,14 +62,14 @@ nonisolated enum FaceArtist {
             let band: CGFloat = 80
             context.saveGState()
             UIBezierPath(roundedRect: face, cornerRadius: 16).addClip()
-            let window = CGRect(x: face.minX, y: face.minY, width: face.width, height: face.height - band)
+            let window = CGRect(x: face.minX, y: face.minY + band, width: face.width, height: face.height - band)
             TableColors.slate.setFill()
             UIRectFill(window)
             if let art { aspectFill(art, in: window) }
             let keys = mana.isEmpty ? ["c"] : mana
             let width = face.width / CGFloat(keys.count)
             for (index, key) in keys.enumerated() {
-                let part = CGRect(x: face.minX + CGFloat(index) * width, y: face.maxY - band, width: width, height: band)
+                let part = CGRect(x: face.minX + CGFloat(index) * width, y: face.minY, width: width, height: band)
                 (key == "c" ? TableColors.color("artifact") : TableColors.color(key)).setFill()
                 UIRectFill(part)
                 let side = min(58, width - 6)
@@ -85,7 +85,7 @@ nonisolated enum FaceArtist {
             }
             context.restoreGState()
             if hasText {
-                let dot = CGRect(x: face.maxX - 44, y: face.minY + 8, width: 36, height: 36)
+                let dot = CGRect(x: face.maxX - 44, y: face.minY + band + 6, width: 36, height: 36)
                 TableColors.ink.setFill()
                 UIBezierPath(ovalIn: dot).fill()
                 TableColors.gold.setFill()

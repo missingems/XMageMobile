@@ -43,14 +43,15 @@ final class TableInput {
         }
         switch current.target {
         case let .hand(id):
-            let handTop = model.viewport.height - metrics.handPeek - metrics.handCardHeight * 0.55
+            let handTop = model.viewport.height - metrics.handPeek - metrics.handCardHeight * 0.3
             if current.pickedUp {
                 model.drag(to: point)
-            } else if point.y > handTop {
+            } else if point.y > handTop, !isPullingUp(point, from: current.start) {
                 if let index = HandLayout.index(atX: point.x, count: state.hand.count, metrics: metrics),
                    state.hand.indices.contains(index), state.hand[index].id != id {
                     current.target = .hand(state.hand[index].id)
                     current.wasRaised = false
+                    current.start = point
                     model.raisedCardId = state.hand[index].id
                     SoundBox.shared.play(.cardHover, volume: 0.6)
                     Haptics.tick()
@@ -76,6 +77,11 @@ final class TableInput {
             break
         }
         touch = current
+    }
+
+    private func isPullingUp(_ point: CGPoint, from start: CGPoint) -> Bool {
+        let rise = start.y - point.y
+        return rise > 16 && rise > abs(point.x - start.x)
     }
 
     func ended(_ point: CGPoint) {

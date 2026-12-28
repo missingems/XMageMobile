@@ -1,25 +1,25 @@
 # Tabletop: the 3D rebuild
 
-The game is a **physical toy on a table**, not a list of cards on a page. Everything you touch has weight, light and sound. The look is ours: do not copy the board, frames, portraits, buttons, icons or logos of Hearthstone, MTG Arena or any other game, and never ship Wizards art, fonts or symbols in the repo (card images come from Scryfall at run time).
+The game is a **physical game on a table**, not a list of cards on a page. Everything you touch has weight, light and sound. The look is ours: do not copy the board, frames, portraits, buttons, icons or logos of Hearthstone, MTG Arena or any other game, and never ship Wizards art, fonts or symbols in the repo (card images come from Scryfall at run time).
 
-## Midnight felt
+## Dark carved wood
 
-A plain dark blue felt table with nothing around it, so the card art is the most colourful thing on screen. No wood, metal, jewels, candles or props.
+An old duelling table: seven dark walnut planks, a rim with thin aged-bronze edges and dark iron corners, and a ring carved into the middle with a sign for each colour (sun, drop, moon, flame, leaf). Serious and arcane, not a toy: no gems, crests, candles or props. The card art stays the most colourful thing on screen, so the carving is faint.
 
 | Token | Hex | Use |
 |---|---|---|
-| ink | `#0C131F` | background, deepest panels |
-| night / panelDark | `#142135` / `#101A2B` | plates over the table |
-| panel / panelLight | `#1B2B44` / `#2B4060` | menu panels |
-| line / lineDark | `#58739A` / `#3A5174` | thin borders |
-| paper | `#ECF1F8` | text on dark, light reading panels |
-| gold | `#FFD98A` | life totals, headings, the selected option |
-| accent | `#F0A63C` | the one primary action |
+| ink | `#120C08` | background, deepest panels |
+| night / panelDark | `#1D130D` / `#1B120C` | plates over the table |
+| panel / panelLight | `#2A1C13` / `#432D1F` | menu panels |
+| line / lineDark | `#9A7A4C` / `#65502F` | thin bronze borders |
+| paper | `#F0E4CE` | text on dark, light reading panels |
+| gold | `#F2D9A0` | life totals, headings, the selected option |
+| accent | `#D9853B` | the one primary action |
 | mint | `#5CFFC9` | "you can play this" glow |
 | rose | `#FF4D5E` | attack, damage, danger |
 | azure | `#5CB8FF` | valid target glow |
 
-One typeface everywhere: Rubik (OFL), `Rubik-Bold` for titles, numbers, buttons and card names, `Rubik-Medium` for text. Surfaces are flat colours with thin borders.
+Two typefaces: Volkhov Bold for titles, card names, numbers and buttons, and Tabletop Sans (Source Sans 3 under another name, as its licence asks) for small text. Both are OFL. Panels and buttons have cut corners, flat colours and a thin bronze line.
 
 Motion: springs with real weight, short (0.18–0.45 s), one overshoot at most. Cards tilt with drag velocity. Creatures land with a thump, dust and a tiny camera kick. Nothing blocks input for longer than 0.5 s. Respect Reduce Motion (fades instead of flights, no camera kick).
 
@@ -31,17 +31,17 @@ The camera fits the table to the viewport: iPhone Duo cover 678 × 466 pt, Duo i
 
 Seats: you are always near. One opponent takes the whole far side. Three or four players sit like a mahjong table, one side each, everyone facing the centre: the next player is on your left, then across, then on your right. Your side gets about half the table. Cards of the side players are turned with their seat, but power, toughness and counters stay upright. A block in the centre shows every life total, whose turn it is and the step; when the Duo is folded like a book it shrinks and moves off the fold. Tapping a player seats them across from you, upright and full size, until you go back.
 
-Zones per seat, from the centre outward: creatures, then other permanents, then lands. The player across has one shared row for creatures and other permanents. Lands are a **wall of small tiles** along the edge: art on top, the colours of the land below, and a gold dot if the land has an ability besides mana. A ready land leans up, a tapped one lies flat and dims, and it never changes place when tapped. Creatures and other permanents are **tokens**: thick tiles showing the art crop in a plain border coloured by card colour, with power/toughness, loyalty and counters as badges. Library and graveyard are real card piles, exile is a small rift, and the commander sits on a round pedestal; for the side players these lie in front of them, like discards.
+Zones per seat, from the centre outward: creatures, then other permanents, then lands. The player across has one shared row for creatures and other permanents. Lands are small tiles along the edge: the colours of the land on top, art below, and a gold dot if the land has an ability besides mana. Lands with the same name stack, ready and tapped ones apart, with a count. Tapping a stack spreads it; tapping the table closes it. While you pay for something, every land that can pay is spread. No two battlefields overlap. Creatures and other permanents are **tokens**: thick tiles showing the art crop in a plain border coloured by card colour, with power/toughness, loyalty and counters as badges. Library and graveyard are real card piles, exile is a small rift, and the commander sits on a round pedestal; for the side players these lie in front of them, like discards.
 
 Tapped: rotated 22° clockwise, lowered and dimmed. Summoning sick: a slow drifting "zzz" shimmer, no glow. Playable: mint rim glow. Valid target: azure rim glow, pulsing. Attacking: slides 0.35 toward the defender and leans forward; rose arrow to the defender. Blocking: slides in front of the attacker.
 
 The stack is a column of tilted full cards floating at the right of the centre, newest in front, with arrows to targets.
 
-Your hand is a fan of real cards near the camera. Touch lifts a card, sliding across the fan browses, dragging up picks it up, releasing over the table plays it, releasing back in the hand cancels. Long press anywhere on a card shows it large. Drag one of your creatures onto an opponent (or a planeswalker) to attack, or onto an attacker to block. Everything that can be dragged can also be done with taps.
+Your hand is a fan of real cards near the camera, and it may cover the bottom of your side. Tapping the table, or paying for something, shrinks it to the bottom edge; touching it brings it back. Touch lifts a card, sliding across the fan browses, pulling up picks up the card you touched, releasing over the table plays it, releasing back in the hand cancels. Long press anywhere on a card shows it large. Drag one of your creatures onto an opponent (or a planeswalker) to attack, or onto an attacker to block. Everything that can be dragged can also be done with taps.
 
 ## Assets
 
-The felt, seat outlines, token faces, land tiles and badges are drawn in code by `FaceArtist` and shown unlit. `Resources/Table` holds only sounds (`sfx-*.caf`, `amb-*.m4a`), made by the scripts in `art/sound`. The Blender scripts in `art/` made the earlier walnut table and are no longer used by the app.
+The table is `table.usdz`, baked in Blender by `art/table.py` with the textures from `art/textures.py`, and shown unlit; `wood.jpg` is the menu background. Seat outlines, token faces, land tiles and badges are drawn in code by `FaceArtist`. Sounds (`sfx-*.caf`, `amb-*.m4a`) are made by the scripts in `art/sound`.
 
 ## Swift modules (`app/XMageMobile`)
 

@@ -126,7 +126,7 @@ struct GameScreen: View {
         let lineWidth = fighting ? 150 * unit : viewport.width * 0.46
         let lineX = fighting ? metrics.leading + lineWidth / 2 : viewport.verticalFold.map { $0.minX / 2 } ?? viewport.width / 2
         let hintX = hub?.midX ?? lineX
-        let hintY = hub.map { $0.maxY + 16 * unit } ?? centre
+        let hintY = hub.map { $0.maxY + (viewport.verticalFold == nil ? 16 : 24) * unit } ?? centre
         return ZStack(alignment: .topLeading) {
             Color.clear.allowsHitTesting(false)
             ForEach(TableArrows.make(model: model, state: state), id: \.self) { arrow in

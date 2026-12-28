@@ -196,7 +196,7 @@ def table_surface(width=9.6, depth=6.6):
     bronze = noise.ramp(noise.fbm(h, w, 50, 36, 36, 4), [(0.3, c("#5E4526")), (0.55, c("#8E6C3E")), (0.75, c("#B0905C"))])
     colour = colour + (bronze - colour) * (present * 0.85)[..., None]
     for key, ink in runes.items():
-        colour = noise.mix(colour, c(RUNES[key]), ink * (0.75 - 0.35 * noise.smooth(0.55, 0.72, wear)))
+        colour = noise.mix(colour, c(RUNES[key]), ink * (0.42 - 0.2 * noise.smooth(0.55, 0.72, wear)))
     height += present * 0.03 - np.clip(groove - every, 0, 1) * 0.4
     metal = np.clip(present, 0, 1) * 0.6
     rough = 0.55 + (noise.fbm(h, w, 14, 10, 37, 4) - 0.5) * 0.3 - present * 0.15
