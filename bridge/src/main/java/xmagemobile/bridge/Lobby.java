@@ -41,6 +41,7 @@ final class Lobby {
     private volatile UUID waitingTableId;
     private volatile boolean waitingAsOwner;
     private volatile boolean startRequested;
+    private volatile boolean startsWhenFull;
     private volatile Boolean online;
     private volatile ScheduledFuture<?> waitingPoll;
     private volatile ScheduledFuture<?> tablesPoll;
@@ -147,14 +148,18 @@ final class Lobby {
         if (mine.isEmpty()) {
             return;
         }
-        List<DeckCardLists> theirs = computerDecks(Json.strings(json, "computerDecks"), computers, commander);
+        String deckType = offeredDeckType(s, Json.string(json, "deckType", null), GameTypes.deckType(typeName));
+        List<String> named = Json.strings(json, "computerDecks");
+        List<DeckCardLists> theirs = computerDecks(named, GameTypes.takesAnyDeck(deckType) ? computers : Math.min(computers, named.size()), commander);
         if (theirs == null) {
             return;
         }
+        while (theirs.size() < computers) {
+            theirs.add(mine.get());
+        }
         String name = Json.string(json, "name", null);
         String password = Json.string(json, "password", "");
-        MatchOptions options = options(name == null || name.isBlank() ? owner.username() + "'s table" : name, typeName,
-                offeredDeckType(s, Json.string(json, "deckType", null), GameTypes.deckType(typeName)));
+        MatchOptions options = options(name == null || name.isBlank() ? owner.username() + "'s table" : name, typeName, deckType);
         for (int i = 0; i < seats; i++) {
             options.getPlayerTypes().add(i < seats - computers ? PlayerType.HUMAN : ai.get());
         }
@@ -178,7 +183,7 @@ final class Lobby {
         }
         sideboarding.remember(mine.get());
         online = true;
-        startWaiting(tableId, true);
+        startWaiting(tableId, true, Json.bool(json, "autoStart", true));
     }
 
     void joinTable(JsonObject json) {
@@ -198,7 +203,7 @@ final class Lobby {
         }
         sideboarding.remember(mine.get());
         online = true;
-        startWaiting(tableId, false);
+        startWaiting(tableId, false, false);
     }
 
     void leaveTable() {
@@ -247,11 +252,12 @@ final class Lobby {
         }
     }
 
-    private void startWaiting(UUID tableId, boolean asOwner) {
+    private void startWaiting(UUID tableId, boolean asOwner, boolean autoStart) {
         stopWaiting();
         waitingTableId = tableId;
         waitingAsOwner = asOwner;
         startRequested = false;
+        startsWhenFull = autoStart;
         chats.joinTable(tableId);
         waitingPoll = owner.every(this::pollWaiting, 0, 2);
     }
@@ -281,12 +287,29 @@ final class Lobby {
         o.add("table", table(t, ratings(s, link.roomId())));
         o.addProperty("isOwner", waitingAsOwner);
         owner.send(o);
-        if (waitingAsOwner && t.getTableState() == TableState.READY_TO_START && !startRequested) {
-            startRequested = true;
-            if (!s.startMatch(link.roomId(), id)) {
-                startRequested = false;
-                owner.error("Couldn't start the match: " + ViewMapper.plain(s.getLastError()));
-            }
+        if (startsWhenFull && waitingAsOwner && t.getTableState() == TableState.READY_TO_START) {
+            start(s, id);
+        }
+    }
+
+    void startTable() {
+        Session s = link.session();
+        UUID id = waitingTableId;
+        if (id == null || !waitingAsOwner) {
+            owner.error("Only the player who opened the table can start it.");
+            return;
+        }
+        start(s, id);
+    }
+
+    private void start(Session s, UUID id) {
+        if (startRequested) {
+            return;
+        }
+        startRequested = true;
+        if (!s.startMatch(link.roomId(), id)) {
+            startRequested = false;
+            owner.error("Couldn't start the match: " + ViewMapper.plain(s.getLastError()));
         }
     }
 
@@ -316,6 +339,16 @@ final class Lobby {
         JsonObject o = Json.message("tables");
         o.add("tables", list);
         o.addProperty("rating", ratings.get(owner.username()));
+        JsonArray players = new JsonArray();
+        ratings.entrySet().stream()
+                .sorted(Map.Entry.<String, Integer>comparingByValue().reversed())
+                .forEach(entry -> {
+                    JsonObject player = new JsonObject();
+                    player.addProperty("name", entry.getKey());
+                    player.addProperty("rating", entry.getValue());
+                    players.add(player);
+                });
+        o.add("players", players);
         owner.send(o);
     }
 

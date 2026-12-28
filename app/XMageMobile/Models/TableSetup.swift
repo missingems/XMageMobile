@@ -11,6 +11,7 @@ nonisolated struct TableSetup: Hashable, Sendable {
     var computerDecks: [String] = []
     var bestOf = 1
     var rated = false
+    var startsWhenFull = false
 
     var fields: [String: Any] {
         var fields = deck.fields
@@ -18,6 +19,7 @@ nonisolated struct TableSetup: Hashable, Sendable {
         fields["seats"] = seats
         fields["bestOf"] = bestOf
         fields["rated"] = rated
+        fields["autoStart"] = startsWhenFull
         if computers > 0 { fields["computers"] = computers }
         if !computerDecks.isEmpty { fields["computerDecks"] = computerDecks }
         if let deckType { fields["deckType"] = deckType }

@@ -5,6 +5,7 @@ struct ShellSample {
     var phase = ConnectionPhase.lobby
     var username = "Planeswalker"
     var tables: [OnlineTable] = []
+    var ratedPlayers: [RatedPlayer] = []
     var waitingTable: OnlineTable?
     var gameTypes = [GameType.duel, .commander, .commanderDuel]
     var deckTypes = ["Constructed - Freeform Unlimited", "Constructed - Modern", "Constructed - Pauper",

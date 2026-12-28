@@ -8,7 +8,7 @@ nonisolated enum DeckParser {
         var blankAfterMain = false
         var hasHeaders = false
 
-        for raw in text.split(separator: "\n", omittingEmptySubsequences: false) {
+        for raw in text.split(omittingEmptySubsequences: false, whereSeparator: \.isNewline) {
             var line = raw.trimmingCharacters(in: .whitespacesAndNewlines)
             if line.isEmpty {
                 if sawCards, section == .main { blankAfterMain = true }

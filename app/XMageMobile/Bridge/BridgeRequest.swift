@@ -18,6 +18,7 @@ nonisolated enum BridgeRequest: Sendable {
     case chatWatch(ChatChannel, on: Bool)
     case chatSend(ChatChannel, text: String)
     case setStops(TurnStops)
+    case startTable
     case leaveTable
     case submitDeck(main: [DeckCard], sideboard: [DeckCard])
 
@@ -59,6 +60,8 @@ nonisolated enum BridgeRequest: Sendable {
             ["type": "chatSend", "channel": channel.rawValue, "text": text]
         case let .setStops(stops):
             stops.fields.merging(["type": "setStops"]) { _, new in new }
+        case .startTable:
+            ["type": "startTable"]
         case .leaveTable:
             ["type": "leaveTable"]
         case let .submitDeck(main, sideboard):

@@ -22,6 +22,10 @@ final class GameTypes {
                 || gameType.contains("Highlander") && gameType.contains("Commander"));
     }
 
+    static boolean takesAnyDeck(String deckType) {
+        return deckType.equals(FREEFORM_DECK) || deckType.equals(FREEFORM_COMMANDER_DECK);
+    }
+
     static String deckType(String gameType) {
         if (!isCommander(gameType)) {
             return FREEFORM_DECK;

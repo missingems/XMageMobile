@@ -5,7 +5,7 @@ actor CardFactsStore {
 
     private var facts: [String: CardFacts] = [:]
     private var unknown: Set<String> = []
-    private var waiting: Set<String> = []
+    private var waiting: [String] = []
     private var batch: Task<Void, Never>?
     private let file = URL.cachesDirectory.appending(path: "card-facts.json")
 
@@ -16,10 +16,11 @@ actor CardFactsStore {
     }
 
     func facts(for names: [String]) async -> [String: CardFacts] {
-        let missing = names.filter { facts[$0.lowercased()] == nil && !unknown.contains($0.lowercased()) }
+        let missing = names.filter { facts[$0.lowercased()]?.isFresh != true && !unknown.contains($0.lowercased()) }
         if !missing.isEmpty {
-            waiting.formUnion(missing)
-            await flush()
+            let queued = Set(waiting)
+            waiting += Set(missing).subtracting(queued).sorted()
+            while !Set(missing).isDisjoint(with: waiting) { await finishBatch() }
         }
         var result: [String: CardFacts] = [:]
         for name in names {
@@ -28,24 +29,21 @@ actor CardFactsStore {
         return result
     }
 
-    private func flush() async {
-        while !waiting.isEmpty {
-            if let batch {
-                await batch.value
-                continue
-            }
-            let task = Task { await self.fetchBatch() }
-            batch = task
-            await task.value
-            batch = nil
+    private func finishBatch() async {
+        if let batch { return await batch.value }
+        let task = Task {
+            await self.fetchBatch()
+            self.batch = nil
         }
+        batch = task
+        await task.value
     }
 
     private func fetchBatch() async {
         try? await Task.sleep(for: .milliseconds(80))
-        let names = Array(waiting.sorted().prefix(75))
+        let names = Array(waiting.prefix(75))
         guard !names.isEmpty else { return }
-        defer { waiting.subtract(names) }
+        defer { waiting.removeAll(where: Set(names).contains) }
         guard let url = URL(string: "https://api.scryfall.com/cards/collection") else { return }
         var request = URLRequest(url: url)
         request.httpMethod = "POST"

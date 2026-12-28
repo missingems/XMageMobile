@@ -40,7 +40,7 @@ scripts/run-bridge.sh       # bridge on ws://127.0.0.1:8765/ws
 cd app && xcodegen generate && open XMageMobile.xcodeproj
 ```
 
-In the app, turn on **Use a Mac Bridge**, set **Bridge** to your Mac's address (`localhost` in the simulator), keep **XMage Server** at `127.0.0.1`, connect, pick decks and tap **Play vs Computer**.
+In the app, open **Settings > Server** and set **Server** to `127.0.0.1`. To go through the Mac bridge instead of the built-in one, turn on **Use a Mac Bridge** and set **Bridge** to your Mac's address (`localhost` in the simulator). Then tap **+**, add a computer player, choose a deck, tap **Ready** and then **Play**.
 
 The bridge only accepts connections from the Mac itself. To reach it from an iPhone or iPad, run `scripts/run-bridge.sh --lan` on a network you trust: anyone on it can then use the bridge.
 
@@ -60,6 +60,8 @@ For screenshots and testing without touching the screen (Debug builds only):
 ```
 
 `-autoStart` connects and starts a game against the computer. `-autopilotTurns N` plays lands and spells and passes priority until turn N, then hands control back.
+
+`-screen <name>` opens one page with sample data and no server: see `DebugScreens.swift` for the names.
 
 For online tables, `-autoTable create|join|lobby` seats the app. `-autoTableFormat`, `-autoTableDeck`, `-autoBestOf 3` and `-autoTablePassword` configure the table it creates. `-autoSideboard keep|swap` answers the sideboard step on its own.
 

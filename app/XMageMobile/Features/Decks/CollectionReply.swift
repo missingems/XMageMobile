@@ -22,9 +22,10 @@ nonisolated struct CollectionReply: Decodable, Sendable {
         let number: String
         let rarity: String?
         let faces: [Face]?
+        let legalities: [String: String]?
 
         enum CodingKeys: String, CodingKey {
-            case name, cmc, colors, set, rarity
+            case name, cmc, colors, set, rarity, legalities
             case typeLine = "type_line"
             case manaCost = "mana_cost"
             case colorIdentity = "color_identity"
@@ -37,7 +38,7 @@ nonisolated struct CollectionReply: Decodable, Sendable {
                       manaCost: manaCost ?? faces?.first?.manaCost ?? "",
                       colors: colors ?? faces?.first?.colors ?? [],
                       colorIdentity: colorIdentity ?? [],
-                      set: set.uppercased(), number: number, rarity: rarity ?? "")
+                      set: set.uppercased(), number: number, rarity: rarity ?? "", legalities: legalities, checked: .now)
         }
     }
 

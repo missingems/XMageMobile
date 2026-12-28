@@ -22,9 +22,11 @@ final class GameStore {
     private(set) var tables: [OnlineTable] = []
     private(set) var hasLoadedTables = false
     private(set) var rating: Int?
+    private(set) var ratedPlayers: [RatedPlayer] = []
     private(set) var waitingTable: OnlineTable?
     private(set) var isTableOwner = false
     private(set) var isSeating = false
+    private(set) var isStartingTable = false
     private(set) var allowsComputer = true
     private(set) var deckTypes: [String] = []
     private(set) var isOnlineMatch = false
@@ -62,6 +64,7 @@ final class GameStore {
             if newValue == nil { result = nil }
         }
     }
+    private static let joinNotice = "Join Table — "
     var lobbyAlert: String?
 
     var showsLobbyAlert: Bool {
@@ -208,7 +211,17 @@ final class GameStore {
         send(.joinTable(id: table.id, deck: deck, password: password))
     }
 
+    func startTable() {
+        guard isTableOwner, waitingTable?.isReadyToStart == true, !isStartingTable else { return }
+        isStartingTable = true
+        send(.startTable)
+    }
+
     private func prepareSeat() {
+        waitingTable = nil
+        isTableOwner = false
+        isStartingTable = false
+        lobbyAlert = nil
         isSeating = true
         hasLeftGame = false
         tableChat = []
@@ -220,6 +233,7 @@ final class GameStore {
         guard waitingTable != nil || isSeating else { return }
         send(.leaveTable)
         waitingTable = nil
+        isStartingTable = false
         isTableOwner = false
         isSeating = false
     }
@@ -274,6 +288,7 @@ final class GameStore {
         phase = sample.phase
         username = sample.username
         tables = sample.tables
+        ratedPlayers = sample.ratedPlayers
         hasLoadedTables = true
         waitingTable = sample.waitingTable
         isTableOwner = sample.waitingTable != nil
@@ -432,6 +447,8 @@ final class GameStore {
         tables = []
         hasLoadedTables = false
         rating = nil
+        ratedPlayers = []
+        isStartingTable = false
         waitingTable = nil
         isTableOwner = false
         isSeating = false
@@ -541,6 +558,7 @@ final class GameStore {
             isOnlineMatch = online ?? (waitingTable != nil || isOnlineMatch || remembered == true)
             if isOnlineMatch {
                 waitingTable = nil
+                isStartingTable = false
                 isSeating = false
                 result = nil
                 prompt = nil
@@ -552,9 +570,10 @@ final class GameStore {
             matchStats = MatchStats()
             phase = .playing
             onEvent?(.gameStarted)
-        case let .tables(list, myRating):
+        case let .tables(list, myRating, players):
             tables = list
             rating = myRating ?? rating
+            ratedPlayers = players
             hasLoadedTables = true
         case let .tableWaiting(table, owner):
             if isSeating || waitingTable != nil || acceptsTable {
@@ -568,6 +587,7 @@ final class GameStore {
             if waitingTable != nil {
                 waitingTable = nil
                 isTableOwner = false
+                isStartingTable = false
                 lobbyAlert = text
             }
         case let .game(state):
@@ -587,11 +607,18 @@ final class GameStore {
             log.append(line)
             if log.count > 400 { log.removeFirst(log.count - 400) }
         case let .info(text):
-            showBanner(text)
+            if text.hasPrefix(Self.joinNotice) {
+                let reason = String(text.dropFirst(Self.joinNotice.count))
+                if !reason.localizedStandardContains("invalid deck") { lobbyAlert = reason }
+            } else {
+                showBanner(text)
+            }
         case let .error(text):
+            isStartingTable = false
             if isSeating || (phase == .lobby && !text.isEmpty) {
+                let isExplained = isSeating && (lobbyAlert != nil || !deckProblems.isEmpty)
                 isSeating = false
-                lobbyAlert = text
+                if !isExplained { lobbyAlert = text }
             } else if phase == .startingGame {
                 abandonStart()
                 lobbyAlert = text
@@ -663,6 +690,7 @@ final class GameStore {
             receive(line)
         case let .deckProblems(problems):
             deckProblems = problems
+            lobbyAlert = nil
             isSeating = false
             if phase == .startingGame { abandonStart() }
         case .unknown:

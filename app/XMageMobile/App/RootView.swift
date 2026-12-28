@@ -2,7 +2,7 @@ import SwiftUI
 
 struct RootView: View {
     @State private var store = GameStore()
-    @State private var router = ShellRouter()
+    @State private var router = BrowserRouter()
     @State private var leftAt: Date?
     @Environment(\.scenePhase) private var scenePhase
     #if DEBUG
@@ -20,7 +20,7 @@ struct RootView: View {
                     .overlay { ConnectionLostOverlay() }
                     .transition(.opacity)
             } else {
-                ShellView()
+                BrowserView()
                     .transition(.opacity)
             }
         }
@@ -28,8 +28,8 @@ struct RootView: View {
         .environment(store)
         .environment(router)
         .preferredColorScheme(.dark)
-        .statusBarHidden()
-        .persistentSystemOverlays(.hidden)
+        .statusBarHidden(store.isInGame)
+        .persistentSystemOverlays(store.isInGame ? .hidden : .automatic)
         .task {
             await launch()
         }
@@ -41,24 +41,16 @@ struct RootView: View {
             scene(phase)
         }
         .onChange(of: store.isInGame) { _, playing in
-            router.modal = nil
-            router.isChatOpen = false
+            router.sheet = nil
             if !playing {
                 StayAtTable.shared.release()
-                if router.screen != .online { router.home() }
+                router.home()
                 if store.phase == .idle, !isStaged { ConnectionKeeper.shared.connectIfNeeded(store) }
-            }
-        }
-        .onChange(of: store.waitingTable?.id) { _, id in
-            if id != nil {
-                router.modal = nil
-                router.go(.online)
             }
         }
         .onChange(of: TurnAlerts.shared.pendingRoute) { _, route in
             guard route != nil else { return }
             TurnAlerts.shared.pendingRoute = nil
-            router.isChatOpen = false
             if !store.isInGame, !isStaged { ConnectionKeeper.shared.connectIfNeeded(store) }
         }
         #if DEBUG
@@ -141,7 +133,7 @@ struct RootView: View {
             if PlayerProfile.hasName {
                 ConnectionKeeper.shared.connectIfNeeded(store)
             } else {
-                router.show(.welcome)
+                router.sheet = .welcome
             }
             return
         }
@@ -191,7 +183,8 @@ struct RootView: View {
                 seats: seats,
                 computers: defaults.integer(forKey: "autoComputers"),
                 bestOf: defaults.integer(forKey: "autoBestOf") > 1 ? 3 : 1,
-                rated: defaults.bool(forKey: "autoRated")))
+                rated: defaults.bool(forKey: "autoRated"),
+                startsWhenFull: true))
             return true
         case "join":
             let owner = defaults.string(forKey: "autoJoinOwner") ?? ""

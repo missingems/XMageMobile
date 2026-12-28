@@ -12,8 +12,9 @@ A field that has no value is usually sent as `null`; some are left out (marked `
 | `reconnect` | `server`?, `port`?, `username`?, `resumeToken`? | Log in again with the last `connect` and pick the game up. The optional fields are for a bridge that has no earlier `connect` (see Reconnecting) |
 | `disconnect` | | Leave everything and log out |
 | `startAIGame` | `deck` or `deckText`+`deckName`, `gameType`?, `opponents` 1–3, `opponentDecks`?, `opponentDeck`?, `deckType`? | Create a table against the computer and start it |
-| `createTable` | `deck` or `deckText`+`deckName`, `name`, `password`, `bestOf` 1 or 3, `rated`, `gameType`?, `seats` 2–4, `computers` 0–3, `computerDecks`?, `deckType`? | Create a table, take a seat, start it when full |
+| `createTable` | `deck` or `deckText`+`deckName`, `name`, `password`, `bestOf` 1 or 3, `rated`, `gameType`?, `seats` 2–4, `computers` 0–3, `computerDecks`?, `deckType`?, `autoStart`? (default true) | Create a table and take a seat. With `autoStart` it starts when full, otherwise it waits for `startTable`. A computer without a named deck gets a random one in Freeform Unlimited, and a copy of yours in any other format |
 | `joinTable` | `tableId`, `password`, `deck` or `deckText`+`deckName` | Take a seat |
+| `startTable` | | Start your own full table |
 | `leaveTable` | | Leave the waiting room (the owner removes the table) |
 | `watchTables` | `on` | Send `tables` every 4 s |
 | `submitDeck` | `main`, `sideboard`: `[{name,set,number,count}]` | Answer `sideboard` |
@@ -41,7 +42,7 @@ Declaring attackers: send `respondUUID` for a creature to add it (and again to r
 | `hello` | `bridgeVersion`, `xmageVersion`, `defaultServer`, `defaultPort` |
 | `decks` | `names` |
 | `status` | `state` `connecting`/`connected`/`reconnecting`/`disconnected`/`error`, `message`. With `connected`: `server`, `username`, `sessionId`, `resumeToken`, `resumed`, `allowsComputer`, `deckTypes`, `gameTypes: [{name,minPlayers,maxPlayers,commander}]` |
-| `tables` | `tables: [Table]`, `rating` |
+| `tables` | `tables: [Table]`, `rating`, `players: [{name,rating}]` (rated players online now, best first) |
 | `tableWaiting` | `table`, `isOwner` (every 2 s until the game starts) |
 | `tableClosed` | `text` |
 | `tableReady` | `deck`, `opponentDeck`, `opponentDecks` (computer games) |

@@ -5,7 +5,7 @@ nonisolated enum BridgeMessage: Sendable {
     case decks([String])
     case status(state: String, message: String, username: String?, allowsComputer: Bool?, deckTypes: [String], gameTypes: [GameType],
                 sessionId: String?, resumeToken: String?, resumed: Bool)
-    case tables([OnlineTable], rating: Int?)
+    case tables([OnlineTable], rating: Int?, players: [RatedPlayer])
     case tableWaiting(OnlineTable, isOwner: Bool)
     case tableClosed(String)
     case tableReady(deck: String, opponentDeck: String)
@@ -33,7 +33,7 @@ extension BridgeMessage: Decodable {
         case deck, opponentDeck, gameId, playerId, prompt, text, won, gameInfo, matchInfo
         case allowsComputer, deckTypes, tables, table, isOwner, rating
         case seconds, main, sideboard, automatic, gameTypes, problems
-        case sessionId, resumeToken, resumed, online
+        case sessionId, resumeToken, resumed, online, players
     }
 
     init(from decoder: Decoder) throws {
@@ -63,7 +63,8 @@ extension BridgeMessage: Decodable {
         case "tables":
             self = .tables(
                 try c.decodeIfPresent([OnlineTable].self, forKey: .tables) ?? [],
-                rating: try c.decodeIfPresent(Int.self, forKey: .rating))
+                rating: try c.decodeIfPresent(Int.self, forKey: .rating),
+                players: try c.decodeIfPresent([RatedPlayer].self, forKey: .players) ?? [])
         case "tableWaiting":
             self = .tableWaiting(try c.decode(OnlineTable.self, forKey: .table), isOwner: try c.decodeIfPresent(Bool.self, forKey: .isOwner) ?? false)
         case "tableClosed":

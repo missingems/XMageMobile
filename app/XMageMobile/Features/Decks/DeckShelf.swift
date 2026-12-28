@@ -26,6 +26,12 @@ final class DeckShelf {
         return first + names.subtracting(first).sorted { $0.localizedStandardCompare($1) == .orderedAscending }
     }
 
+    var own: [DeckSummary] { imported + bundled.filter { $0.folder == DeckSummary.mine } }
+
+    func samples(for format: String) -> [DeckSummary] {
+        bundled.filter { $0.folder == (FormatRules.isCommander(format) ? "Commander" : "AI") }
+    }
+
     func summary(_ id: String) -> DeckSummary? {
         all.first { $0.id == id }
     }

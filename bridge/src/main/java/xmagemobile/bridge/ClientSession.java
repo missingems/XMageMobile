@@ -142,6 +142,7 @@ final class ClientSession {
             case "watchTables" -> lobby.watchTables(Json.bool(json, "on", true));
             case "createTable" -> lobby.createTable(json);
             case "joinTable" -> lobby.joinTable(json);
+            case "startTable" -> lobby.startTable();
             case "leaveTable" -> lobby.leaveTable();
             case "submitDeck" -> sideboarding.submit(json);
             case "chatWatch" -> chats.watch(Json.string(json, "channel", "lobby"), Json.bool(json, "on", true));

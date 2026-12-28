@@ -19,9 +19,8 @@ enum DebugScreens {
     }
 
     #if DEBUG
-    static func open(_ name: String, store: GameStore, router: ShellRouter) {
+    static func open(_ name: String, store: GameStore, router: BrowserRouter) {
         let shelf = DeckShelf.shared
-        let commanderDeck = shelf.all.first { $0.folder == "Commander" }?.id ?? PlayerProfile.defaultDeck
         var sample = ShellSample()
         sample.tables = SampleLobby.tables
         sample.lobbyChat = SampleLobby.chat(.lobby)
@@ -29,48 +28,37 @@ enum DebugScreens {
         sample.gameChat = SampleLobby.chat(.game)
 
         switch name {
-        case "online":
-            router.go(.online)
-        case "create":
-            router.go(.online)
-            router.show(.createTable)
-        case "password":
-            router.go(.online)
-            router.show(.password(SampleLobby.tables[2]))
+        case "deck-choice":
+            router.tableID = SampleLobby.tables[1].id
+        case "players":
+            router.tableID = SampleLobby.tables[1].id
+            router.deckID = PlayerProfile.defaultDeck
         case "waiting":
             sample.waitingTable = SampleLobby.waiting
-            router.go(.online)
-        case "computer":
-            router.go(.computer)
+        case "new-table":
+            router.sheet = .newTable
+        case "ranking":
+            sample.ratedPlayers = [("Mila", 1904), ("Tobias", 1787), ("Planeswalker", 1642), ("Sunny", 1598)].map(RatedPlayer.init)
+            router.place = .ranking
         case "decks":
-            router.go(.decks(nil))
-        case "deck":
-            router.go(.decks(nil))
-            router.go(.deck(UserDefaults.standard.string(forKey: "sampleDeck") ?? PlayerProfile.defaultDeck))
-        case "commander":
-            router.go(.decks(nil))
-            router.show(.chooseCommander(commanderDeck))
+            router.place = .decks
+            router.folder = DeckSummary.mine
+            router.shelfDeckID = UserDefaults.standard.string(forKey: "sampleDeck") ?? PlayerProfile.defaultDeck
         case "import":
-            router.go(.decks(nil))
-            router.show(.importDeck)
+            router.place = .decks
+            router.sheet = .importDeck
         case "chat":
-            router.openChat(true)
+            router.place = .chat
         case "welcome":
-            router.show(.welcome)
-        case "connection":
+            router.sheet = .welcome
+        case "offline":
+            sample.tables = []
             sample.phase = .failed("Couldn’t reach xmage.today. Check the address or your network.")
-            router.show(.connection)
-        case "primer":
-            router.go(.online)
-            router.show(.notificationPrimer)
         case "problems":
-            router.go(.online)
-            sample.deckProblems = [DeckProblem(line: "1 Black Lotus", reason: "Banned in Commander."),
-                                   DeckProblem(line: "Deck", reason: "A Commander deck needs exactly 100 cards. This one has 99.")]
+            sample.deckProblems = [DeckProblem(line: "1 Black Lotus", reason: "Banned in Commander.")]
         case "settings":
-            router.go(.settings(SettingsTab(rawValue: UserDefaults.standard.string(forKey: "settingsTab") ?? "") ?? .player))
-        case "stops":
-            router.go(.settings(.stops))
+            router.place = .settings
+            router.settingsTab = SettingsTab(rawValue: UserDefaults.standard.string(forKey: "settingsTab") ?? "") ?? .player
         case "prompt-choice", "prompt-ability", "prompt-amount", "prompt-multi", "prompt-pile", "prompt-target", "mulligan", "ask":
             sample.phase = .playing
             sample.game = SampleStates.duel
