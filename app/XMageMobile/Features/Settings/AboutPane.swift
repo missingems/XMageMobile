@@ -3,8 +3,7 @@ import SwiftUI
 struct AboutPane: View {
     private let credits = [
         ("XMage", "The rules engine behind every game. MIT licence, © the XMage contributors."),
-        ("Skranji", "Display type by Font Diner. SIL Open Font License."),
-        ("Planewalker", "Card name type. SIL Open Font License."),
+        ("Rubik", "Typeface by the Rubik Project Authors. SIL Open Font License."),
         ("Scryfall", "Card images and card data come from Scryfall while you play."),
         ("Fan project", "Unofficial fan project, not affiliated with or endorsed by Wizards of the Coast. Magic: The Gathering and card art belong to their owners.")
     ]
@@ -15,7 +14,7 @@ struct AboutPane: View {
                 VStack(alignment: .leading, spacing: 1) {
                     Text(entry.0)
                         .font(.display(17))
-                        .foregroundStyle(Theme.brassLight)
+                        .foregroundStyle(Theme.gold)
                     Text(entry.1)
                         .font(.body(14))
                 }

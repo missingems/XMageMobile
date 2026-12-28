@@ -23,11 +23,11 @@ final class PiecePainter {
         let counters = visual.counters.prefix(3).map { "\($0.name)\($0.count)" }.joined(separator: ",")
         let strength = "\(visual.power ?? "")/\(visual.toughness ?? "")/\(visual.damage)/\(visual.ptStyle)"
         let counts = "\(visual.stackCount ?? -1)/\(visual.pileCount ?? -1)"
-        return "\(visual.kind)|\(strength)|\(visual.loyalty ?? "")|\(counters)|\(counts)|\(visual.asleep)"
+        return "\(visual.kind)|\(strength)|\(visual.loyalty ?? "")|\(counters)|\(counts)|\(visual.asleep)|\(visual.turn)"
     }
 
     private func faceKey(_ visual: PieceVisual) -> String {
-        "\(visual.kind)|\(visual.name)|\(visual.set ?? "")|\(visual.number ?? "")|\(visual.colorKey)|\(visual.faceDown)"
+        "\(visual.kind)|\(visual.name)|\(visual.set ?? "")|\(visual.number ?? "")|\(visual.colorKey)|\(visual.faceDown)|\(visual.mana.joined())|\(visual.hasText)"
     }
 
     private func paintBody(_ view: PieceView, visual: PieceVisual) {
@@ -37,14 +37,14 @@ final class PiecePainter {
         case .handCard, .stackCard: TableMeshes.card
         case .pileCard: TableMeshes.pile(height: min(0.34, 0.012 + Float(visual.pileCount ?? 1) * 0.005))
         case .token: TableMeshes.token
-        case .coin: TableMeshes.coin
+        case .tile: TableMeshes.tile
         case .pedestal: TableMeshes.pedestal
         case .rift: TableMeshes.rift
         }
         let key = faceKey(visual)
         let existing = textures.cached("face|" + key)
         let top: any RealityKit.Material = existing.map { Unlit.texture($0, tint: tint) } ?? Unlit.color(TableColors.color(visual.colorKey).scaled(visual.dimmed ? 0.55 : 1))
-        let bottom: any RealityKit.Material = back.map { Unlit.texture($0, tint: tint) } ?? Unlit.color(TableColors.walnut)
+        let bottom: any RealityKit.Material = back.map { Unlit.texture($0, tint: tint) } ?? Unlit.color(TableColors.panel)
         view.body.model = ModelComponent(mesh: mesh, materials: [top, bottom, edge])
         if back == nil, visual.kind == .handCard || visual.kind == .stackCard || visual.faceDown {
             loadBack { [weak self, weak view] in
@@ -69,7 +69,7 @@ final class PiecePainter {
                 self.replaceTop(view, Unlit.texture(placeholder, tint: current.dimmed ? UIColor(white: 0.55, alpha: 1) : .white))
             }
             guard !visual.isAbility, !visual.name.isEmpty else { return }
-            let variant: CardImageVariant = visual.kind == .token || visual.kind == .coin || visual.kind == .pedestal ? .artCrop : .normal
+            let variant: CardImageVariant = visual.kind == .token || visual.kind == .tile || visual.kind == .pedestal ? .artCrop : .normal
             guard let art = await CardImageLoader.shared.image(set: visual.set, number: visual.number, name: visual.name, variant: variant),
                   let texture = await self.textures.texture("face|" + key, make: self.composer(visual, art: art)),
                   let view, view.generation == generation, let current = view.visual, self.faceKey(current) == key else { return }
@@ -82,12 +82,14 @@ final class PiecePainter {
         let colorKey = visual.colorKey
         let typeLine = visual.typeLine
         switch visual.kind {
-        case .token, .pedestal:
-            let frame = TableArt.image("frame-\(colorKey == "c" ? "artifact" : colorKey)")
-            return { FaceArtist.token(frame: frame, art: art, name: name, colorKey: colorKey) }
-        case .coin:
-            let rim = TableArt.image("coin-\(["w", "u", "b", "r", "g"].contains(colorKey) ? colorKey : "c")")
-            return { FaceArtist.coin(rim: rim, art: art, name: name, colorKey: colorKey) }
+        case .token:
+            return { FaceArtist.token(art: art, name: name, colorKey: colorKey) }
+        case .pedestal:
+            return { FaceArtist.round(art: art, name: name, colorKey: colorKey) }
+        case .tile:
+            let mana = visual.mana
+            let hasText = visual.hasText
+            return { FaceArtist.tile(art: art, mana: mana, hasText: hasText) }
         default:
             return { FaceArtist.card(art: art, name: name, typeLine: typeLine, colorKey: colorKey) }
         }
@@ -103,10 +105,10 @@ final class PiecePainter {
     private func edgeColor(_ visual: PieceVisual) -> UIColor {
         switch visual.kind {
         case .handCard, .stackCard: TableColors.ink
-        case .pileCard: UIColor(red: 0.62, green: 0.53, blue: 0.40, alpha: 1)
-        case .token: TableColors.color(visual.colorKey).scaled(0.55)
-        case .coin: TableColors.brassDark
-        case .pedestal: TableColors.brass
+        case .pileCard: TableColors.paperDark
+        case .token: TableColors.color(visual.colorKey).scaled(0.6)
+        case .tile: TableColors.paperDark
+        case .pedestal: TableColors.gold.scaled(0.75)
         case .rift: UIColor(red: 0.35, green: 0.2, blue: 0.6, alpha: 1)
         }
     }
@@ -130,7 +132,7 @@ final class PiecePainter {
     }
 
     private func paintShadow(_ view: PieceView, visual: PieceVisual) {
-        let wants = visual.kind == .token || visual.kind == .coin || visual.kind == .pileCard || visual.kind == .pedestal
+        let wants = visual.kind == .token || visual.kind == .tile || visual.kind == .pileCard || visual.kind == .pedestal
         guard wants else {
             view.shadow?.removeFromParent()
             view.shadow = nil
@@ -162,9 +164,9 @@ final class PiecePainter {
         case .playable: TableColors.mint
         case .target: TableColors.azure
         case .attack: TableColors.rose
-        case .selected: TableColors.brassLight
+        case .selected: TableColors.gold
         }
-        let round = visual.kind == .coin || visual.kind == .pedestal || visual.kind == .rift
+        let round = visual.kind == .pedestal || visual.kind == .rift
         let size = footprint(visual.kind)
         let aspect = CGFloat(size.y / size.x)
         let width = 160
@@ -191,10 +193,12 @@ final class PiecePainter {
     private func paintDecorations(_ view: PieceView, visual: PieceVisual) {
         view.decorations.forEach { $0.removeFromParent() }
         view.decorations = []
-        let size = footprint(visual.kind)
+        var size = footprint(visual.kind)
+        if abs(visual.turn) > 0.1 { size = [size.y, size.x] }
+        let upright = simd_quatf(angle: -visual.turn, axis: [0, 1, 0])
         let top: Float = switch visual.kind {
         case .token: 0.125
-        case .coin: 0.11
+        case .tile: 0.15
         case .pedestal: 0.19
         case .pileCard: min(0.34, 0.012 + Float(visual.pileCount ?? 1) * 0.005) + 0.03
         default: 0.03
@@ -221,16 +225,17 @@ final class PiecePainter {
             badge(view, "count", "\(count)", CGSize(width: 156, height: 96), TableColors.night, width: size.x * 0.66, at: [0, top, size.y * 0.42])
         }
         if visual.asleep {
-            let texture = textures.now("zzz") { FaceArtist.glyph("z z", size: 56, color: TableColors.parchment) }
+            let texture = textures.now("zzz") { FaceArtist.glyph("z z", size: 56, color: TableColors.paper) }
             if let texture {
                 let entity = ModelEntity(mesh: TableMeshes.quad, materials: [Unlit.texture(texture, transparent: true)])
                 entity.scale = [0.5, 1, 0.5]
-                entity.position = [size.x * 0.3, 0.2, -size.y * 0.45]
+                entity.position = upright.act([size.x * 0.3, 0.2, -size.y * 0.45])
+                entity.orientation = upright
                 view.root.addChild(entity)
                 view.decorations.append(entity)
                 if !UIAccessibility.isReduceMotionEnabled {
                     var high = entity.transform
-                    high.translation += [0.05, 0.05, -0.12]
+                    high.translation += upright.act([0.05, 0.05, -0.12])
                     if let drift = try? AnimationResource.generate(with: FromToByAnimation<Transform>(from: entity.transform, to: high, duration: 1.4, timing: .easeInOut, bindTarget: .transform, repeatMode: .autoReverse)) {
                         entity.playAnimation(drift.repeat())
                     }
@@ -240,11 +245,12 @@ final class PiecePainter {
     }
 
     private func badge(_ view: PieceView, _ kind: String, _ value: String, _ size: CGSize, _ fill: UIColor, width: Float, at position: SIMD3<Float>) {
-        let plate = TableArt.image("badge-\(kind)")
-        guard let texture = textures.now("badge|\(kind)|\(value)", make: { FaceArtist.badge(plate: plate, size: size, text: value, fill: fill) }) else { return }
+        guard let texture = textures.now("badge|\(kind)|\(value)", make: { FaceArtist.badge(size: size, text: value, fill: fill) }) else { return }
         let entity = ModelEntity(mesh: TableMeshes.quad, materials: [Unlit.texture(texture, transparent: true)])
         entity.scale = [width, 1, width * Float(size.height / size.width)]
-        entity.position = position
+        let upright = simd_quatf(angle: -(view.visual?.turn ?? 0), axis: [0, 1, 0])
+        entity.position = upright.act(position)
+        entity.orientation = upright
         view.root.addChild(entity)
         view.decorations.append(entity)
     }

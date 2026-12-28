@@ -1,6 +1,6 @@
 import SwiftUI
 
-struct BrassSegments<Value: Hashable>: View {
+struct PillSegments<Value: Hashable>: View {
     let options: [Value]
     @Binding var selection: Value
     var size: CGFloat = 16
@@ -21,13 +21,13 @@ struct BrassSegments<Value: Hashable>: View {
                         .font(.display(size))
                         .lineLimit(1)
                         .minimumScaleFactor(0.75)
-                        .foregroundStyle(selection == option ? Theme.walnutDark : Theme.parchment.opacity(0.85))
+                        .foregroundStyle(selection == option ? Theme.panelDark : Theme.paper.opacity(0.85))
                         .padding(.horizontal, 6)
                         .frame(maxWidth: .infinity, minHeight: 40)
                         .background {
                             if selection == option {
                                 Capsule()
-                                    .fill(LinearGradient(colors: [Theme.brassLight, Theme.brass], startPoint: .top, endPoint: .bottom))
+                                    .fill(Theme.gold)
                                     .shadow(color: .black.opacity(0.5), radius: 2, y: 2)
                                     .matchedGeometryEffect(id: "knob", in: knob)
                             }
@@ -42,7 +42,7 @@ struct BrassSegments<Value: Hashable>: View {
         .background {
             Capsule()
                 .fill(Theme.ink.opacity(0.72))
-                .strokeBorder(Theme.brassDark, lineWidth: 1.5)
+                .strokeBorder(Theme.lineDark, lineWidth: 1.5)
         }
     }
 }

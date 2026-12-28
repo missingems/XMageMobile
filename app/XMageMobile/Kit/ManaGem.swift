@@ -11,7 +11,7 @@ struct ManaGem: View {
             Circle()
                 .fill(LinearGradient(colors: [.white.opacity(0.55), .clear], startPoint: .top, endPoint: .center))
                 .padding(size * 0.1)
-            Circle().strokeBorder(Theme.brassRim, lineWidth: max(1, size * 0.08))
+            Circle().strokeBorder(Theme.edge, lineWidth: max(1, size * 0.08))
             face(colors)
         }
         .frame(width: size, height: size)
@@ -34,10 +34,10 @@ struct ManaGem: View {
             if let first = colors.first, !token.contains("P"), colors.count == 1, Int(token.prefix(1)) == nil {
                 Image(systemName: first.symbol)
                     .font(.system(size: size * 0.5, weight: .black))
-                    .foregroundStyle(first == .white ? Theme.walnutDark : .white)
+                    .foregroundStyle(first == .white ? Theme.panelDark : .white)
             } else {
                 Text(label(colors))
-                    .font(.system(size: size * 0.6, weight: .heavy, design: .rounded))
+                    .font(.body(size * 0.6, weight: .heavy))
                     .minimumScaleFactor(0.5)
                     .foregroundStyle(colors.isEmpty ? Theme.ink : .white)
                     .shadow(color: .black.opacity(colors.isEmpty ? 0 : 0.6), radius: 1)

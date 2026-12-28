@@ -7,7 +7,7 @@ struct ConnectionLostOverlay: View {
         if store.isReconnecting {
             panel(title: "Reconnecting…", detail: "Hold tight. Your game is waiting.") {
                 ProgressView()
-                    .tint(Theme.parchment)
+                    .tint(Theme.paper)
             }
         } else if case let .failed(reason) = store.phase {
             panel(title: "Connection Lost", detail: reason) {

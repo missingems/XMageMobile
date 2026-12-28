@@ -9,7 +9,7 @@ struct RenameDeckPanel: View {
     var body: some View {
         TitledPanel(title: "Rename Deck", onClose: router.dismiss) {
             VStack(spacing: 12) {
-                ParchmentField(prompt: "Deck name", text: $name, symbol: "pencil", onSubmit: save)
+                PaperField(prompt: "Deck name", text: $name, symbol: "pencil", onSubmit: save)
                 Button("Save", action: save)
                     .buttonStyle(.game(.primary))
                     .disabled(name.trimmingCharacters(in: .whitespaces).isEmpty)

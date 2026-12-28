@@ -46,7 +46,7 @@ struct SideboardView: View {
                 }
                 Text(problem ?? store.sideboardMessage ?? "Tap a card to move one copy. Hold to read it.")
                     .font(.body(13, weight: .bold))
-                    .foregroundStyle(problem == nil && store.sideboardMessage == nil ? Theme.parchment.opacity(0.75) : Theme.rose)
+                    .foregroundStyle(problem == nil && store.sideboardMessage == nil ? Theme.paper.opacity(0.75) : Theme.rose)
             }
             .padding(.horizontal, 14)
             .padding(.vertical, 8)
@@ -87,7 +87,7 @@ struct SideboardView: View {
                         .frame(width: 44, alignment: .leading)
                 }
                 .font(.body(13, weight: .bold))
-                .foregroundStyle(Theme.brassLight)
+                .foregroundStyle(Theme.gold)
             }
             HStack {
                 CloseButton(label: "Leave match") { confirmsLeave = true }

@@ -17,8 +17,8 @@ struct Tooltip: ViewModifier {
                         .padding(.vertical, 8)
                         .background {
                             RoundedRectangle(cornerRadius: 12)
-                                .fill(Theme.parchment)
-                                .strokeBorder(Theme.brassDark, lineWidth: 1.5)
+                                .fill(Theme.paper)
+                                .strokeBorder(Theme.lineDark, lineWidth: 1.5)
                                 .shadow(color: .black.opacity(0.45), radius: 8, y: 4)
                         }
                         .frame(width: 220)

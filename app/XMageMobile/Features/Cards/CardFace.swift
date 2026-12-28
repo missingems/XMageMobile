@@ -37,7 +37,7 @@ struct CardFace: View {
                 HStack {
                     Spacer()
                     Text("\(power)/\(toughness)")
-                        .font(.system(size: 9 * scale, weight: .bold, design: .rounded))
+                        .font(.body(9 * scale, weight: .bold))
                 }
             }
         }

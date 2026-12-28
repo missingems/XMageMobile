@@ -123,21 +123,6 @@ final class TableScene {
         }
     }
 
-    func wiggle(_ name: String) {
-        guard let toy = furniture.toys[name] else { return }
-        let home = Pose(position: toy.position)
-        toy.orientation = simd_quatf(angle: 0.28, axis: [0, 0, 1])
-        animator.move(toy, to: home, lift: 2.2, stiffness: 160, damping: 9)
-    }
-
-    func toy(at point: CGPoint, camera: TableCamera) -> String? {
-        TableFurniture.toyPlaces.first { place in
-            let centre = camera.project(place.1 + [0, 0.2, 0])
-            let edge = camera.project(place.1 + [0.36, 0.2, 0])
-            return hypot(point.x - centre.x, point.y - centre.y) <= max(20, edge.x - centre.x)
-        }?.0
-    }
-
     #if DEBUG
     func verify(_ layout: TableLayout) {
         let wrong = layout.pieces.filter { id, placement in

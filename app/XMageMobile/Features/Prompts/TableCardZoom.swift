@@ -22,7 +22,7 @@ struct TableCardZoom: View {
                             .padding(16)
                         }
                         .frame(maxWidth: 260)
-                        .background { PanelSurface(surface: .parchment) }
+                        .background { PanelSurface(surface: .paper) }
                         .foregroundStyle(Theme.ink)
                     }
                 }

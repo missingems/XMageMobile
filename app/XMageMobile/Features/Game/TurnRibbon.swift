@@ -12,20 +12,11 @@ struct TurnRibbon: View {
                 .font(.display(14 * unit))
                 .opacity(0.8)
         }
-        .foregroundStyle(.white)
-        .shadow(color: .black.opacity(0.6), radius: 0, y: 2)
-        .padding(.horizontal, 70 * unit)
+        .foregroundStyle(call.mine ? Theme.gold : Theme.paper)
+        .padding(.horizontal, 44 * unit)
         .padding(.vertical, 10 * unit)
         .background {
-            ZStack {
-                if let image = TableArt.image("ui-ribbon") {
-                    Image(uiImage: image)
-                        .resizable()
-                        .saturation(call.mine ? 1 : 0.55)
-                } else {
-                    HUDPlate(fill: call.mine ? Theme.ember : Theme.rose, radius: 14)
-                }
-            }
+            HUDPlate(fill: Theme.panelDark, radius: 24 * unit, edge: call.mine ? Theme.accent : Theme.rose)
         }
         .accessibilityElement(children: .combine)
     }

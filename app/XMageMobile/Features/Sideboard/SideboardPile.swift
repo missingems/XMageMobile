@@ -11,7 +11,7 @@ struct SideboardPile: View {
         VStack(spacing: 6) {
             Text("\(title) · \(cards.reduce(0) { $0 + $1.count })")
                 .font(.display(17))
-                .foregroundStyle(Theme.brassLight)
+                .foregroundStyle(Theme.gold)
             ScrollView {
                 if cards.isEmpty {
                     Text(emptyText)
@@ -30,9 +30,9 @@ struct SideboardPile: View {
                                 .overlay(alignment: .bottomTrailing) {
                                     Text("×\(card.count)")
                                         .font(.display(14))
-                                        .foregroundStyle(Theme.walnutDark)
+                                        .foregroundStyle(Theme.panelDark)
                                         .padding(.horizontal, 6)
-                                        .background(Theme.brassLight, in: .capsule)
+                                        .background(Theme.gold, in: .capsule)
                                         .offset(x: 3, y: 3)
                                 }
                         }
@@ -48,7 +48,7 @@ struct SideboardPile: View {
         }
         .padding(.top, 8)
         .background(Theme.ink.opacity(0.5), in: .rect(cornerRadius: 16))
-        .overlay { RoundedRectangle(cornerRadius: 16).strokeBorder(Theme.brassDark, lineWidth: 1.5) }
-        .foregroundStyle(Theme.parchment)
+        .overlay { RoundedRectangle(cornerRadius: 16).strokeBorder(Theme.lineDark, lineWidth: 1.5) }
+        .foregroundStyle(Theme.paper)
     }
 }

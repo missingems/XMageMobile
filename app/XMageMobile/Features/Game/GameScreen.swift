@@ -122,19 +122,18 @@ struct GameScreen: View {
             ?? PromptPhrase.line(prompt: store.prompt, mode: model.mode, state: state, waiting: store.waitingText)
         let centre = model.layout?.camera.project([0, 0, 0]).y ?? viewport.height / 2
         let fighting = !state.combat.isEmpty || model.mode == .attack || model.mode == .block
-        let crowded = state.opponents.count > 1
+        let hub = model.hubRect
         let lineWidth = fighting ? 150 * unit : viewport.width * 0.46
         let lineX = fighting ? metrics.leading + lineWidth / 2 : viewport.verticalFold.map { $0.minX / 2 } ?? viewport.width / 2
+        let hintX = hub?.midX ?? lineX
+        let hintY = hub.map { viewport.verticalFold == nil ? viewport.height - metrics.handPeek - viewport.insetBottom - 25 * unit : $0.maxY + 20 * unit } ?? centre
         return ZStack(alignment: .topLeading) {
             Color.clear.allowsHitTesting(false)
-            ForEach(TableArrows.make(model: model, state: state), id: \.self) { arrow in
-                ArrowShape(arrow: arrow)
-            }
             ZStack {
                 if let line, model.draggedCardId == nil, model.focusedPlayerId == nil {
                     PromptLine(text: line, unit: unit)
-                        .frame(maxWidth: lineWidth)
-                        .position(x: lineX, y: centre)
+                        .frame(maxWidth: hub == nil ? lineWidth : (viewport.verticalFold == nil ? 300 : 180) * unit)
+                        .position(x: hintX, y: hintY)
                         .id(line)
                         .transition(.opacity)
                 }
@@ -147,12 +146,19 @@ struct GameScreen: View {
                     .position(x: viewport.width / 2, y: metrics.topBand + 34 * unit)
                     .allowsHitTesting(false)
             }
-            PhaseStrip(state: state, unit: unit)
-                .fixedSize()
-                .position(x: crowded ? (viewport.verticalFold.map { $0.minX / 2 } ?? viewport.width / 2) : metrics.leading + 62 * unit,
-                          y: crowded ? centre - 40 * unit : viewport.insetTop + 24 * unit)
-                .allowsHitTesting(false)
-            ForEach(state.players) { player in
+            if let hub {
+                TableHub(state: state, size: hub.size, wing: metrics.hubWing, unit: metrics.hubUnit, onPick: pick)
+                    .offset(x: hub.minX, y: hub.minY)
+            } else {
+                PhaseStrip(state: state, unit: unit)
+                    .fixedSize()
+                    .position(x: metrics.leading + 62 * unit, y: viewport.insetTop + (state.opponents.count > 1 ? 60 : 24) * unit)
+                    .allowsHitTesting(false)
+            }
+            ForEach(TableArrows.make(model: model, state: state), id: \.self) { arrow in
+                ArrowShape(arrow: arrow)
+            }
+            ForEach(state.players.filter { hub == nil || $0.id == (state.me ?? state.players.first)?.id }) { player in
                 badge(player, state: state)
             }
             HStack(spacing: 8 * unit) {
@@ -195,16 +201,20 @@ struct GameScreen: View {
         }
     }
 
+    private func pick(_ player: Player) {
+        if player.choosable {
+            store.choosePlayer(player)
+        } else if !player.isYou, (store.game?.opponents.count ?? 0) > 1 {
+            model.focus(model.focusedPlayerId == player.id ? nil : player.id)
+        }
+    }
+
     private func badge(_ player: Player, state: GameState) -> some View {
         let isMine = player.id == (state.me ?? state.players.first)?.id
         let rect = model.portraitRect(for: player.id)
         return PlayerBadge(player: player, state: state, isMine: isMine, unit: model.metrics.unit,
                            isFocused: model.focusedPlayerId == player.id) {
-            if player.choosable {
-                store.choosePlayer(player)
-            } else if !isMine, state.opponents.count > 1 {
-                model.focus(model.focusedPlayerId == player.id ? nil : player.id)
-            }
+            pick(player)
         }
         .frame(width: rect.width, height: rect.height, alignment: isMine ? .bottomLeading : .top)
         .offset(x: rect.minX, y: rect.minY)

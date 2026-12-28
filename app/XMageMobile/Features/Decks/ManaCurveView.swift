@@ -14,11 +14,11 @@ struct ManaCurveView: View {
                         .lineLimit(1)
                         .minimumScaleFactor(0.9)
                     UnevenRoundedRectangle(topLeadingRadius: 6, topTrailingRadius: 6)
-                        .fill(LinearGradient(colors: [Theme.brassLight, Theme.brass, Theme.brassDark], startPoint: .top, endPoint: .bottom))
+                        .fill(Theme.gold)
                         .frame(height: max(3, 62 * CGFloat(count) / CGFloat(peak)))
                     Text(cost == 7 ? "7+" : "\(cost)")
                         .font(.display(13))
-                        .foregroundStyle(Theme.brassLight)
+                        .foregroundStyle(Theme.gold)
                 }
                 .frame(maxWidth: .infinity)
                 .accessibilityElement()

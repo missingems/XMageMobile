@@ -24,20 +24,14 @@ struct Medallion: View {
                         Circle().fill(Theme.ink.opacity(0.75))
                         Image(systemName: "plus")
                             .font(.system(size: diameter * 0.32, weight: .black))
-                            .foregroundStyle(Theme.brass.opacity(0.7))
+                            .foregroundStyle(Theme.line.opacity(0.7))
                     }
                 } else {
                     EmblemArt(emblem: emblem).clipShape(.circle)
                 }
             }
-            .padding(diameter * 0.08)
-            if let ring = TableArt.image("ui-medallion"), InsetTable.insets["ui-medallion"] != nil {
-                Image(uiImage: ring).resizable()
-            } else {
-                Circle().strokeBorder(Theme.brassRim, lineWidth: max(2.5, diameter * 0.085))
-                Circle().strokeBorder(.black.opacity(0.45), lineWidth: 1).padding(diameter * 0.085)
-                Circle().strokeBorder(.black.opacity(0.55), lineWidth: 1)
-            }
+            .padding(diameter * 0.05)
+            Circle().strokeBorder(Theme.line, lineWidth: max(2, diameter * 0.05))
         }
         .frame(width: diameter, height: diameter)
         .shadow(color: .black.opacity(0.5), radius: diameter * 0.07, y: diameter * 0.05)

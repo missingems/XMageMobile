@@ -12,10 +12,10 @@ enum PlayerStats {
             stats.append(PlayerStat(id: counter.name, symbol: symbol, text: "\(counter.count)", fill: fill, label: "\(counter.count) \(counter.name)"))
         }
         if player.isMonarch {
-            stats.append(PlayerStat(id: "monarch", symbol: "crown.fill", text: "", fill: Theme.brassDark, label: "Monarch"))
+            stats.append(PlayerStat(id: "monarch", symbol: "crown.fill", text: "", fill: Theme.lineDark, label: "Monarch"))
         }
         if player.hasInitiative == true {
-            stats.append(PlayerStat(id: "initiative", symbol: "flame.fill", text: "", fill: Theme.brassDark, label: "Has the initiative"))
+            stats.append(PlayerStat(id: "initiative", symbol: "flame.fill", text: "", fill: Theme.lineDark, label: "Has the initiative"))
         }
         if state.isCommander {
             if let tax = player.commanders?.map(\.tax).max(), tax > 0 {

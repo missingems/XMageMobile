@@ -26,7 +26,7 @@ struct OnlineScreen: View {
                 StatusCharm()
                 ChatButton()
             }
-            BrassSegments(options: TableFilter.allCases, selection: $filter) { $0.rawValue }
+            PillSegments(options: TableFilter.allCases, selection: $filter) { $0.rawValue }
                 .frame(maxWidth: 440)
             content
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -45,7 +45,7 @@ struct OnlineScreen: View {
         } else if !store.hasLoadedTables {
             empty("Looking around the room", detail: "Asking \(serverHost) who’s playing…", symbol: "hourglass")
         } else if tables.isEmpty {
-            empty("No tables here yet", detail: "Light the candle yourself: host one and friends can sit down.", symbol: "flame.fill")
+            empty("No tables here yet", detail: "Host one and friends can sit down.", symbol: "person.2.fill")
         } else {
             ScrollView {
                 LazyVGrid(columns: [GridItem(.adaptive(minimum: 262), spacing: 10)], spacing: 12) {
@@ -64,7 +64,7 @@ struct OnlineScreen: View {
         VStack(spacing: 8) {
             Image(systemName: symbol)
                 .font(.system(size: 36, weight: .bold))
-                .foregroundStyle(Theme.ember)
+                .foregroundStyle(Theme.accent)
                 .symbolEffect(.pulse)
             Text(title)
                 .font(.display(22))
@@ -74,7 +74,7 @@ struct OnlineScreen: View {
                 .multilineTextAlignment(.center)
                 .lineLimit(3)
         }
-        .foregroundStyle(Theme.parchment)
+        .foregroundStyle(Theme.paper)
         .frame(maxWidth: 420)
     }
 

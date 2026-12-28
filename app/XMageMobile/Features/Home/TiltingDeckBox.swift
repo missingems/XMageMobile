@@ -16,7 +16,7 @@ struct TiltingDeckBox: View {
                        width: width, isRandom: id.isEmpty)
                 .background {
                     RoundedRectangle(cornerRadius: width * 0.09)
-                        .fill(Theme.walnutDark)
+                        .fill(Theme.panelDark)
                         .offset(x: 9, y: 7)
                 }
                 .rotation3DEffect(.degrees(reduceMotion ? 0 : -14 + tilt.width * 9 + drag.width / 6), axis: (x: 0, y: 1, z: 0), perspective: 0.5)
@@ -37,12 +37,12 @@ struct TiltingDeckBox: View {
                 VStack(spacing: 1) {
                     Text(DeckShelf.shared.title(id))
                         .font(.display(17))
-                        .foregroundStyle(Theme.parchment)
+                        .foregroundStyle(Theme.paper)
                         .lineLimit(1)
                         .minimumScaleFactor(0.75)
                     Text("Change deck")
                         .font(.body(13, weight: .bold))
-                        .foregroundStyle(Theme.brassLight)
+                        .foregroundStyle(Theme.gold)
                 }
                 .frame(maxWidth: width * 1.45)
                 .padding(.horizontal, 14)
@@ -50,7 +50,7 @@ struct TiltingDeckBox: View {
                 .background {
                     Capsule()
                         .fill(Theme.ink.opacity(0.78))
-                        .strokeBorder(Theme.brassDark, lineWidth: 1.5)
+                        .strokeBorder(Theme.lineDark, lineWidth: 1.5)
                 }
             }
             .buttonStyle(.press)

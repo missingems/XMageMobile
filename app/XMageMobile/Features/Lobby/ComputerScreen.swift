@@ -34,13 +34,13 @@ struct ComputerScreen: View {
     private var setup: some View {
         TitledPanel(title: "Your Rivals") {
             VStack(spacing: 10) {
-                BrassSegments(options: [1, 2, 3], selection: $rivals, size: 17) { $0 == 1 ? "1 rival" : "\($0) rivals" }
+                PillSegments(options: [1, 2, 3], selection: $rivals, size: 17) { $0 == 1 ? "1 rival" : "\($0) rivals" }
                 if rivals == 1 {
-                    BrassSegments(options: [false, true], selection: $commanderDuel, size: 15) { $0 ? "Commander" : "1v1 Duel" }
+                    PillSegments(options: [false, true], selection: $commanderDuel, size: 15) { $0 ? "Commander" : "1v1 Duel" }
                 } else {
                     Text("Commander, everyone for themselves")
                         .font(.body(14, weight: .bold))
-                        .foregroundStyle(Theme.brassLight)
+                        .foregroundStyle(Theme.gold)
                         .frame(height: 46)
                 }
                 HStack(spacing: 10) {
@@ -77,7 +77,7 @@ struct ComputerScreen: View {
                 Medallion(emblem: Emblem.all[[7, 9, 19][index]], diameter: 46)
                 Text(DeckShelf.shared.title(id))
                     .font(.body(13, weight: .bold))
-                    .foregroundStyle(Theme.parchment)
+                    .foregroundStyle(Theme.paper)
                     .multilineTextAlignment(.center)
                     .lineLimit(2)
                     .frame(maxWidth: .infinity)
@@ -85,7 +85,7 @@ struct ComputerScreen: View {
             .padding(6)
             .frame(maxWidth: .infinity, maxHeight: .infinity)
             .background(Theme.ink.opacity(0.55), in: .rect(cornerRadius: 14))
-            .overlay { RoundedRectangle(cornerRadius: 14).strokeBorder(Theme.brassDark, lineWidth: 1.5) }
+            .overlay { RoundedRectangle(cornerRadius: 14).strokeBorder(Theme.lineDark, lineWidth: 1.5) }
         }
         .buttonStyle(.press)
         .accessibilityLabel("Rival \(index + 1) deck: \(DeckShelf.shared.title(id))")

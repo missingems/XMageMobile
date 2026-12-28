@@ -8,7 +8,7 @@ struct Toast: View {
         HStack(spacing: 10) {
             Image(systemName: symbol)
                 .font(.system(size: 15, weight: .bold))
-                .foregroundStyle(Theme.brassDark)
+                .foregroundStyle(Theme.lineDark)
             Text(text)
                 .font(.body(15, weight: .semibold))
                 .foregroundStyle(Theme.ink)
@@ -18,8 +18,8 @@ struct Toast: View {
         .padding(.vertical, 11)
         .background {
             Capsule()
-                .fill(Theme.parchment)
-                .strokeBorder(Theme.brassRim, lineWidth: 2.5)
+                .fill(Theme.paper)
+                .strokeBorder(Theme.edge, lineWidth: 1)
                 .shadow(color: .black.opacity(0.5), radius: 10, y: 5)
         }
         .frame(maxWidth: 460)

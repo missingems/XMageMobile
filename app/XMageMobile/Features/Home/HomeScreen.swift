@@ -57,7 +57,7 @@ struct HomeScreen: View {
                     VStack(alignment: .leading, spacing: -3) {
                         Text(username)
                             .font(.display(16))
-                            .foregroundStyle(Theme.parchment)
+                            .foregroundStyle(Theme.paper)
                             .shadow(color: .black, radius: 0, y: 1.5)
                             .lineLimit(1)
                             .frame(maxWidth: 140, alignment: .leading)

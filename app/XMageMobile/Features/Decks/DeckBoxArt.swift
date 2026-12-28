@@ -29,13 +29,13 @@ struct DeckBoxArt: View {
                     if isRandom {
                         Text("?")
                             .font(.display(width * 0.5))
-                            .foregroundStyle(Theme.parchment)
+                            .foregroundStyle(Theme.paper)
                             .shadow(color: .black, radius: 4, y: 3)
                     }
                 }
                 .frame(width: width * 0.82, height: height * 0.66)
                 .clipShape(.rect(cornerRadius: width * 0.05))
-                .overlay { RoundedRectangle(cornerRadius: width * 0.05).strokeBorder(Theme.brassRim, lineWidth: max(1.5, width * 0.022)) }
+                .overlay { RoundedRectangle(cornerRadius: width * 0.05).strokeBorder(Theme.edge, lineWidth: max(1.5, width * 0.022)) }
                 .padding(.top, width * 0.09)
                 Spacer(minLength: 0)
                 HStack(spacing: width * 0.03) {
@@ -49,10 +49,10 @@ struct DeckBoxArt: View {
             }
         }
         .frame(width: width, height: height)
-        .overlay { shape.strokeBorder(Theme.brassRim, lineWidth: max(2, width * 0.025)) }
+        .overlay { shape.strokeBorder(Theme.edge, lineWidth: max(2, width * 0.025)) }
         .overlay(alignment: .top) {
             Capsule()
-                .fill(Theme.brassRim)
+                .fill(Theme.edge)
                 .frame(width: width * 0.3, height: max(4, width * 0.06))
                 .offset(y: -width * 0.02)
         }
@@ -66,7 +66,7 @@ struct DeckBoxArt: View {
 
     private var tones: [Color] {
         let picked = colors.compactMap(ManaColor.init(rawValue:))
-        guard let first = picked.first else { return [Theme.walnutLight, Theme.walnutDark] }
+        guard let first = picked.first else { return [Theme.panelLight, Theme.panelDark] }
         let second = picked.count > 1 ? picked[1] : first
         return [first.dark, second.dark.mix(with: .black, by: 0.35)]
     }

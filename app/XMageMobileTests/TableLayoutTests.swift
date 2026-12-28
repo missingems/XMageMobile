@@ -1,4 +1,5 @@
 import CoreGraphics
+import simd
 import Testing
 @testable import XMage
 
@@ -44,15 +45,67 @@ struct TableLayoutTests {
         #expect(abs((ground?.x ?? 0) - point.x) < 0.01 && abs((ground?.z ?? 0) - point.z) < 0.01)
     }
 
-    @Test func tappedAndUntappedLandsStackApart() {
-        let lands = [Fixtures.card("a", ["Land"], name: "Swamp"), Fixtures.card("b", ["Land"], tapped: true, name: "Swamp"),
-                     Fixtures.card("c", ["Land"], name: "Swamp"), Fixtures.card("d", ["Land"], name: "Island")]
-        let groups = LandStacks.group(lands).map { $0.map(\.id) }
-        #expect(groups == [["a", "c"], ["b"], ["d"]])
-        let layout = TableLayout.make(LayoutInput(state: Fixtures.state([Fixtures.player("me", you: true, battlefield: lands)]), viewport: Fixtures.cover))
-        #expect(layout.pieces[.card("c")]?.stackCount == 2)
-        #expect(layout.pieces[.card("a")]?.stackCount == nil)
-        #expect(layout.pieces[.card("b")]?.stackCount == nil)
+    @Test func landsKeepTheirPlaceInTheWallWhenTapped() {
+        func lands(_ tapped: Set<String>) -> [Card] {
+            [("a", "Swamp"), ("b", "Island"), ("c", "Swamp"), ("d", "Island")].map { Fixtures.card($0.0, ["Land"], tapped: tapped.contains($0.0), name: $0.1) }
+        }
+        #expect(TileWall.order(lands([])).map(\.id) == ["a", "c", "b", "d"])
+        func layout(_ tapped: Set<String>) -> TableLayout {
+            TableLayout.make(LayoutInput(state: Fixtures.state([Fixtures.player("me", you: true, battlefield: lands(tapped))]), viewport: Fixtures.cover))
+        }
+        let ready = layout([])
+        let paid = layout(["c"])
+        for id in ["a", "b", "c", "d"] {
+            #expect(ready.pieces[.card(id)]!.position.x == paid.pieces[.card(id)]!.position.x)
+        }
+        #expect(paid.pieces[.card("c")]!.position.y < ready.pieces[.card("c")]!.position.y)
+    }
+
+    @Test(arguments: [2, 3], [3, 10, 24])
+    func everyPlayerKeepsToTheirOwnSide(opponents: Int, count: Int) {
+        let players = (0...opponents).map { Fixtures.player("p\($0)", you: $0 == 0, battlefield: Fixtures.crowd("p\($0)-", count)) }
+        let layout = TableLayout.make(LayoutInput(state: Fixtures.state(players), viewport: Fixtures.cover))
+        for player in players {
+            for card in player.battlefield {
+                let position = layout.pieces[.card(card.id)]!.position
+                let owners = players.filter { layout.seats[$0.id]!.contains(position, margin: 0) }.map(\.id)
+                #expect(owners == [player.id])
+            }
+        }
+        let piles = players.flatMap { player in [PieceID.library(player.id), .graveyard(player.id), .exile(player.id)].map { layout.pieces[$0]! } }
+        for (index, pile) in piles.enumerated() {
+            #expect(!layout.seats.values.contains { $0.contains(pile.position, margin: 0) })
+            for other in piles.dropFirst(index + 1) {
+                #expect(simd_distance(pile.position, other.position) > 0.35)
+            }
+        }
+    }
+
+    @Test func playIsPassedAroundTheTableToTheLeft() {
+        let players = [Fixtures.player("x"), Fixtures.player("me", you: true), Fixtures.player("next"), Fixtures.player("third")]
+        let layout = TableLayout.make(LayoutInput(state: Fixtures.state(players), viewport: Fixtures.cover))
+        #expect(layout.seats["next"]!.origin.x < -1)
+        #expect(layout.seats["third"]!.origin.z < -1.5)
+        #expect(layout.seats["x"]!.origin.x > 1)
+    }
+
+    @Test func lookingAtAPlayerSeatsThemAcross() {
+        let players = ["me", "a", "b", "c"].map { Fixtures.player($0, you: $0 == "me", battlefield: [Fixtures.card("\($0)-1", ["Creature"])]) }
+        var input = LayoutInput(state: Fixtures.state(players), viewport: Fixtures.cover)
+        input.focusedPlayerId = "a"
+        let layout = TableLayout.make(input)
+        #expect(layout.seats["a"] == .duelTheirs)
+        #expect(layout.pieces[.card("a-1")]!.hidden == false && layout.pieces[.card("me-1")]!.hidden == false)
+        #expect(layout.pieces[.card("b-1")]!.hidden && layout.pieces[.card("c-1")]!.hidden)
+    }
+
+    @Test func blockersStandInFrontOfAnAttackerFromTheSide() {
+        let players = ["me", "left", "across", "right"].map { Fixtures.player($0, you: $0 == "me", battlefield: [Fixtures.card("\($0)-1", ["Creature"])]) }
+        let combat = [CombatGroup(attackerIds: ["left-1"], blockerIds: ["me-1"], defenderId: "me", defenderName: "me", blocked: true)]
+        let layout = TableLayout.make(LayoutInput(state: Fixtures.state(players, combat: combat), viewport: Fixtures.cover))
+        let attacker = layout.pieces[.card("left-1")]!.position
+        let blocker = layout.pieces[.card("me-1")]!.position
+        #expect(blocker.x > attacker.x + 0.5 && abs(blocker.z - attacker.z) < 0.01)
     }
 
     @Test func touchingAPieceFindsThatPiece() {

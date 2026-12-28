@@ -13,10 +13,10 @@ struct ChoicePlaque: View {
             HStack(spacing: 14) {
                 ZStack {
                     Circle().fill(Theme.ink.opacity(0.35))
-                    Circle().strokeBorder(Theme.brassRim, lineWidth: 3)
+                    Circle().strokeBorder(Theme.edge, lineWidth: 1)
                     Image(systemName: symbol)
                         .font(.system(size: height * 0.26, weight: .bold))
-                        .foregroundStyle(Theme.brassLight)
+                        .foregroundStyle(Theme.gold)
                 }
                 .frame(width: height * 0.66, height: height * 0.66)
                 VStack(alignment: .leading, spacing: 2) {
@@ -46,7 +46,7 @@ struct ChoicePlaque: View {
     @ViewBuilder
     private var plate: some View {
         if role == .danger {
-            PanelSurface(surface: .wood, radius: 20, seed: 57)
+            PanelSurface(surface: .panel, radius: 20)
         } else {
             ButtonPlate(role: role, radius: 20)
         }

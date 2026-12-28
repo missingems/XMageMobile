@@ -20,7 +20,7 @@ struct ConnectionPanel: View {
                 }
                 Text("Server \(serverHost)\(store.xmageVersion.map { " · XMage \($0)" } ?? "")")
                     .font(.body(13, weight: .bold))
-                    .foregroundStyle(Theme.brassLight)
+                    .foregroundStyle(Theme.gold)
                 HStack(spacing: 12) {
                     Button("Server Settings") {
                         router.dismiss()

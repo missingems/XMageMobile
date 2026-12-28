@@ -11,7 +11,7 @@ struct WaitingRoom: View {
                 Ribbon(title: table.title, size: 20)
                 Text("\(table.format)\(table.bestOf > 1 ? " · Best of \(table.bestOf)" : "")")
                     .font(.body(14, weight: .bold))
-                    .foregroundStyle(Theme.brassLight)
+                    .foregroundStyle(Theme.gold)
                     .lineLimit(1)
                 GeometryReader { proxy in
                     SeatRing(seats: table.seats, diameter: min(proxy.size.width, proxy.size.height), showsNames: true)
@@ -23,7 +23,7 @@ struct WaitingRoom: View {
                     Text(table.isReadyToStart ? "Shuffling up…" : waiting)
                 }
                 .font(.display(17))
-                .foregroundStyle(Theme.parchment)
+                .foregroundStyle(Theme.paper)
                 Button(store.isTableOwner ? "Close Table" : "Leave Table", action: store.leaveTable)
                     .buttonStyle(.game(.danger, size: 16))
             }
@@ -34,7 +34,7 @@ struct WaitingRoom: View {
             }
             .padding(12)
             .frame(width: 310)
-            .background { PanelSurface(surface: .wood, seed: 9) }
+            .background { PanelSurface(surface: .panel) }
         }
         .padding(.horizontal, 14)
         .padding(.vertical, 8)

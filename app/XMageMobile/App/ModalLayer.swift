@@ -21,7 +21,7 @@ struct ModalLayer: View {
                                 VStack(alignment: .leading, spacing: 1) {
                                     Text(problem.line)
                                         .font(.body(15, weight: .heavy))
-                                        .foregroundStyle(Theme.brassLight)
+                                        .foregroundStyle(Theme.gold)
                                     Text(problem.reason)
                                         .font(.body(14))
                                 }

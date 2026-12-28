@@ -18,7 +18,7 @@ enum TableArrows {
             }
         }
         if let drag = model.dragArrow {
-            arrows.append(TableArrow(from: drag.from, to: drag.to, color: drag.valid ? Theme.ember : Theme.parchment, width: 10))
+            arrows.append(TableArrow(from: drag.from, to: drag.to, color: drag.valid ? Theme.accent : Theme.paper, width: 10))
         }
         return arrows
     }

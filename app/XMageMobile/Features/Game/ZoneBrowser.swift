@@ -21,7 +21,7 @@ struct ZoneBrowser: View {
                 }
                 if request.cards.isEmpty {
                     Text("Nothing here yet.")
-                        .font(.system(.body, design: .rounded))
+                        .font(.body(17))
                         .frame(height: cardWidth / CardFrameStyle.aspectRatio)
                 } else {
                     ScrollView(.horizontal) {

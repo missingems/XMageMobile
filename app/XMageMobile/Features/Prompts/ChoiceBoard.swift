@@ -15,7 +15,7 @@ struct ChoiceBoard: View {
     var body: some View {
         VStack(spacing: 8) {
             if choices.count > 8 {
-                ParchmentField(prompt: "Search \(choices.count) choices", text: $query, symbol: "magnifyingglass")
+                PaperField(prompt: "Search \(choices.count) choices", text: $query, symbol: "magnifyingglass")
             }
             FittingScroll {
                 LazyVGrid(columns: columns, spacing: 8) {
@@ -33,8 +33,8 @@ struct ChoiceBoard: View {
                                 .frame(minHeight: 48)
                                 .background {
                                     RoundedRectangle(cornerRadius: 14)
-                                        .fill(Theme.parchment)
-                                        .strokeBorder(Theme.brass, lineWidth: 2.5)
+                                        .fill(Theme.paper)
+                                        .strokeBorder(Theme.line, lineWidth: 2.5)
                                         .shadow(color: .black.opacity(0.45), radius: 3, y: 3)
                                 }
                         }

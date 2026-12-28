@@ -15,7 +15,7 @@ struct StopsPane: View {
             Toggle("Stop when a spell is cast", isOn: $store.stops.stack)
         }
         .font(.body(16, weight: .bold))
-        .toggleStyle(.enamel)
+        .toggleStyle(.slide)
         .onChange(of: store.stops) { PlayerProfile.save(store.stops) }
     }
 }

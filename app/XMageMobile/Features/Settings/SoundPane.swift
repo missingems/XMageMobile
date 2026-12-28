@@ -32,7 +32,7 @@ struct SoundPane: View {
             }
         }
         .font(.body(16, weight: .bold))
-        .toggleStyle(.enamel)
+        .toggleStyle(.slide)
     }
 
     private func inverted(_ value: Binding<Bool>) -> Binding<Bool> {

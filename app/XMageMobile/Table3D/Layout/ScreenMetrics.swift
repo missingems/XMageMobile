@@ -5,6 +5,10 @@ nonisolated struct ScreenMetrics: Equatable, Sendable {
 
     var unit: CGFloat { viewport.unit }
     var topBand: CGFloat { 42 * unit + viewport.insetTop }
+    var crowdedTopBand: CGFloat { 14 * unit + viewport.insetTop }
+    var hubSize: CGSize { CGSize(width: 206 * hubUnit, height: 92 * hubUnit) }
+    var hubWing: CGFloat { 60 * hubUnit }
+    var hubUnit: CGFloat { viewport.verticalFold == nil ? unit : unit * 0.6 }
     var handPeek: CGFloat { 86 * unit }
     var handCardWidth: CGFloat { 90 * unit }
     var handCardHeight: CGFloat { handCardWidth / 0.716 }
@@ -24,6 +28,23 @@ nonisolated struct ScreenMetrics: Equatable, Sendable {
 
     var dockRect: CGRect {
         CGRect(x: viewport.width - trailing - dockWidth, y: viewport.height - bottom - 112 * unit, width: dockWidth, height: 112 * unit)
+    }
+
+    func hubRect(around centre: CGPoint) -> CGRect {
+        let size = hubSize
+        let x = viewport.verticalFold.map { $0.minX - size.width / 2 - 4 } ?? centre.x
+        return CGRect(x: x - size.width / 2, y: centre.y - size.height / 2, width: size.width, height: size.height)
+    }
+
+    func hubSeat(_ position: HubPosition, in hub: CGRect) -> CGRect {
+        let row = hub.height * 0.34
+        let inner = hub.width - hubWing * 2
+        return switch position {
+        case .left: CGRect(x: hub.minX, y: hub.minY, width: hubWing, height: hub.height)
+        case .right: CGRect(x: hub.maxX - hubWing, y: hub.minY, width: hubWing, height: hub.height)
+        case .top: CGRect(x: hub.minX + hubWing, y: hub.minY, width: inner, height: row)
+        case .bottom: CGRect(x: hub.minX + hubWing, y: hub.maxY - row, width: inner, height: row)
+        }
     }
 
     var handRegion: ClosedRange<CGFloat> {

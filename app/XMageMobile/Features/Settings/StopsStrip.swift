@@ -8,7 +8,7 @@ struct StopsStrip: View {
         VStack(alignment: .leading, spacing: 4) {
             Text(title)
                 .font(.display(17))
-                .foregroundStyle(Theme.brassLight)
+                .foregroundStyle(Theme.gold)
             HStack(spacing: 4) {
                 ForEach(TurnStops.Step.allCases, id: \.self) { step in
                     let isOn = steps.contains(step)
@@ -29,13 +29,13 @@ struct StopsStrip: View {
                                 .multilineTextAlignment(.center)
                                 .frame(height: 32)
                         }
-                        .foregroundStyle(isOn ? Theme.walnutDark : Theme.parchment.opacity(0.85))
+                        .foregroundStyle(isOn ? Theme.panelDark : Theme.paper.opacity(0.85))
                         .frame(maxWidth: .infinity, minHeight: 66)
                         .background {
                             RoundedRectangle(cornerRadius: 10)
-                                .fill(isOn ? AnyShapeStyle(LinearGradient(colors: [Theme.brassLight, Theme.brass], startPoint: .top, endPoint: .bottom))
+                                .fill(isOn ? AnyShapeStyle(Theme.gold)
                                       : AnyShapeStyle(Theme.ink.opacity(0.6)))
-                                .strokeBorder(isOn ? Theme.brassLight : Theme.brassDark, lineWidth: 1.5)
+                                .strokeBorder(isOn ? Theme.gold : Theme.lineDark, lineWidth: 1.5)
                         }
                         .offset(y: isOn ? -2 : 0)
                     }

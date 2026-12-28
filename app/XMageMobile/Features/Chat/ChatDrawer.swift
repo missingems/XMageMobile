@@ -23,7 +23,7 @@ struct ChatDrawer: View {
             }
             .padding(12)
             .frame(width: 340)
-            .background { PanelSurface(surface: .wood, seed: 31).ignoresSafeArea(.container, edges: .vertical) }
+            .background { PanelSurface(surface: .panel).ignoresSafeArea(.container, edges: .vertical) }
             .padding(.trailing, 4)
         }
         .onAppear { if channel == .lobby { store.watchLobbyChat(true) } }

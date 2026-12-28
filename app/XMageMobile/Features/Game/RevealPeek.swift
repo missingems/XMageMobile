@@ -18,15 +18,15 @@ struct RevealPeek: View {
                         .font(.display(13 * unit))
                         .lineLimit(2)
                     Text(group.heading)
-                        .font(.system(size: 11 * unit, weight: .semibold, design: .rounded))
+                        .font(.body(11 * unit, weight: .semibold))
                         .opacity(0.8)
                         .lineLimit(2)
                 }
-                .foregroundStyle(Theme.parchment)
+                .foregroundStyle(Theme.paper)
                 .frame(maxWidth: 120 * unit, alignment: .leading)
             }
             .padding(8 * unit)
-            .background { HUDPlate(fill: Theme.night, radius: 14 * unit, edge: Theme.brass) }
+            .background { HUDPlate(fill: Theme.night, radius: 14 * unit, edge: Theme.line) }
             .contentShape(.rect)
         }
         .buttonStyle(.press)

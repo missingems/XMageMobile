@@ -1,6 +1,6 @@
 import SwiftUI
 
-struct EnamelToggle: ToggleStyle {
+struct SlideToggle: ToggleStyle {
     func makeBody(configuration: Configuration) -> some View {
         Button {
             SoundBox.shared.play(.buttonPrimary, volume: 0.6)
@@ -13,11 +13,10 @@ struct EnamelToggle: ToggleStyle {
                 ZStack(alignment: configuration.isOn ? .trailing : .leading) {
                     Capsule()
                         .fill(configuration.isOn ? Color(red: 0.16, green: 0.55, blue: 0.43) : Theme.ink.opacity(0.8))
-                        .strokeBorder(Theme.brassRim, lineWidth: 2)
+                        .strokeBorder(Theme.edge, lineWidth: 1)
                         .frame(width: 62, height: 32)
                     Circle()
-                        .fill(RadialGradient(colors: [Theme.brassLight, Theme.brass, Theme.brassDark],
-                                             center: .init(x: 0.35, y: 0.3), startRadius: 0, endRadius: 20))
+                        .fill(Theme.paper)
                         .frame(width: 28, height: 28)
                         .shadow(color: .black.opacity(0.5), radius: 2, y: 2)
                         .padding(.horizontal, 2)
@@ -33,6 +32,6 @@ struct EnamelToggle: ToggleStyle {
     }
 }
 
-extension ToggleStyle where Self == EnamelToggle {
-    static var enamel: EnamelToggle { EnamelToggle() }
+extension ToggleStyle where Self == SlideToggle {
+    static var slide: SlideToggle { SlideToggle() }
 }

@@ -21,15 +21,15 @@ struct ImportPanel: View {
                 TextEditor(text: $text)
                     .font(.system(size: 14, design: .monospaced))
                     .foregroundStyle(Theme.ink)
-                    .tint(Theme.ember)
+                    .tint(Theme.accent)
                     .scrollContentBackground(.hidden)
                     .textInputAutocapitalization(.never)
                     .autocorrectionDisabled()
                     .padding(8)
                     .background {
                         RoundedRectangle(cornerRadius: 12)
-                            .fill(Theme.parchment)
-                            .strokeBorder(Theme.brassDark, lineWidth: 2)
+                            .fill(Theme.paper)
+                            .strokeBorder(Theme.lineDark, lineWidth: 2)
                     }
                     .overlay(alignment: .topLeading) {
                         if text.isEmpty {
@@ -43,7 +43,7 @@ struct ImportPanel: View {
                     .frame(maxWidth: .infinity, minHeight: 90)
                     .accessibilityLabel("Deck list")
                 VStack(spacing: 10) {
-                    ParchmentField(prompt: "Deck name", text: $name, symbol: "pencil")
+                    PaperField(prompt: "Deck name", text: $name, symbol: "pencil")
                     report(list)
                     HStack(spacing: 8) {
                         PasteButton(payloadType: String.self) { strings in
@@ -85,7 +85,7 @@ struct ImportPanel: View {
                     VStack(alignment: .leading, spacing: 0) {
                         Text(problem.line)
                             .font(.system(size: 13, design: .monospaced))
-                            .foregroundStyle(Theme.brassLight)
+                            .foregroundStyle(Theme.gold)
                             .lineLimit(1)
                         Text(problem.reason)
                     }

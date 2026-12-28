@@ -11,8 +11,6 @@ nonisolated enum Sound: String, CaseIterable, Sendable {
     case attackSwing = "attack-swing", hit, hitBig = "hit-big", lifeGain = "life-gain", lifeLose = "life-lose"
     case creatureDie = "creature-die", yourTurn = "your-turn", opponentTurn = "opponent-turn", matchFound = "match-found"
     case victory, defeat, chatPop = "chat-pop", errorSoft = "error-soft", timerTick = "timer-tick", shuffle
-    case toyBell = "toy-bell", toyCandle = "toy-candle", toySprout = "toy-sprout", toyHourglass = "toy-hourglass"
-    case toyCoins = "toy-coins", toyBeetle = "toy-beetle"
 
     var variants: Int {
         switch self {

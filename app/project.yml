@@ -28,11 +28,6 @@ targets:
       - path: EnginePack
         type: folder
         buildPhase: resources
-    postBuildScripts:
-      - name: Copy UI insets
-        basedOnDependencyAnalysis: false
-        script: |
-          if [ -f "$SRCROOT/../art/ui-insets.json" ]; then cp "$SRCROOT/../art/ui-insets.json" "$TARGET_BUILD_DIR/$UNLOCALIZED_RESOURCES_FOLDER_PATH/"; fi
     dependencies:
       - framework: Frameworks/XMageHost.xcframework
         embed: false
@@ -62,8 +57,8 @@ targets:
       path: XMageMobile/Resources/Info.plist
       properties:
         UIAppFonts:
-          - Planewalker-Bold.otf
-          - Skranji-Bold.ttf
+          - Rubik-Medium.ttf
+          - Rubik-Bold.ttf
         CADisableMinimumFrameDurationOnPhone: true
         UIBackgroundModes:
           - audio

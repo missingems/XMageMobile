@@ -10,7 +10,7 @@ struct PlayerPane: View {
         HStack(alignment: .top, spacing: 16) {
             VStack(spacing: 8) {
                 Medallion(emblem: Emblem.chosen(portrait, for: username), diameter: 100)
-                ParchmentField(prompt: "Your name", text: $name, onSubmit: save)
+                PaperField(prompt: "Your name", text: $name, onSubmit: save)
                     .frame(width: 170)
                 if name.trimmingCharacters(in: .whitespaces) != username, !name.isEmpty {
                     Button("Save Name", action: save)

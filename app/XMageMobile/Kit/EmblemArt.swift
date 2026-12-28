@@ -31,7 +31,7 @@ struct EmblemArt: View {
                     .scaledToFit()
                     .fontWeight(.bold)
                     .frame(width: side * 0.54, height: side * 0.54)
-                    .foregroundStyle(Theme.parchment)
+                    .foregroundStyle(Theme.paper)
                     .shadow(color: emblem.dark, radius: 0, y: side * 0.03)
                     .shadow(color: .black.opacity(0.4), radius: side * 0.05, y: side * 0.04)
             }

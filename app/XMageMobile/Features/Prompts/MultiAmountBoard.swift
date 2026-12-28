@@ -25,7 +25,7 @@ struct MultiAmountBoard: View {
                                 .fontWeight(.bold)
                                 .lineLimit(2)
                             Spacer(minLength: 6)
-                            BrassStepper(value: $values[index], range: rows[index].min...max(rows[index].min, rows[index].max),
+                            RoundStepper(value: $values[index], range: rows[index].min...max(rows[index].min, rows[index].max),
                                          size: 24, label: rows[index].label)
                         }
                         .padding(.horizontal, 12)

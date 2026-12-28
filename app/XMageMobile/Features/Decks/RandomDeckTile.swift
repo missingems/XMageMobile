@@ -16,11 +16,11 @@ struct RandomDeckTile: View {
                     }
                 Text("Surprise Me")
                     .font(.display(14))
-                    .foregroundStyle(Theme.parchment)
+                    .foregroundStyle(Theme.paper)
                     .frame(minHeight: 34, alignment: .top)
                 Text("Any deck")
                     .font(.body(13, weight: .semibold))
-                    .foregroundStyle(Theme.brassLight.opacity(0.85))
+                    .foregroundStyle(Theme.gold.opacity(0.85))
             }
             .frame(maxWidth: .infinity)
         }

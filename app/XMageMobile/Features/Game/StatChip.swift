@@ -14,9 +14,9 @@ struct StatChip: View {
                 .font(.display(size))
                 .monospacedDigit()
         }
-        .foregroundStyle(Theme.parchment)
+        .foregroundStyle(Theme.paper)
         .padding(.horizontal, size * 0.45)
         .padding(.vertical, size * 0.2)
-        .background { Capsule().fill(fill.opacity(0.92)).strokeBorder(Theme.brass.opacity(0.8), lineWidth: 1) }
+        .background { Capsule().fill(fill.opacity(0.92)).strokeBorder(Theme.line.opacity(0.8), lineWidth: 1) }
     }
 }

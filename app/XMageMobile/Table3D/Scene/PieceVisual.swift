@@ -18,6 +18,11 @@ nonisolated struct PieceVisual: Hashable, Sendable {
     var stackCount: Int?
     var pileCount: Int?
     var isAbility: Bool
+    var turn: Float
+    var mana: [String] = []
+    var hasText = false
+
+    private static let basics = ["Plains": "w", "Island": "u", "Swamp": "b", "Mountain": "r", "Forest": "g"]
 
     init(_ placement: Placement) {
         let card = placement.card
@@ -26,9 +31,12 @@ nonisolated struct PieceVisual: Hashable, Sendable {
         set = card?.set
         number = card?.number
         colorKey = TableColors.key(card?.colors ?? [], isLand: card?.isLand ?? false, isArtifact: card?.types.contains("Artifact") ?? false)
-        if card?.isLand == true, kind == .coin {
-            let basics = ["Plains": "w", "Island": "u", "Swamp": "b", "Mountain": "r", "Forest": "g"]
-            colorKey = basics[name] ?? (card?.colorIdentity?.first?.lowercased()).flatMap { ["w", "u", "b", "r", "g"].contains($0) ? $0 : nil } ?? "c"
+        if card?.isLand == true, kind == .tile {
+            colorKey = Self.basics[name] ?? (card?.colorIdentity?.first?.lowercased()).flatMap { ["w", "u", "b", "r", "g"].contains($0) ? $0 : nil } ?? "c"
+        }
+        if kind == .tile {
+            mana = ["w", "u", "b", "r", "g"].contains(colorKey) && Self.basics.keys.contains(name) ? [colorKey] : (card?.colorIdentity ?? []).map { $0.lowercased() }
+            hasText = card?.rules.contains { $0.contains(":") && !$0.contains("Add") } ?? false
         }
         typeLine = card?.typeLine ?? ""
         faceDown = placement.faceDown
@@ -42,9 +50,10 @@ nonisolated struct PieceVisual: Hashable, Sendable {
         ptStyle = (card?.damage ?? 0) > 0 ? "pt-hurt" : boosted ? "pt-boost" : "pt"
         loyalty = placement.kind == .token ? card?.loyalty ?? card?.defense : nil
         damage = placement.kind == .token ? card?.damage ?? 0 : 0
-        counters = placement.kind == .token || placement.kind == .coin ? card?.counters.filter { $0.name != "loyalty" && $0.count > 0 } ?? [] : []
+        counters = placement.kind == .token || placement.kind == .tile ? card?.counters.filter { $0.name != "loyalty" && $0.count > 0 } ?? [] : []
         stackCount = placement.stackCount
         pileCount = placement.pileCount
+        turn = placement.turn
         isAbility = card?.isAbility ?? false
         if placement.kind == .handCard { power = nil; toughness = nil }
     }

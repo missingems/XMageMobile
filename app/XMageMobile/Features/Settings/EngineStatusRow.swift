@@ -10,7 +10,7 @@ struct EngineStatusRow: View {
         HStack(spacing: 12) {
             Image(systemName: "gearshape.2.fill")
                 .font(.system(size: 22, weight: .bold))
-                .foregroundStyle(Theme.brassLight)
+                .foregroundStyle(Theme.gold)
             VStack(alignment: .leading, spacing: 1) {
                 Text("Engine \(installed)")
                     .font(.display(17))

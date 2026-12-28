@@ -27,7 +27,7 @@ struct DeckDetailScreen: View {
                     Spacer()
                     Text("This deck can’t be read.")
                         .font(.display(20))
-                        .foregroundStyle(Theme.parchment)
+                        .foregroundStyle(Theme.paper)
                     Spacer()
                 }
             }
@@ -73,7 +73,7 @@ struct DeckDetailScreen: View {
                 ForEach(DeckGroup.groups(list, facts: profile?.facts ?? [:])) { group in
                     Text("\(group.title) · \(group.count)")
                         .font(.display(17))
-                        .foregroundStyle(Theme.brassLight)
+                        .foregroundStyle(Theme.gold)
                         .shadow(color: .black, radius: 0, y: 1.5)
                         .accessibilityAddTraits(.isHeader)
                     LazyVGrid(columns: [GridItem(.adaptive(minimum: 92, maximum: 108), spacing: 10)], alignment: .leading, spacing: 10) {
@@ -117,8 +117,8 @@ struct DeckDetailScreen: View {
             }
             .padding(14)
         }
-        .background { PanelSurface(surface: .wood, radius: 18, seed: 13) }
-        .foregroundStyle(Theme.parchment)
+        .background { PanelSurface(surface: .panel, radius: 18) }
+        .foregroundStyle(Theme.paper)
         .padding(.bottom, 8)
         .fixedSize(horizontal: false, vertical: false)
     }

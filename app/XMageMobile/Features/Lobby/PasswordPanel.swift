@@ -14,7 +14,7 @@ struct PasswordPanel: View {
                 Text("“\(table.title)” needs the secret word.")
                     .font(.body(16, weight: .semibold))
                     .multilineTextAlignment(.center)
-                ParchmentField(prompt: "Password", text: $password, isSecret: true, symbol: "key.fill", onSubmit: join)
+                PaperField(prompt: "Password", text: $password, isSecret: true, symbol: "key.fill", onSubmit: join)
                 Button("Sit Down", action: join)
                     .buttonStyle(.game(.primary))
                     .disabled(password.isEmpty)

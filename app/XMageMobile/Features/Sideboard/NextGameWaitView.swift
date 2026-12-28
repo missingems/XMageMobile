@@ -12,7 +12,7 @@ struct NextGameWaitView: View {
                     VStack(spacing: 14) {
                         Image(systemName: "hourglass")
                             .font(.system(size: 44, weight: .bold))
-                            .foregroundStyle(Theme.brassLight)
+                            .foregroundStyle(Theme.gold)
                             .symbolEffect(.rotate)
                         Text("The next game starts when everyone is done swapping cards.")
                             .font(.body(16, weight: .semibold))

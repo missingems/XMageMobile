@@ -13,14 +13,14 @@ struct SettingsScreen: View {
             RoomBackdrop(dim: 0.3)
             VStack(spacing: 8) {
                 ScreenHeader(title: "Settings", onBack: router.back) {}
-                BrassSegments(options: SettingsTab.allCases, selection: $tab) { $0.rawValue }
+                PillSegments(options: SettingsTab.allCases, selection: $tab) { $0.rawValue }
                     .frame(maxWidth: 560)
                 FittingScroll {
                     pane
                         .padding(14)
                         .frame(maxWidth: 640)
-                        .background { PanelSurface(surface: .wood, seed: 19) }
-                        .foregroundStyle(Theme.parchment)
+                        .background { PanelSurface(surface: .panel) }
+                        .foregroundStyle(Theme.paper)
                         .padding(.bottom, 8)
                 }
                 .frame(maxHeight: .infinity, alignment: .top)

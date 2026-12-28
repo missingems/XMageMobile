@@ -63,7 +63,7 @@ struct PlayerBadge: View {
                 if isFocused == false {
                     Text(shortName)
                         .font(.display(13 * unit))
-                        .foregroundStyle(Theme.parchment)
+                        .foregroundStyle(Theme.paper)
                         .lineLimit(1)
                         .minimumScaleFactor(0.6)
                         .frame(maxWidth: .infinity)
@@ -73,7 +73,7 @@ struct PlayerBadge: View {
                 LifeGem(life: player.life, size: 17 * unit)
             }
             .padding(3 * unit)
-            .background { HUDPlate(fill: player.isActive ? Color(red: 0.4, green: 0.22, blue: 0.14) : Theme.night, radius: 21 * unit, edge: isFocused ? Theme.brassLight : Theme.brass) }
+            .background { HUDPlate(fill: player.isActive ? Theme.slate : Theme.panelDark, radius: 21 * unit, edge: isFocused ? Theme.gold : Theme.lineDark) }
             HStack(spacing: 2) {
                 ForEach(stats) { chip($0) }
             }

@@ -9,7 +9,7 @@ struct PrimerPanel: View {
                 HStack(spacing: 14) {
                     Image(systemName: "bell.and.waves.left.and.right.fill")
                         .font(.system(size: 40, weight: .bold))
-                        .foregroundStyle(Theme.brassLight)
+                        .foregroundStyle(Theme.gold)
                         .symbolEffect(.wiggle)
                     Text("Step away while you wait. We’ll ring when the match starts or it’s your move, and at no other time except table chat.")
                         .font(.body(16, weight: .semibold))

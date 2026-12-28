@@ -1,6 +1,6 @@
 #if DEBUG
 enum SampleTable: String {
-    case duel, busy, commander4, commander3, attack, block, stack, empty
+    case duel, busy, commander4, commander3, clash, crammed, attack, block, stack, empty
 
     var prompt: Prompt {
         switch self {
@@ -9,7 +9,7 @@ enum SampleTable: String {
             prompt.mode = .attack
             prompt.specialLabel = "All attack"
             return prompt
-        case .block:
+        case .block, .clash:
             var prompt = Prompt(kind: .select, message: "Select blockers")
             prompt.mode = .block
             return prompt
@@ -38,6 +38,8 @@ enum SampleTable: String {
         case .busy: SampleStates.busy
         case .commander4: SampleStates.commander(opponents: 3)
         case .commander3: SampleStates.commander(opponents: 2)
+        case .clash: SampleStates.clash
+        case .crammed: SampleStates.crammed
         case .attack: SampleStates.attack
         case .block: SampleStates.block
         case .stack: SampleStates.stacked

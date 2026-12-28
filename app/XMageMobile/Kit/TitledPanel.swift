@@ -2,7 +2,7 @@ import SwiftUI
 
 struct TitledPanel<Content: View>: View {
     let title: String
-    var surface: GamePanel<EmptyView>.Surface = .wood
+    var surface: GamePanel<EmptyView>.Surface = .panel
     var onClose: (() -> Void)?
     var closeSymbol = "xmark"
     var closeLabel = "Close"
@@ -14,7 +14,7 @@ struct TitledPanel<Content: View>: View {
             .padding(.top, 44)
             .padding(.bottom, 28)
             .background { PanelSurface(surface: surface) }
-            .foregroundStyle(surface == .wood ? Theme.parchment : Theme.ink)
+            .foregroundStyle(surface == .panel ? Theme.paper : Theme.ink)
             .overlay(alignment: .top) {
                 Ribbon(title: title)
                     .padding(.horizontal, 44)

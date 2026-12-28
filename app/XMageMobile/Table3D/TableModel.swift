@@ -84,7 +84,7 @@ final class TableModel {
         for player in state.players {
             themes[player.id] = Self.theme(ManaIdentity.colors(of: player, in: state))
         }
-        scene.setMats(next.seats, themes: themes)
+        scene.setMats(next.seats.filter { !next.hiddenSeats.contains($0.key) }, themes: themes)
         director.run(next, events: events, state: state, animated: animated, held: draggedCardId, model: self)
         #if DEBUG
         verifyTask?.cancel()
@@ -113,16 +113,30 @@ final class TableModel {
         if let index = state?.players.firstIndex(where: { $0.id == id }), let player = state?.players[index] {
             let rect = portraitRect(for: player.id)
             let isMine = player.id == (state?.me ?? state?.players.first)?.id
-            return CGPoint(x: rect.midX, y: isMine ? rect.minY : rect.minY + 46 * metrics.unit)
+            return CGPoint(x: rect.midX, y: isMine ? rect.minY : hubRect == nil ? rect.minY + 46 * metrics.unit : rect.midY)
         }
         return nil
+    }
+
+    var hubRect: CGRect? {
+        guard let state, let layout, state.players.count > 2, focusedPlayerId == nil else { return nil }
+        return metrics.hubRect(around: layout.camera.project(TableLayout.hubCentre))
+    }
+
+    func hubPosition(of playerId: String) -> HubPosition? {
+        guard let state else { return nil }
+        let ordered = TableLayout.order(state.players)
+        return zip(ordered, HubPosition.positions(ordered.count)).first { $0.0.id == playerId }?.1
     }
 
     func portraitRect(for playerId: String) -> CGRect {
         guard let state, let layout else { return .zero }
         let metrics = metrics
+        if let hub = hubRect, playerId != (state.me ?? state.players.first)?.id {
+            return hubPosition(of: playerId).map { metrics.hubSeat($0, in: hub) } ?? .zero
+        }
         if playerId == (state.me ?? state.players.first)?.id { return metrics.portraitRect }
-        let others = state.players.filter { $0.id != (state.me ?? state.players.first)?.id }
+        let others = Array(TableLayout.order(state.players).dropFirst())
         guard let index = others.firstIndex(where: { $0.id == playerId }), let seat = layout.seats[playerId] else { return .zero }
         return metrics.opponentRect(index: index, of: others.count, projectedX: layout.camera.project(seat.origin).x)
     }

@@ -1,6 +1,6 @@
 import SwiftUI
 
-struct ParchmentField: View {
+struct PaperField: View {
     let prompt: String
     @Binding var text: String
     var isSecret = false
@@ -13,7 +13,7 @@ struct ParchmentField: View {
             if let symbol {
                 Image(systemName: symbol)
                     .font(.system(size: 15, weight: .bold))
-                    .foregroundStyle(Theme.brassDark)
+                    .foregroundStyle(Theme.lineDark)
             }
             Group {
                 if isSecret {
@@ -24,7 +24,7 @@ struct ParchmentField: View {
             }
             .font(.body(17))
             .foregroundStyle(Theme.ink)
-            .tint(Theme.ember)
+            .tint(Theme.accent)
             .textInputAutocapitalization(.never)
             .autocorrectionDisabled()
             .keyboardType(keyboard)
@@ -36,8 +36,8 @@ struct ParchmentField: View {
         .frame(height: 44)
         .background {
             RoundedRectangle(cornerRadius: 12)
-                .fill(Theme.parchment.shadow(.inner(color: .black.opacity(0.4), radius: 3, y: 2)))
-                .strokeBorder(Theme.brassDark, lineWidth: 2)
+                .fill(Theme.paper.shadow(.inner(color: .black.opacity(0.4), radius: 3, y: 2)))
+                .strokeBorder(Theme.lineDark, lineWidth: 2)
         }
     }
 

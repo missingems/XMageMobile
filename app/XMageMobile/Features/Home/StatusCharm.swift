@@ -16,14 +16,14 @@ struct StatusCharm: View {
                     .shadow(color: status.color, radius: 5)
                 Text(status.title)
                     .font(.body(13, weight: .bold))
-                    .foregroundStyle(Theme.parchment)
+                    .foregroundStyle(Theme.paper)
             }
             .padding(.horizontal, 13)
             .frame(height: 34)
             .background {
                 Capsule()
                     .fill(Theme.ink.opacity(0.8))
-                    .strokeBorder(Theme.brassDark, lineWidth: 1.5)
+                    .strokeBorder(Theme.lineDark, lineWidth: 1.5)
             }
             .frame(minHeight: 44)
             .contentShape(.rect)

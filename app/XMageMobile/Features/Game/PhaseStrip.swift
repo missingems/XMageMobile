@@ -9,7 +9,7 @@ struct PhaseStrip: View {
     }
 
     private var tone: Color {
-        state.isMyTurn ? Theme.ember : Theme.rose
+        state.isMyTurn ? Theme.accent : Theme.rose
     }
 
     var body: some View {
@@ -19,11 +19,10 @@ struct PhaseStrip: View {
                     let isCurrent = step == current
                     ZStack {
                         Circle()
-                            .fill(tone.gradient)
-                            .strokeBorder(Theme.brassLight, lineWidth: 1.5)
+                            .fill(tone)
                             .opacity(isCurrent ? 1 : 0)
                         Image(systemName: step.systemImage)
-                            .foregroundStyle(Theme.parchment)
+                            .foregroundStyle(Theme.paper)
                             .opacity(isCurrent ? 0 : 0.55)
                         Image(systemName: step.systemImage)
                             .foregroundStyle(Theme.ink)
@@ -37,13 +36,13 @@ struct PhaseStrip: View {
             }
             Text(current.map { "\(state.isMyTurn ? "You" : "Them") · \($0.title) · \(state.turn)" } ?? "Getting ready")
                 .font(.display(10.5 * unit))
-                .foregroundStyle(Theme.parchment)
+                .foregroundStyle(Theme.paper)
                 .contentTransition(.identity)
                 .transaction { $0.animation = nil }
         }
         .padding(.horizontal, 7 * unit)
         .padding(.vertical, 3 * unit)
-        .background { HUDPlate(fill: Theme.night, radius: 14 * unit) }
+        .background { HUDPlate(fill: Theme.panelDark, radius: 14 * unit) }
         .animation(.snappy, value: current)
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(current.map { "\(state.isMyTurn ? "Your" : "Opponent’s") turn \(state.turn), \($0.title)" } ?? "Getting ready")

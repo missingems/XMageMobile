@@ -22,11 +22,11 @@ struct ChatPanel: View {
                         } label: {
                             Text(phrase)
                                 .font(.body(14, weight: .bold))
-                                .foregroundStyle(Theme.parchment)
+                                .foregroundStyle(Theme.paper)
                                 .padding(.horizontal, 12)
                                 .frame(height: 36)
-                                .background(Theme.walnut, in: .capsule)
-                                .overlay { Capsule().strokeBorder(Theme.brass, lineWidth: 1.2) }
+                                .background(Theme.panel, in: .capsule)
+                                .overlay { Capsule().strokeBorder(Theme.line, lineWidth: 1.2) }
                                 .frame(minHeight: 44)
                         }
                         .buttonStyle(.press)
@@ -35,7 +35,7 @@ struct ChatPanel: View {
             }
             .scrollIndicators(.hidden)
             HStack(spacing: 8) {
-                ParchmentField(prompt: "Say something", text: $draft) { send(draft) }
+                PaperField(prompt: "Say something", text: $draft) { send(draft) }
                 Button {
                     send(draft)
                 } label: {
@@ -55,7 +55,7 @@ struct ChatPanel: View {
                 if lines.isEmpty {
                     Text(channel == .lobby ? "The room is quiet. Say hello." : "Nothing said yet.")
                         .font(.body(14))
-                        .foregroundStyle(Theme.ink.opacity(0.6))
+                        .foregroundStyle(Theme.paper.opacity(0.7))
                         .padding(.top, 24)
                 }
                 ForEach(lines) { line in
@@ -68,8 +68,8 @@ struct ChatPanel: View {
         .scrollDismissesKeyboard(.interactively)
         .background {
             RoundedRectangle(cornerRadius: 14)
-                .fill(Theme.parchment)
-                .strokeBorder(Theme.brassDark, lineWidth: 2)
+                .fill(Theme.ink)
+                .strokeBorder(Theme.edge, lineWidth: 1)
         }
         .clipShape(.rect(cornerRadius: 14))
         .onAppear { ChatReads.shared.markRead(lines, in: channel) }
@@ -85,7 +85,7 @@ struct ChatPanel: View {
                     } label: {
                         Label("Unmute \(name)", systemImage: "speaker.slash.fill")
                             .font(.body(13, weight: .bold))
-                            .foregroundStyle(Theme.parchment)
+                            .foregroundStyle(Theme.paper)
                             .frame(minHeight: 32)
                     }
                     .buttonStyle(.press)

@@ -27,10 +27,10 @@ struct CreateTablePanel: View {
                 FittingScroll {
                     HStack(alignment: .top, spacing: 18) {
                         VStack(alignment: .leading, spacing: 10) {
-                            BrassSegments(options: Kind.allCases, selection: kindBinding, size: 14) { $0.rawValue }
+                            PillSegments(options: Kind.allCases, selection: kindBinding, size: 14) { $0.rawValue }
                             row("Seats") {
                                 if kind == .commander {
-                                    BrassSegments(options: [3, 4], selection: $seats, size: 17) { "\($0)" }
+                                    PillSegments(options: [3, 4], selection: $seats, size: 17) { "\($0)" }
                                         .frame(width: 130)
                                 } else {
                                     Text("2")
@@ -39,18 +39,18 @@ struct CreateTablePanel: View {
                                 }
                             }
                             row("Computers") {
-                                BrassStepper(value: $computers, range: 0...(seatCount - 1), size: 22, label: "Computer players")
+                                RoundStepper(value: $computers, range: 0...(seatCount - 1), size: 22, label: "Computer players")
                             }
                             row("Best of") {
-                                BrassSegments(options: [1, 3], selection: $bestOf, size: 17) { "\($0)" }
+                                PillSegments(options: [1, 3], selection: $bestOf, size: 17) { "\($0)" }
                                     .frame(width: 130)
                             }
                         }
                         .frame(width: 280)
                         VStack(spacing: 10) {
                             formatPicker
-                            ParchmentField(prompt: "\(store.username ?? PlayerProfile.name)’s table", text: $name, symbol: "pencil")
-                            ParchmentField(prompt: "Password (optional)", text: $password, isSecret: true, symbol: "lock.fill")
+                            PaperField(prompt: "\(store.username ?? PlayerProfile.name)’s table", text: $name, symbol: "pencil")
+                            PaperField(prompt: "Password (optional)", text: $password, isSecret: true, symbol: "lock.fill")
                             Text("Your deck: \(DeckShelf.shared.title(deck))")
                                 .font(.body(13, weight: .semibold))
                                 .opacity(0.8)
@@ -59,7 +59,7 @@ struct CreateTablePanel: View {
                         .frame(maxWidth: .infinity)
                     }
                 }
-                Button("Light the Table", action: create)
+                Button("Create Table", action: create)
                     .buttonStyle(.game(.primary, size: 20))
                     .disabled(store.phase != .lobby)
             }
@@ -76,7 +76,7 @@ struct CreateTablePanel: View {
         HStack {
             Text(title)
                 .font(.display(17))
-                .foregroundStyle(Theme.brassLight)
+                .foregroundStyle(Theme.gold)
             Spacer(minLength: 6)
             content()
         }
@@ -104,13 +104,13 @@ struct CreateTablePanel: View {
                 Image(systemName: "chevron.up.chevron.down")
             }
             .font(.body(16, weight: .bold))
-            .foregroundStyle(Theme.parchment)
+            .foregroundStyle(Theme.paper)
             .padding(.horizontal, 14)
             .frame(height: 46)
             .background {
                 RoundedRectangle(cornerRadius: 12)
                     .fill(Theme.ink.opacity(0.7))
-                    .strokeBorder(Theme.brass, lineWidth: 1.5)
+                    .strokeBorder(Theme.line, lineWidth: 1.5)
             }
         }
         .accessibilityLabel("Format")

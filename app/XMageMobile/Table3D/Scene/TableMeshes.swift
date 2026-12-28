@@ -4,7 +4,7 @@ import simd
 enum TableMeshes {
     static let card = slab(width: 0.63, depth: 0.88, height: 0.012, radius: 0.035)
     static let token = slab(width: TableLayout.tokenWidth, depth: TableLayout.tokenDepth, height: 0.1, radius: 0.11)
-    static let coin = slab(width: TableLayout.coinSize, depth: TableLayout.coinSize, height: 0.085, radius: TableLayout.coinSize / 2)
+    static let tile = slab(width: TileWall.width, depth: TileWall.depth, height: TileWall.thickness, radius: 0.06)
     static let pedestal = slab(width: 0.8, depth: 0.8, height: 0.16, radius: 0.4)
     static let rift = slab(width: 0.6, depth: 0.6, height: 0.02, radius: 0.3)
     static let quad = MeshResource.generatePlane(width: 1, depth: 1)

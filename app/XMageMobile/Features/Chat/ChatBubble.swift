@@ -9,7 +9,7 @@ struct ChatBubble: View {
             Text(line.text)
                 .font(.body(13))
                 .italic()
-                .foregroundStyle(Theme.ink.opacity(0.65))
+                .foregroundStyle(Theme.paper.opacity(0.7))
                 .frame(maxWidth: .infinity)
                 .multilineTextAlignment(.center)
         } else {
@@ -32,15 +32,15 @@ struct ChatBubble: View {
                     if !line.isMine {
                         Text(line.user)
                             .font(.body(13, weight: .heavy))
-                            .foregroundStyle(Theme.brassDark)
+                            .foregroundStyle(Theme.gold)
                     }
                     Text(line.text)
                         .font(.body(15))
-                        .foregroundStyle(line.isMine ? Theme.parchment : Theme.ink)
+                        .foregroundStyle(Theme.paper)
                 }
                 .padding(.horizontal, 11)
                 .padding(.vertical, 7)
-                .background(line.isMine ? Theme.slate : Color.white.opacity(0.55), in: .rect(cornerRadius: 13))
+                .background(line.isMine ? Theme.slateLight : Theme.panelLight, in: .rect(cornerRadius: 13))
                 if !line.isMine {
                     Spacer(minLength: 24)
                 }

@@ -1,6 +1,6 @@
 import SwiftUI
 
-struct BrassStepper: View {
+struct RoundStepper: View {
     @Binding var value: Int
     let range: ClosedRange<Int>
     var size: CGFloat = 34

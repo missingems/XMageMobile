@@ -123,11 +123,6 @@ final class TableInput {
             } else if !current.moved {
                 tap(pieceId, state: state)
             }
-        case let .toy(name):
-            guard !current.moved else { return }
-            model.scene.wiggle(name)
-            if let sound = Sound(rawValue: "toy-\(name)") { SoundBox.shared.play(sound) }
-            Haptics.light()
         case let .bay(playerId):
             guard !current.moved else { return }
             if let player = state.player(withId: playerId), player.choosable {
@@ -246,7 +241,6 @@ final class TableInput {
         if let piece = TableHitTest.piece(at: point, in: layout, where: { _, placement in placement.zone != .hand }) {
             return .piece(piece)
         }
-        if let toy = model.scene.toy(at: point, camera: layout.camera) { return .toy(toy) }
         if state.opponents.count > 1, let ground = layout.camera.ground(at: point), let bay = bay(at: ground, layout: layout, state: state) {
             return bay == model.focusedPlayerId ? .felt : .bay(bay)
         }
@@ -255,9 +249,8 @@ final class TableInput {
 
     private func bay(at ground: SIMD3<Float>, layout: TableLayout, state: GameState) -> String? {
         state.opponents.first { player in
-            guard let seat = layout.seats[player.id] else { return false }
-            let local = seat.rotation.inverse.act(ground - seat.origin) / seat.scale
-            return abs(local.x) < seat.rowWidth / 2 + 0.2 && abs(local.z) < 1.3
+            guard !layout.hiddenSeats.contains(player.id), let seat = layout.seats[player.id] else { return false }
+            return seat.contains(ground)
         }?.id
     }
 

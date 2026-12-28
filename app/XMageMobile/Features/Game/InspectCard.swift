@@ -13,7 +13,7 @@ struct InspectCard: View {
             CardArt(card: card, width: width)
                 .shadow(color: .black.opacity(0.7), radius: 18, y: 8)
                 .accessibilityLabel(card.name)
-            GamePanel(surface: .parchment) {
+            GamePanel(surface: .paper) {
                 VStack(alignment: .leading, spacing: 8) {
                     HStack(alignment: .firstTextBaseline) {
                         Text(card.name)
@@ -23,22 +23,22 @@ struct InspectCard: View {
                     }
                     if let typeLine = card.typeLine, !typeLine.isEmpty {
                         Text(typeLine)
-                            .font(.system(size: 12, weight: .semibold, design: .rounded))
+                            .font(.body(12, weight: .semibold))
                             .opacity(0.75)
                     }
                     ScrollView {
                         VStack(alignment: .leading, spacing: 6) {
                             ForEach(Array(card.rules.enumerated()), id: \.offset) { _, rule in
                                 Text(rule.replacing(/<[^>]+>/, with: ""))
-                                    .font(.system(size: 13, design: .rounded))
+                                    .font(.body(13))
                             }
                             ForEach(card.counters, id: \.name) { counter in
                                 Text("\(counter.count) × \(counter.name) counter")
-                                    .font(.system(size: 13, weight: .semibold, design: .rounded))
+                                    .font(.body(13, weight: .semibold))
                             }
                             if let damage = card.damage, damage > 0 {
                                 Text("\(damage) damage")
-                                    .font(.system(size: 13, weight: .semibold, design: .rounded))
+                                    .font(.body(13, weight: .semibold))
                                     .foregroundStyle(Theme.rose)
                             }
                         }

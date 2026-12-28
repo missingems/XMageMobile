@@ -12,7 +12,7 @@ struct TableEffects {
     }
 
     func dust(at position: SIMD3<Float>, size: Float) {
-        guard !UIAccessibility.isReduceMotionEnabled, let material = soft("dust", TableColors.parchment.withAlphaComponent(0.85)) else { return }
+        guard !UIAccessibility.isReduceMotionEnabled, let material = soft("dust", TableColors.paper.withAlphaComponent(0.85)) else { return }
         for index in 0..<10 {
             let angle = Float(index) / 10 * 2 * .pi + Float.random(in: -0.25...0.25)
             let direction = SIMD3<Float>(cos(angle), 0, sin(angle))
@@ -26,7 +26,7 @@ struct TableEffects {
 
     func crumble(at position: SIMD3<Float>, color: UIColor, size: Float) {
         guard !UIAccessibility.isReduceMotionEnabled else { return }
-        let materials = [Unlit.color(color), Unlit.color(color.scaled(0.6)), Unlit.color(TableColors.brass)]
+        let materials = [Unlit.color(color), Unlit.color(color.scaled(0.6)), Unlit.color(TableColors.line)]
         for index in 0..<16 {
             let chip = ModelEntity(mesh: TableMeshes.chip, materials: [materials[index % materials.count]])
             let offset = SIMD3<Float>(Float.random(in: -0.45...0.45), 0.05, Float.random(in: -0.35...0.35)) * size

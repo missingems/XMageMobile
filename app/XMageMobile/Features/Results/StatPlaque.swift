@@ -10,13 +10,13 @@ struct StatPlaque: View {
                 .font(.display(34))
             Text(title)
                 .font(.body(13, weight: .bold))
-                .foregroundStyle(Theme.brassLight)
+                .foregroundStyle(Theme.gold)
         }
         .padding(.horizontal, 30)
         .padding(.vertical, 24)
         .frame(minWidth: 112)
-        .background { PanelSurface(surface: .wood, radius: 16, seed: 2) }
-        .foregroundStyle(Theme.parchment)
+        .background { PanelSurface(surface: .panel, radius: 16) }
+        .foregroundStyle(Theme.paper)
         .accessibilityElement(children: .combine)
     }
 }

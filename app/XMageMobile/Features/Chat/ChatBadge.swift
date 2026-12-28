@@ -14,7 +14,7 @@ struct ChatBadge: View {
                 .padding(.horizontal, 5)
                 .frame(minWidth: 21, minHeight: 21)
                 .background(Theme.rose, in: .capsule)
-                .overlay { Capsule().strokeBorder(Theme.brassLight, lineWidth: 1.5) }
+                .overlay { Capsule().strokeBorder(Theme.gold, lineWidth: 1.5) }
                 .offset(x: 6, y: -6)
                 .allowsHitTesting(false)
                 .accessibilityLabel("\(count) unread")

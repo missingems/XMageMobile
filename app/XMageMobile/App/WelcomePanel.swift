@@ -17,7 +17,7 @@ struct WelcomePanel: View {
                     .font(.body(16, weight: .bold))
                 HStack(spacing: 12) {
                     Medallion(emblem: Emblem.chosen(portrait, for: trimmed), diameter: 58)
-                    ParchmentField(prompt: "Your name", text: $name, onSubmit: save)
+                    PaperField(prompt: "Your name", text: $name, onSubmit: save)
                         .frame(maxWidth: 240)
                     Button("Sit Down", action: save)
                         .buttonStyle(.game(.primary, size: 19))

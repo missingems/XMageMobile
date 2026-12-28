@@ -15,10 +15,10 @@ struct DeckChip: View {
                 VStack(alignment: .leading, spacing: 0) {
                     Text(caption)
                         .font(.body(13, weight: .bold))
-                        .foregroundStyle(Theme.brassLight)
+                        .foregroundStyle(Theme.gold)
                     Text(DeckShelf.shared.title(id))
                         .font(.display(16))
-                        .foregroundStyle(Theme.parchment)
+                        .foregroundStyle(Theme.paper)
                         .lineLimit(1)
                 }
             }
@@ -28,7 +28,7 @@ struct DeckChip: View {
             .background {
                 RoundedRectangle(cornerRadius: 14)
                     .fill(Theme.ink.opacity(0.8))
-                    .strokeBorder(Theme.brassDark, lineWidth: 1.5)
+                    .strokeBorder(Theme.lineDark, lineWidth: 1.5)
             }
             .contentShape(.rect)
         }

@@ -12,17 +12,17 @@ struct ConnectionStatus {
         case .idle:
             title = "Offline"
             detail = "Not connected yet."
-            color = Theme.parchmentDark
+            color = Theme.paperDark
             trouble = true
         case .reachingBridge, .loggingIn:
             title = "Connecting"
             detail = "Waking the engine and signing in."
-            color = Theme.ember
+            color = Theme.accent
         case .lobby, .startingGame, .playing:
             if store.isReconnecting {
                 title = "Reconnecting"
                 detail = "Finding your way back to the table."
-                color = Theme.ember
+                color = Theme.accent
             } else {
                 title = "Connected"
                 detail = "Signed in as \(store.username ?? PlayerProfile.name)."

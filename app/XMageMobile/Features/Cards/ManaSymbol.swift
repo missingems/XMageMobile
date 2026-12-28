@@ -6,7 +6,7 @@ struct ManaSymbol: View {
 
     var body: some View {
         Text(label)
-            .font(.system(size: size * 0.62, weight: .bold, design: .rounded))
+            .font(.body(size * 0.62, weight: .bold))
             .monospacedDigit()
             .foregroundStyle(.black.opacity(0.85))
             .frame(width: size, height: size)

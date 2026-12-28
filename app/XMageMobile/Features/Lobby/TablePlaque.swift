@@ -13,7 +13,7 @@ struct TablePlaque: View {
                         if table.passworded {
                             Image(systemName: "lock.fill")
                                 .font(.system(size: 13, weight: .bold))
-                                .foregroundStyle(Theme.brassLight)
+                                .foregroundStyle(Theme.gold)
                                 .accessibilityLabel("Needs a password")
                         }
                         Text(table.title)
@@ -22,7 +22,7 @@ struct TablePlaque: View {
                     }
                     Text(kind)
                         .font(.body(13, weight: .bold))
-                        .foregroundStyle(Theme.brassLight)
+                        .foregroundStyle(Theme.gold)
                         .lineLimit(1)
                     Text(table.format)
                         .font(.body(13))
@@ -37,8 +37,8 @@ struct TablePlaque: View {
             .padding(.horizontal, 10)
             .padding(.vertical, 10)
             .frame(height: 108)
-            .background { PanelSurface(surface: .wood, radius: 18, seed: seed) }
-            .foregroundStyle(Theme.parchment)
+            .background { PanelSurface(surface: .panel, radius: 18) }
+            .foregroundStyle(Theme.paper)
             .opacity(table.freeSeats > 0 ? 1 : 0.55)
             .contentShape(.rect)
         }

@@ -9,13 +9,13 @@ struct StackTray: View {
         VStack(alignment: .leading, spacing: 2) {
             Text("Stack · \(cards.count)")
                 .font(.display(11 * unit))
-                .foregroundStyle(Theme.brassLight)
+                .foregroundStyle(Theme.gold)
             ForEach(Array(cards.prefix(4).enumerated()), id: \.element.id) { index, card in
                 Button {
                     onInspect(card)
                 } label: {
                     Text("\(index + 1). \(card.name)")
-                        .font(.system(size: 10.5 * unit, weight: index == 0 ? .heavy : .medium, design: .rounded))
+                        .font(.body(10.5 * unit, weight: index == 0 ? .heavy : .medium))
                         .lineLimit(1)
                         .frame(maxWidth: .infinity, alignment: .leading)
                 }
@@ -23,7 +23,7 @@ struct StackTray: View {
                 .accessibilityHint(index == 0 ? "Resolves first" : "")
             }
         }
-        .foregroundStyle(Theme.parchment)
+        .foregroundStyle(Theme.paper)
         .padding(.horizontal, 9 * unit)
         .padding(.vertical, 6 * unit)
         .frame(width: 128 * unit)

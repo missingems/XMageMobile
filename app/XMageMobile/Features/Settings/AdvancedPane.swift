@@ -14,7 +14,7 @@ struct AdvancedPane: View {
             row("XMage server", host: $serverHost, port: $serverPort)
             Toggle("Use a Mac bridge", isOn: $usesMacBridge)
                 .font(.body(16, weight: .bold))
-                .toggleStyle(.enamel)
+                .toggleStyle(.slide)
             if usesMacBridge {
                 row("Bridge", host: $bridgeHost, port: $bridgePort)
             }
@@ -37,10 +37,10 @@ struct AdvancedPane: View {
         HStack(spacing: 8) {
             Text(title)
                 .font(.display(17))
-                .foregroundStyle(Theme.brassLight)
+                .foregroundStyle(Theme.gold)
                 .frame(width: 130, alignment: .leading)
-            ParchmentField(prompt: "Address", text: host, keyboard: .URL)
-            ParchmentField(prompt: "Port", text: Binding(get: { String(port.wrappedValue) },
+            PaperField(prompt: "Address", text: host, keyboard: .URL)
+            PaperField(prompt: "Port", text: Binding(get: { String(port.wrappedValue) },
                                                          set: { if let value = Int($0) { port.wrappedValue = value } }),
                            keyboard: .numberPad)
                 .frame(width: 96)

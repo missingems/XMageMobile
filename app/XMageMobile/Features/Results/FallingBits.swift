@@ -29,12 +29,12 @@ struct FallingBits: View {
                         piece.rotate(by: .radians(sin(time * 2 + phase) * 0.8))
                         piece.scaleBy(x: abs(cos(time * 2.4 + phase)) * scale + 0.12, y: scale)
                         let card = Path(roundedRect: CGRect(x: -8, y: -11, width: 16, height: 22), cornerRadius: 3)
-                        let color = [Theme.ember, Theme.brassLight, Theme.azure, Theme.mint, Theme.rose][index % 5]
+                        let color = [Theme.accent, Theme.gold, Theme.azure, Theme.mint, Theme.rose][index % 5]
                         piece.fill(card, with: .color(color.opacity(0.9)))
-                        piece.stroke(card, with: .color(Theme.parchment), lineWidth: 1.2)
+                        piece.stroke(card, with: .color(Theme.paper), lineWidth: 1.2)
                     } else {
                         let dust = Path(ellipseIn: CGRect(x: -2 * scale, y: -2 * scale, width: 4 * scale, height: 4 * scale))
-                        piece.fill(dust, with: .color(Theme.parchment.opacity(0.15 + alpha * 0.3)))
+                        piece.fill(dust, with: .color(Theme.paper.opacity(0.15 + alpha * 0.3)))
                     }
                 }
             }

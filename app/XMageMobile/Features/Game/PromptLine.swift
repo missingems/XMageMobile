@@ -6,8 +6,8 @@ struct PromptLine: View {
 
     var body: some View {
         Text(text)
-            .font(.system(size: 12.5 * unit, weight: .bold, design: .rounded))
-            .foregroundStyle(Theme.ink)
+            .font(.body(12.5 * unit, weight: .bold))
+            .foregroundStyle(Theme.paper)
             .lineLimit(2)
             .minimumScaleFactor(0.75)
             .multilineTextAlignment(.center)
@@ -15,8 +15,8 @@ struct PromptLine: View {
             .padding(.vertical, 5 * unit)
             .background {
                 Capsule()
-                    .fill(Theme.parchment.gradient)
-                    .strokeBorder(Theme.brass.gradient, lineWidth: 2)
+                    .fill(Theme.panelDark.opacity(0.92))
+                    .strokeBorder(Theme.lineDark, lineWidth: 1)
                     .shadow(color: .black.opacity(0.4), radius: 3, y: 2)
             }
             .id(text)

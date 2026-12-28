@@ -15,12 +15,13 @@ nonisolated struct Placement: Equatable, Sendable {
     var stackCount: Int?
     var pileCount: Int?
     var hidden = false
+    var turn: Float = 0
 
     var footprint: SIMD2<Float> {
         let base: SIMD2<Float> = switch kind {
         case .handCard, .stackCard, .pileCard: [0.63, 0.88]
         case .token: [TableLayout.tokenWidth, TableLayout.tokenDepth]
-        case .coin: [TableLayout.coinSize, TableLayout.coinSize]
+        case .tile: [TileWall.width, TileWall.depth]
         case .pedestal: [0.8, 0.8]
         case .rift: [0.6, 0.6]
         }

@@ -13,11 +13,11 @@ struct DeckCardCell: View {
                     if line.count > 1 {
                         Text("×\(line.count)")
                             .font(.display(14))
-                            .foregroundStyle(Theme.walnutDark)
+                            .foregroundStyle(Theme.panelDark)
                             .padding(.horizontal, 7)
                             .padding(.vertical, 1)
-                            .background(Theme.brassLight, in: .capsule)
-                            .overlay { Capsule().strokeBorder(Theme.walnutDark, lineWidth: 1.5) }
+                            .background(Theme.gold, in: .capsule)
+                            .overlay { Capsule().strokeBorder(Theme.panelDark, lineWidth: 1.5) }
                             .offset(x: 4, y: 4)
                     }
                 }

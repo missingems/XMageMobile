@@ -14,14 +14,14 @@ struct AmountBoard: View {
 
     var body: some View {
         VStack(spacing: 12) {
-            BrassStepper(value: $value, range: range, size: 56)
+            RoundStepper(value: $value, range: range, size: 56)
             Text(range.upperBound >= 999 ? "\(range.lowerBound) or more" : "Between \(range.lowerBound) and \(range.upperBound)")
                 .font(.body(14, weight: .bold))
-                .foregroundStyle(Theme.brassLight)
+                .foregroundStyle(Theme.gold)
             if range.upperBound - range.lowerBound > 1, range.upperBound < 999 {
                 Slider(value: Binding(get: { Double(value) }, set: { value = Int($0.rounded()) }),
                        in: Double(range.lowerBound)...Double(range.upperBound), step: 1)
-                    .tint(Theme.ember)
+                    .tint(Theme.accent)
                     .accessibilityLabel("Amount")
             }
             Button("Choose \(value)") { onChoose(value) }

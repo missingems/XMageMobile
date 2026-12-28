@@ -29,8 +29,8 @@
 	</dict>
 	<key>UIAppFonts</key>
 	<array>
-		<string>Planewalker-Bold.otf</string>
-		<string>Skranji-Bold.ttf</string>
+		<string>Rubik-Medium.ttf</string>
+		<string>Rubik-Bold.ttf</string>
 	</array>
 	<key>UIBackgroundModes</key>
 	<array>

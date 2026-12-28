@@ -38,7 +38,7 @@ struct DecksScreen: View {
             RoomBackdrop(dim: 0.3)
             VStack(spacing: 8) {
                 ScreenHeader(title: role?.title ?? "Deck Shelf", onBack: router.back) {
-                    ParchmentField(prompt: "Search", text: $query, symbol: "magnifyingglass")
+                    PaperField(prompt: "Search", text: $query, symbol: "magnifyingglass")
                         .frame(width: 150)
                     if role == nil || role == .mine {
                         Button {
@@ -98,7 +98,7 @@ struct DecksScreen: View {
             if decks.isEmpty {
                 Text(query.isEmpty ? "This shelf is empty. Import a deck to fill it." : "No deck by that name.")
                     .font(.body(15, weight: .semibold))
-                    .foregroundStyle(Theme.parchment.opacity(0.8))
+                    .foregroundStyle(Theme.paper.opacity(0.8))
                     .padding(.top, 30)
             }
         }

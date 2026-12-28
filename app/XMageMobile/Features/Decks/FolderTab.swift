@@ -19,15 +19,15 @@ struct FolderTab: View {
                     .font(.body(13, weight: .bold))
                     .opacity(0.7)
             }
-            .foregroundStyle(isSelected ? Theme.ink : Theme.parchment)
+            .foregroundStyle(isSelected ? Theme.ink : Theme.paper)
             .padding(.horizontal, 10)
             .frame(maxWidth: .infinity, minHeight: 44)
             .background {
                 let shape = UnevenRoundedRectangle(topLeadingRadius: 12, bottomLeadingRadius: 12, bottomTrailingRadius: 4, topTrailingRadius: 4)
                 if isSelected {
-                    shape.fill(Theme.parchment).strokeBorder(Theme.brass, lineWidth: 2)
+                    shape.fill(Theme.paper).strokeBorder(Theme.line, lineWidth: 2)
                 } else {
-                    shape.fill(Theme.walnut.opacity(0.9)).strokeBorder(Theme.brassDark, lineWidth: 1)
+                    shape.fill(Theme.panel.opacity(0.9)).strokeBorder(Theme.lineDark, lineWidth: 1)
                 }
             }
             .contentShape(.rect)

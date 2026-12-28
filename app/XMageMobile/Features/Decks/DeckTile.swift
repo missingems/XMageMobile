@@ -30,13 +30,13 @@ struct DeckTile: View {
                     }
                 Text(deck.name)
                     .font(.display(14))
-                    .foregroundStyle(Theme.parchment)
+                    .foregroundStyle(Theme.paper)
                     .lineLimit(2)
                     .multilineTextAlignment(.center)
                     .frame(maxWidth: width + 18, minHeight: 34, alignment: .top)
                 Text(profile.map { "\($0.count) cards" } ?? " ")
                     .font(.body(13, weight: .semibold))
-                    .foregroundStyle(Theme.brassLight.opacity(0.85))
+                    .foregroundStyle(Theme.gold.opacity(0.85))
             }
             .frame(maxWidth: .infinity)
             .contentShape(.rect)

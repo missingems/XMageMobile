@@ -23,7 +23,7 @@ struct MulliganScreen: View {
                 }
                 RuleText(prompt.message, size: 16)
                     .fontWeight(.bold)
-                    .foregroundStyle(Theme.parchment)
+                    .foregroundStyle(Theme.paper)
                     .multilineTextAlignment(.center)
                 hand
                     .frame(maxHeight: .infinity)
@@ -36,7 +36,7 @@ struct MulliganScreen: View {
                     Spacer()
                     Text("Hold a card to read it.")
                         .font(.body(13, weight: .semibold))
-                        .foregroundStyle(Theme.parchment.opacity(0.75))
+                        .foregroundStyle(Theme.paper.opacity(0.75))
                     Spacer()
                     Button(prompt.noLabel ?? "Keep") { store.answer(false) }
                         .buttonStyle(.game(.primary, size: 22))

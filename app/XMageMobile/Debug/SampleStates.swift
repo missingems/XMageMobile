@@ -144,6 +144,26 @@ enum SampleStates {
                                                     S.card("h-4", "Counterspell", ["Instant"], ["U"])], turn: 12)
     }
 
+    static var clash: GameState {
+        var state = commander(opponents: 3)
+        let ids = state.players.map { $0.creatures.map(\.id) }
+        state.combat = [CombatGroup(attackerIds: [ids[1][0]], blockerIds: [ids[0][0]], defenderId: "me", defenderName: "Planeswalker", blocked: true),
+                        CombatGroup(attackerIds: [ids[1][1]], blockerIds: [], defenderId: "fourth", defenderName: "Ilse", blocked: false)]
+        state.step = GameStep.DECLARE_BLOCKERS.rawValue
+        state.activePlayerId = "them"
+        for index in state.players.indices { state.players[index].isActive = index == 1 }
+        return state
+    }
+
+    static var crammed: GameState {
+        var state = commander(opponents: 3)
+        for index in state.players.indices {
+            let id = state.players[index].id
+            state.players[index].battlefield = crowd(id, creatures: 9, others: 6, landCount: 14)
+        }
+        return state
+    }
+
     static func commander(opponents: Int) -> GameState {
         func deck(_ id: String, _ name: String, _ set: String, casts: Int, damage: [CommanderDamage]) -> Commander {
             Commander(id: id, name: name, set: set, casts: casts, damage: damage)
