@@ -5,6 +5,7 @@ final class TableScene {
     let root = Entity()
     let animator = TableAnimator()
     let painter = PiecePainter()
+    let renderer: TableRenderer
     private let camera = PerspectiveCamera()
     private let pieceRoot = Entity()
     private let furniture: TableFurniture
@@ -16,6 +17,7 @@ final class TableScene {
     var reducesMotion: Bool { UIAccessibility.isReduceMotionEnabled }
 
     init() {
+        renderer = TableRenderer(root: root, camera: camera)
         furniture = TableFurniture(painter: painter)
         effects = TableEffects(root: root, animator: animator, painter: painter)
         camera.camera.fieldOfViewInDegrees = TableCamera.fieldOfView
@@ -26,11 +28,13 @@ final class TableScene {
         root.addChild(furniture.root)
         root.addChild(pieceRoot)
         furniture.build()
-    }
-
-    func attach(_ scene: RealityKit.Scene?) {
-        guard animator.scene == nil, let found = scene ?? root.scene else { return }
-        animator.scene = found
+        animator.onWake = { [weak renderer] in renderer?.redraw() }
+        painter.onChange = { [weak renderer] in renderer?.redraw() }
+        renderer.onFrame = { [weak animator] in animator?.step($0) }
+        renderer.hasGentleMotion = { [weak self] in
+            guard let self, !self.reducesMotion else { return false }
+            return self.views.values.contains { $0.visual?.glow == .target || $0.visual?.asleep == true }
+        }
     }
 
     func setCamera(_ pose: TableCamera, animated: Bool) {
@@ -49,6 +53,7 @@ final class TableScene {
 
     func setMats(_ seats: [String: SeatFrame], themes: [String: String]) {
         furniture.setMats(seats, themes: themes)
+        renderer.redraw()
     }
 
     func rename(_ old: String, to new: String) {
@@ -79,6 +84,7 @@ final class TableScene {
         let visual = PieceVisual(placement)
         if view.visual != visual { painter.paint(view, visual: visual) }
         view.root.isEnabled = !placement.hidden
+        renderer.redraw()
         let pose = Pose(placement)
         if !animated || direct {
             animator.place(view.root, at: pose)
@@ -150,6 +156,7 @@ final class TableScene {
     private func recycle(_ view: PieceView) {
         animator.forget(view.root)
         view.reset()
+        renderer.redraw()
         if pool.count < 60 { pool.append(view) }
     }
 }

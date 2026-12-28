@@ -16,20 +16,30 @@ struct PhaseStrip: View {
         VStack(spacing: 2 * unit) {
             HStack(spacing: 2 * unit) {
                 ForEach(GameStep.strip, id: \.self) { step in
-                    Image(systemName: step.systemImage)
-                        .font(.system(size: (step == current ? 11 : 6.5) * unit, weight: .black))
-                        .foregroundStyle(step == current ? Theme.ink : Theme.parchment.opacity(0.55))
-                        .frame(width: (step == current ? 19 : 9) * unit, height: 19 * unit)
-                        .background {
-                            if step == current {
-                                Circle().fill(tone.gradient).strokeBorder(Theme.brassLight, lineWidth: 1.5)
-                            }
-                        }
+                    let isCurrent = step == current
+                    ZStack {
+                        Circle()
+                            .fill(tone.gradient)
+                            .strokeBorder(Theme.brassLight, lineWidth: 1.5)
+                            .opacity(isCurrent ? 1 : 0)
+                        Image(systemName: step.systemImage)
+                            .foregroundStyle(Theme.parchment)
+                            .opacity(isCurrent ? 0 : 0.55)
+                        Image(systemName: step.systemImage)
+                            .foregroundStyle(Theme.ink)
+                            .opacity(isCurrent ? 1 : 0)
+                    }
+                    .font(.system(size: 11 * unit, weight: .black))
+                    .frame(width: 19 * unit, height: 19 * unit)
+                    .scaleEffect(isCurrent ? 1 : 0.6)
+                    .frame(width: (isCurrent ? 19 : 9) * unit)
                 }
             }
             Text(current.map { "\(state.isMyTurn ? "You" : "Them") · \($0.title) · \(state.turn)" } ?? "Getting ready")
                 .font(.display(10.5 * unit))
                 .foregroundStyle(Theme.parchment)
+                .contentTransition(.identity)
+                .transaction { $0.animation = nil }
         }
         .padding(.horizontal, 7 * unit)
         .padding(.vertical, 3 * unit)

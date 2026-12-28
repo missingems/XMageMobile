@@ -20,7 +20,7 @@ struct GameScreen: View {
                 .onGeometryChange(for: EdgeInsets.self, of: \.safeAreaInsets) { insets = $0 }
             GeometryReader { proxy in
                 ZStack {
-                    TableSurface(model: model, input: input)
+                    TableSurface(model: model, input: input, isCovered: store.matchSheet != nil)
                     if let state = store.game {
                         hud(state)
                         overlays(state)
@@ -130,12 +130,17 @@ struct GameScreen: View {
             ForEach(TableArrows.make(model: model, state: state), id: \.self) { arrow in
                 ArrowShape(arrow: arrow)
             }
-            if let line, model.draggedCardId == nil, model.focusedPlayerId == nil {
-                PromptLine(text: line, unit: unit)
-                    .frame(maxWidth: lineWidth)
-                    .position(x: lineX, y: centre)
-                    .allowsHitTesting(false)
+            ZStack {
+                if let line, model.draggedCardId == nil, model.focusedPlayerId == nil {
+                    PromptLine(text: line, unit: unit)
+                        .frame(maxWidth: lineWidth)
+                        .position(x: lineX, y: centre)
+                        .id(line)
+                        .transition(.opacity)
+                }
             }
+            .animation(.snappy(duration: 0.2), value: line)
+            .allowsHitTesting(false)
             if let banner = store.banner {
                 PromptLine(text: banner, unit: unit)
                     .frame(maxWidth: viewport.width * 0.6)
@@ -188,7 +193,6 @@ struct GameScreen: View {
                 .frame(width: metrics.dockRect.width, height: metrics.dockRect.height, alignment: .bottomTrailing)
                 .offset(x: metrics.dockRect.minX, y: metrics.dockRect.minY)
         }
-        .animation(.snappy(duration: 0.2), value: line)
     }
 
     private func badge(_ player: Player, state: GameState) -> some View {

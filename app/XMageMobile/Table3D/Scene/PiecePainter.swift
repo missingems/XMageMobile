@@ -3,18 +3,27 @@ import UIKit
 
 final class PiecePainter {
     let textures = TextureStore()
+    var onChange: (() -> Void)?
     private var back: TextureResource?
     private var backLoading: [() -> Void] = []
 
     func paint(_ view: PieceView, visual: PieceVisual) {
+        onChange?()
         let old = view.visual
         view.visual = visual
         if old.map(faceKey) != faceKey(visual) || old?.dimmed != visual.dimmed || old?.pileCount != visual.pileCount || old?.kind != visual.kind {
             paintBody(view, visual: visual)
         }
         paintShadow(view, visual: visual)
-        paintGlow(view, visual: visual)
-        paintDecorations(view, visual: visual)
+        if old?.glow != visual.glow || old?.kind != visual.kind { paintGlow(view, visual: visual) }
+        if old.map(decorationKey) != decorationKey(visual) { paintDecorations(view, visual: visual) }
+    }
+
+    private func decorationKey(_ visual: PieceVisual) -> String {
+        let counters = visual.counters.prefix(3).map { "\($0.name)\($0.count)" }.joined(separator: ",")
+        let strength = "\(visual.power ?? "")/\(visual.toughness ?? "")/\(visual.damage)/\(visual.ptStyle)"
+        let counts = "\(visual.stackCount ?? -1)/\(visual.pileCount ?? -1)"
+        return "\(visual.kind)|\(strength)|\(visual.loyalty ?? "")|\(counters)|\(counts)|\(visual.asleep)"
     }
 
     private func faceKey(_ visual: PieceVisual) -> String {
@@ -88,6 +97,7 @@ final class PiecePainter {
         guard var model = view.body.model, !model.materials.isEmpty else { return }
         model.materials[0] = material
         view.body.model = model
+        onChange?()
     }
 
     private func edgeColor(_ visual: PieceVisual) -> UIColor {

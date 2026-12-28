@@ -89,7 +89,7 @@ struct GameOverView: View {
                     }
                     .frame(width: 112, alignment: .leading)
                 }
-                .padding(8)
+                .padding(20)
                 .background { PanelSurface(surface: .wood, radius: 16, seed: 3) }
                 .foregroundStyle(Theme.parchment)
                 .accessibilityElement(children: .combine)
@@ -112,8 +112,8 @@ struct GameOverView: View {
                         }
                     }
                 }
-                .padding(12)
-                .frame(maxWidth: 180)
+                .padding(.horizontal, 30)
+                .padding(.vertical, 26)
                 .background { PanelSurface(surface: .wood, radius: 16, seed: 4) }
                 .foregroundStyle(Theme.parchment)
             }

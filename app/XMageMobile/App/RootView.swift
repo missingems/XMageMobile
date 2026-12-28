@@ -119,6 +119,7 @@ struct RootView: View {
         TurnAlerts.shared.start()
         TurnAlerts.shared.attach(to: store)
         #if DEBUG
+        PerfProbe.shared.startIfRequested()
         if let name = UserDefaults.standard.string(forKey: "screen") {
             DebugScreens.open(name, store: store, router: router)
             return

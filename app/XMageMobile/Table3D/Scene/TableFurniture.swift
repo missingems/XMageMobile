@@ -31,6 +31,7 @@ final class TableFurniture {
                 toy.name = name
                 root.addChild(toy)
                 toys[name] = toy
+                painter.onChange?()
             }
         }
     }
@@ -53,6 +54,7 @@ final class TableFurniture {
                 Task {
                     let mat = await model("mat-\(theme)") ?? fallbackMat(theme)
                     holder.addChild(mat)
+                    painter.onChange?()
                 }
             }
             holder.position = seat.origin + [0, 0.001, 0]

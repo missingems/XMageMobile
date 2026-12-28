@@ -12,7 +12,9 @@ struct StatPlaque: View {
                 .font(.body(13, weight: .bold))
                 .foregroundStyle(Theme.brassLight)
         }
-        .frame(width: 100, height: 96)
+        .padding(.horizontal, 30)
+        .padding(.vertical, 24)
+        .frame(minWidth: 112)
         .background { PanelSurface(surface: .wood, radius: 16, seed: 2) }
         .foregroundStyle(Theme.parchment)
         .accessibilityElement(children: .combine)

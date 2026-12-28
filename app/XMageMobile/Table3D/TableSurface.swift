@@ -1,23 +1,17 @@
-import RealityKit
 import SwiftUI
 
 struct TableSurface: View {
     let model: TableModel
     let input: TableInput
+    let isCovered: Bool
 
     @GestureState private var touching = false
 
     var body: some View {
         ZStack {
-            RealityView { content in
-                content.camera = .virtual
-                content.add(model.scene.root)
-                model.scene.attach(model.scene.root.scene)
-            } update: { _ in
-                model.scene.attach(model.scene.root.scene)
-            }
-            .accessibilityHidden(true)
-            .allowsHitTesting(false)
+            TableCanvas(renderer: model.scene.renderer, isCovered: isCovered)
+                .accessibilityHidden(true)
+                .allowsHitTesting(false)
 
             TableAccessibility(model: model, input: input)
 
