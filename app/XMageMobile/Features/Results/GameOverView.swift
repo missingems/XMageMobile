@@ -87,9 +87,9 @@ struct GameOverView: View {
                         Text("\(creature.power ?? "?")/\(creature.toughness ?? "?")")
                             .font(.display(18))
                     }
-                    .frame(width: 112, alignment: .leading)
+                    .frame(width: 132, alignment: .leading)
                 }
-                .padding(20)
+                .padding(28)
                 .background { PanelSurface(surface: .wood, radius: 16, seed: 3) }
                 .foregroundStyle(Theme.parchment)
                 .accessibilityElement(children: .combine)
