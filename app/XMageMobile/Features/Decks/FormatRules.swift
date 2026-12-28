@@ -49,7 +49,7 @@ nonisolated struct FormatRules: Hashable, Sendable {
     func check(_ list: DeckList, facts: [String: CardFacts]) -> DeckVerdict {
         guard !list.lines.isEmpty else { return .illegal("No cards") }
         let mayHaveCompanion = needsCommander && list.commanders.count > 1 && list.count == minimum + 1
-        if list.count < minimum || (isExact && list.count > minimum && !mayHaveCompanion) { return .illegal("\(list.count) of \(minimum) cards") }
+        if list.count < minimum || (isExact && list.count > minimum && !mayHaveCompanion && !list.hasOpenSize) { return .illegal("\(list.count) of \(minimum) cards") }
         let side = list.side.reduce(0) { $0 + $1.count }
         if let sideboard, side > sideboard { return .illegal("\(side) of \(sideboard) sideboard cards") }
         if needsCommander, list.commanders.isEmpty { return .illegal("No commander") }
@@ -60,7 +60,7 @@ nonisolated struct FormatRules: Hashable, Sendable {
             guard let fact = facts[line.frontName] else { return false }
             return legality.map { fact.legalities?[$0] != nil } ?? true
         }
-        return isComplete && isKnown && !mayHaveCompanion && !hasOpenIdentity(list) ? .legal : .unknown
+        return isComplete && isKnown && !mayHaveCompanion && !hasOpenRules(list) ? .legal : .unknown
     }
 
     private func copyProblem(_ list: DeckList, _ facts: [String: CardFacts]) -> String? {
@@ -90,7 +90,7 @@ nonisolated struct FormatRules: Hashable, Sendable {
     }
 
     private func colorProblem(_ list: DeckList, _ facts: [String: CardFacts]) -> String? {
-        guard needsCommander, !hasOpenIdentity(list) else { return nil }
+        guard needsCommander, !hasOpenRules(list) else { return nil }
         let leaders = list.commanders.compactMap { facts[$0.frontName] }
         guard leaders.count == list.commanders.count else { return nil }
         let identity = Set(leaders.flatMap(\.colorIdentity))
@@ -98,9 +98,14 @@ nonisolated struct FormatRules: Hashable, Sendable {
         return stray.map { "\($0.frontName) is off-colour" }
     }
 
-    private func hasOpenIdentity(_ list: DeckList) -> Bool {
-        list.commanders.contains { ["The Prismatic Piper", "Faceless One"].contains($0.frontName) }
+    private func hasOpenRules(_ list: DeckList) -> Bool {
+        list.hasOpenSize || list.commanders.contains { Self.openLeaders.contains($0.frontName) }
     }
+
+    private static let openLeaders: Set = [
+        "The Prismatic Piper", "Faceless One", "Grizzlegom, Hurloon Hero", "Maular, the Next Evolution", "Seluma, Light of Aysen",
+        "The Everforger", "Tolabow, Loch Rascal", "Valko Indorian"
+    ]
 
     private static let exceptions: [String: Int] = [
         "Seven Dwarves": 7, "Nazgûl": 9, "Cid, Timeless Artificer": .max, "Dragon's Approach": .max, "Hare Apparent": .max,

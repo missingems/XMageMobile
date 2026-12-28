@@ -11,6 +11,8 @@ nonisolated struct DeckList: Hashable, Sendable {
     var count: Int { lines.filter { $0.section != .side }.reduce(0) { $0 + $1.count } }
     var needsCommander: Bool { commanders.isEmpty && (99...101).contains(count) }
 
+    var hasOpenSize: Bool { lines.contains { $0.section != .main && $0.frontName == "Whtz, the Bibliophile" } }
+
     var dck: String {
         (["NAME:\(name)"] + lines.map(\.dck)).joined(separator: "\n")
     }

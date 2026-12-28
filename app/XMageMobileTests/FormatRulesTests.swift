@@ -76,4 +76,14 @@ struct FormatRulesTests {
     @Test func constructedSideboardsStaySideboards() {
         #expect(DeckParser.parse("60 Island\nSB: 1 Shock", name: "").commanders.isEmpty)
     }
+
+    @Test func rulebreakersAreLeftToTheServer() {
+        let rules = FormatRules.rules(for: "Variant Magic - Commander")
+        for (leader, size) in [("Seluma, Light of Aysen", 99), ("Whtz, the Bibliophile", 199)] {
+            let saved = DeckParser.parse("\(size) Swamp\nSB: 1 \(leader)", name: "")
+            let facts = ["Swamp": fact("Swamp", type: "Basic Land — Swamp", colors: ["B"], ["commander": "legal"]),
+                         leader: fact(leader, type: "Legendary Creature", colors: ["W"], ["commander": "legal"])]
+            #expect(rules.check(saved, facts: facts) == .unknown)
+        }
+    }
 }
