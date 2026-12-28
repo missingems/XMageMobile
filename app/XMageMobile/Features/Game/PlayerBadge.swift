@@ -60,16 +60,12 @@ struct PlayerBadge: View {
         VStack(spacing: 2) {
             HStack(spacing: 5 * unit) {
                 face
-                if isFocused == false {
-                    Text(shortName)
-                        .font(.display(13 * unit))
-                        .foregroundStyle(Theme.paper)
-                        .lineLimit(1)
-                        .minimumScaleFactor(0.6)
-                        .frame(maxWidth: .infinity)
-                } else {
-                    Spacer(minLength: 0)
-                }
+                Text(shortName)
+                    .font(.display(13 * unit))
+                    .foregroundStyle(Theme.paper)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.6)
+                    .frame(maxWidth: .infinity)
                 LifeGem(life: player.life, size: 17 * unit)
             }
             .padding(3 * unit)

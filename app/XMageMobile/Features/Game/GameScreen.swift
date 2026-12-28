@@ -129,6 +129,9 @@ struct GameScreen: View {
         let hintY = hub.map { viewport.verticalFold == nil ? viewport.height - metrics.handPeek - viewport.insetBottom - 25 * unit : $0.maxY + 20 * unit } ?? centre
         return ZStack(alignment: .topLeading) {
             Color.clear.allowsHitTesting(false)
+            ForEach(TableArrows.make(model: model, state: state), id: \.self) { arrow in
+                ArrowShape(arrow: arrow)
+            }
             ZStack {
                 if let line, model.draggedCardId == nil, model.focusedPlayerId == nil {
                     PromptLine(text: line, unit: unit)
@@ -152,11 +155,11 @@ struct GameScreen: View {
             } else {
                 PhaseStrip(state: state, unit: unit)
                     .fixedSize()
-                    .position(x: metrics.leading + 62 * unit, y: viewport.insetTop + (state.opponents.count > 1 ? 60 : 24) * unit)
+                    .position(x: metrics.leading + 62 * unit, y: viewport.insetTop + (state.opponents.count > 1 ? 92 : 24) * unit)
                     .allowsHitTesting(false)
             }
-            ForEach(TableArrows.make(model: model, state: state), id: \.self) { arrow in
-                ArrowShape(arrow: arrow)
+            if let drag = TableArrows.dragged(model) {
+                ArrowShape(arrow: drag)
             }
             ForEach(state.players.filter { hub == nil || $0.id == (state.me ?? state.players.first)?.id }) { player in
                 badge(player, state: state)
@@ -235,7 +238,7 @@ struct GameScreen: View {
             ForEach(model.floaters) { floater in
                 FloaterLabel(floater: floater, unit: model.metrics.unit)
             }
-            if let call = model.turnCall {
+            if let call = model.turnCall, call.mine || model.hubRect == nil {
                 TurnRibbon(call: call, unit: model.metrics.unit)
                     .id(call.id)
                     .position(x: viewport.verticalFold.map { $0.minX / 2 } ?? viewport.width / 2, y: viewport.height * 0.4)

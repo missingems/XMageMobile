@@ -8,6 +8,8 @@ struct LifeGem: View {
         Text(life, format: .number)
             .font(.display(size))
             .monospacedDigit()
+            .lineLimit(1)
+            .fixedSize()
             .foregroundStyle(life <= 5 ? .white : Theme.gold)
             .contentTransition(.numericText(value: Double(life)))
             .animation(.snappy, value: life)

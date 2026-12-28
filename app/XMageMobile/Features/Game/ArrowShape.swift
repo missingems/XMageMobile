@@ -9,7 +9,7 @@ struct ArrowShape: View {
             let to = arrow.to
             let distance = hypot(to.x - from.x, to.y - from.y)
             guard distance > 30 else { return }
-            let control = CGPoint(x: (from.x + to.x) / 2, y: min(from.y, to.y) - min(70, distance * 0.28))
+            let control = arrow.bend ?? CGPoint(x: (from.x + to.x) / 2, y: min(from.y, to.y) - min(70, distance * 0.28))
             let angle = atan2(to.y - control.y, to.x - control.x)
             let head = arrow.width * 2.3
             let neck = CGPoint(x: to.x - cos(angle) * head * 0.8, y: to.y - sin(angle) * head * 0.8)

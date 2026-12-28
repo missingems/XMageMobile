@@ -110,12 +110,29 @@ final class TableModel {
     func screenPoint(of id: String) -> CGPoint? {
         guard let layout else { return nil }
         if let placement = layout.pieces[.card(id)] { return layout.camera.project(placement.position) }
+        if let hub = hubRect, let position = hubPosition(of: id) { return position.edge(of: hub) }
         if let index = state?.players.firstIndex(where: { $0.id == id }), let player = state?.players[index] {
             let rect = portraitRect(for: player.id)
             let isMine = player.id == (state?.me ?? state?.players.first)?.id
             return CGPoint(x: rect.midX, y: isMine ? rect.minY : hubRect == nil ? rect.minY + 46 * metrics.unit : rect.midY)
         }
         return nil
+    }
+
+    func bend(from start: CGPoint, to id: String) -> CGPoint? {
+        guard let hub = hubRect, let position = hubPosition(of: id) else { return nil }
+        let end = position.edge(of: hub)
+        let away: CGFloat = 46 * metrics.unit
+        switch position {
+        case .bottom:
+            return CGPoint(x: (start.x + end.x) / 2, y: hub.maxY + away)
+        case .left, .right:
+            let x = position == .left ? hub.minX - away : hub.maxX + away
+            let crosses = position == .left ? start.x > hub.minX : start.x < hub.maxX
+            return crosses ? CGPoint(x: x, y: hub.maxY + away) : CGPoint(x: (start.x + end.x) / 2, y: (start.y + end.y) / 2 - away / 2)
+        case .top:
+            return CGPoint(x: start.x < hub.midX ? hub.minX - away : hub.maxX + away, y: hub.minY - away / 2)
+        }
     }
 
     var hubRect: CGRect? {

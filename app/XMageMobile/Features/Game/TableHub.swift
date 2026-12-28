@@ -27,7 +27,7 @@ struct TableHub: View {
             seat(.right).frame(width: wing)
         }
         .frame(width: size.width, height: size.height)
-        .background { HUDPlate(fill: Theme.ink.opacity(0.94), radius: 18 * unit) }
+        .background { HUDPlate(fill: Theme.ink.opacity(1), radius: 18 * unit) }
     }
 
     private var middle: some View {
