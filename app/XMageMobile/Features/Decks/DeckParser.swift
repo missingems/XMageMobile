@@ -99,9 +99,9 @@ nonisolated enum DeckParser {
     }
 
     private static func promoteSideboardCommander(_ deck: inout DeckList) {
-        guard deck.commanders.isEmpty, (99...101).contains(deck.count) else { return }
         let side = deck.side
-        guard (1...2).contains(side.count), side.allSatisfy({ $0.count == 1 }) else { return }
+        guard deck.commanders.isEmpty, (1...3).contains(side.count), side.allSatisfy({ $0.count == 1 }),
+              (100...101).contains(deck.count + side.count) else { return }
         for line in side {
             if let index = deck.lines.firstIndex(where: { $0.id == line.id }) {
                 deck.lines[index].section = .commander

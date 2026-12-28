@@ -39,10 +39,8 @@ struct ChatColumn: View {
         .safeAreaInset(edge: .bottom) { field }
         .columnTitle(title)
         .onAppear {
-            if channel == .lobby { store.watchLobbyChat(true) }
             ChatReads.shared.markRead(lines, in: channel)
         }
-        .onDisappear { if channel == .lobby { store.watchLobbyChat(false) } }
         .onChange(of: lines.count) { ChatReads.shared.markRead(store.lines(in: channel), in: channel) }
     }
 

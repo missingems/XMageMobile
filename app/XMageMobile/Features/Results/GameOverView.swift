@@ -47,7 +47,7 @@ struct GameOverView: View {
                     .opacity(isRevealed ? 1 : 0)
                     .offset(y: isRevealed || reduceMotion ? 0 : 30)
                 HStack(spacing: 16) {
-                    Button(onRematch == nil ? "Back to the Lobby" : "Home", action: onLeave)
+                    Button("Back to the Lobby", action: onLeave)
                         .buttonStyle(.game(onRematch == nil ? .primary : .secondary, size: 20))
                     if let onRematch {
                         Button("Rematch", action: onRematch)

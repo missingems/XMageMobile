@@ -7,6 +7,7 @@ struct PlayersColumn: View {
     @State private var asksPassword = false
     @State private var asksToMove = false
     @State private var password = ""
+    @State private var isPreparing = false
 
     private var table: OnlineTable? { router.current(in: store) }
     private var isSeated: Bool { router.tableID != nil && router.tableID == store.waitingTable?.id }
@@ -36,6 +37,7 @@ struct PlayersColumn: View {
                     Button(store.isTableOwner ? "Close Table" : "Leave Table", systemImage: "rectangle.portrait.and.arrow.right",
                            role: .destructive, action: store.leaveTable)
                         .tint(.red)
+                        .disabled(store.isReconnecting)
                 }
             } else if router.tableID == TableDraft.id {
                 Section {
@@ -84,11 +86,12 @@ struct PlayersColumn: View {
             if store.isStartingTable { return "Starting" }
             return store.isTableOwner && table?.isReadyToStart == true ? "Play" : "Waiting"
         }
-        if store.isSeating { return "Joining" }
+        if store.isSeating || isPreparing { return "Joining" }
         return router.live(in: store) == nil ? "Table Closed" : "Ready"
     }
 
     private var isEnabled: Bool {
+        guard !store.isReconnecting, !isPreparing else { return false }
         if isSeated { return store.isTableOwner && table?.isReadyToStart == true && !store.isStartingTable }
         guard store.phase == .lobby, !store.isSeating, let table = router.live(in: store), let deck = router.deckID else { return false }
         return table.freeSeats > 0 && DeckChecker.shared.isPlayable(deck, in: table.deckType)
@@ -121,8 +124,11 @@ struct PlayersColumn: View {
         guard let table, let deck = router.deckID else { return }
         let choice = DeckShelf.shared.choice(deck)
         if table.id == TableDraft.id, let draft = router.draft {
+            isPreparing = true
             Task {
                 let rivals = await DeckChecker.shared.computerDecks(draft.computers, format: draft.format)
+                isPreparing = false
+                guard router.tableID == TableDraft.id, router.draft == draft, router.deckID == deck, store.phase == .lobby else { return }
                 store.createTable(TableSetup(deck: choice, gameType: store.gameType(for: draft.format, seats: draft.seats),
                                              deckType: draft.format, name: table.title, password: draft.password.isEmpty ? nil : draft.password,
                                              seats: draft.seats, computers: draft.computers, computerDecks: rivals, bestOf: draft.bestOf))

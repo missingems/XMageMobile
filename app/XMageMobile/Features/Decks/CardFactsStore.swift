@@ -47,6 +47,7 @@ actor CardFactsStore {
         guard let url = URL(string: "https://api.scryfall.com/cards/collection") else { return }
         var request = URLRequest(url: url)
         request.httpMethod = "POST"
+        request.timeoutInterval = 8
         request.setValue("application/json", forHTTPHeaderField: "Content-Type")
         request.setValue("application/json", forHTTPHeaderField: "Accept")
         request.setValue("XMageMobile/0.1", forHTTPHeaderField: "User-Agent")

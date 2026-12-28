@@ -22,10 +22,7 @@ final class DeckChecker {
     }
 
     func isPlayable(_ deck: String, in format: String) -> Bool {
-        switch verdict(deck, in: format) {
-        case .legal, .unknown: true
-        case .illegal, nil: false
-        }
+        verdict(deck, in: format)?.problem == nil
     }
 
     @discardableResult

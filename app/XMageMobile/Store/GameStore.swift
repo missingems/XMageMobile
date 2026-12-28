@@ -80,6 +80,7 @@ final class GameStore {
     private var outgoing: Task<Void, Never>?
     private var pendingLogin: ServerSettings?
     private var lastComputerGame: ComputerGameSetup?
+    private var leftTableID: String?
     private var leftGameId: String?
     private var hasLeftGame = false
     private var acceptsTable = false
@@ -140,6 +141,8 @@ final class GameStore {
         send(.startAIGame(setup))
     }
 
+    var canRematch: Bool { !isOnlineMatch || lastComputerGame != nil }
+
     func rematch() {
         startGame(lastComputerGame ?? ComputerGameSetup())
     }
@@ -195,6 +198,10 @@ final class GameStore {
     func createTable(_ setup: TableSetup) {
         guard phase == .lobby else { return }
         prepareSeat()
+        if setup.computers > 0, setup.computers == setup.seats - 1, setup.bestOf == 1 {
+            lastComputerGame = ComputerGameSetup(deck: setup.deck, gameType: setup.gameType, opponents: setup.computers,
+                                                 opponentDecks: setup.computerDecks)
+        }
         send(.createTable(setup))
     }
 
@@ -208,6 +215,7 @@ final class GameStore {
     func joinTable(_ table: OnlineTable, deck: DeckChoice, password: String?) {
         guard phase == .lobby else { return }
         prepareSeat()
+        if leftTableID == table.id { leftTableID = nil }
         send(.joinTable(id: table.id, deck: deck, password: password))
     }
 
@@ -218,6 +226,8 @@ final class GameStore {
     }
 
     private func prepareSeat() {
+        leftTableID = waitingTable?.id ?? leftTableID
+        lastComputerGame = nil
         waitingTable = nil
         isTableOwner = false
         isStartingTable = false
@@ -232,6 +242,7 @@ final class GameStore {
         acceptsTable = false
         guard waitingTable != nil || isSeating else { return }
         send(.leaveTable)
+        leftTableID = waitingTable?.id ?? leftTableID
         waitingTable = nil
         isStartingTable = false
         isTableOwner = false
@@ -576,7 +587,7 @@ final class GameStore {
             ratedPlayers = players
             hasLoadedTables = true
         case let .tableWaiting(table, owner):
-            if isSeating || waitingTable != nil || acceptsTable {
+            if table.id != leftTableID, isSeating || waitingTable != nil || acceptsTable {
                 waitingTable = table
                 isTableOwner = owner
                 isSeating = false

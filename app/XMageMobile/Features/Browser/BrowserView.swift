@@ -32,6 +32,8 @@ struct BrowserView: View {
             .tint(.blue)
         }
         .modifier(BrowserAlerts())
+        .onChange(of: router.place == .chat, initial: true) { _, on in store.watchLobbyChat(on) }
+        .onDisappear { store.watchLobbyChat(false) }
         .onChange(of: size) { _, size in
             if size == .regular, router.place == nil { router.place = .allTables }
         }

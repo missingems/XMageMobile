@@ -287,7 +287,7 @@ struct GameScreen: View {
                     .transition(.move(edge: .trailing))
             }
             if case let .result(result) = store.matchSheet {
-                GameOverView(result: result, onRematch: store.isOnlineMatch ? nil : { store.rematch() }, onLeave: store.leaveGame)
+                GameOverView(result: result, onRematch: store.canRematch ? { store.rematch() } : nil, onLeave: store.leaveGame)
             }
         }
         .animation(.snappy(duration: 0.25), value: model.inspected?.id)

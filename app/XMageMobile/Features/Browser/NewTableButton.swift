@@ -6,6 +6,6 @@ struct NewTableButton: View {
 
     var body: some View {
         Button("New Table", systemImage: "plus") { router.sheet = .newTable }
-            .disabled(store.phase != .lobby || store.isSeating || store.waitingTable != nil)
+            .disabled(store.phase != .lobby || store.isReconnecting || store.isSeating || store.waitingTable != nil)
     }
 }

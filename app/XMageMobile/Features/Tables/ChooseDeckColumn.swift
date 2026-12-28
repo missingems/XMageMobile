@@ -29,7 +29,7 @@ struct ChooseDeckColumn: View {
             let verdict = DeckChecker.shared.verdict(deck.id, in: format)
             DeckRow(deck: deck, format: format, verdict: verdict)
                 .tag(deck.id)
-                .selectionDisabled(verdict == nil || verdict?.problem != nil)
+                .selectionDisabled(verdict?.problem != nil)
                 .task(id: "\(format)/\(deck)") { await DeckChecker.shared.check(deck.id, in: format) }
         }
     }

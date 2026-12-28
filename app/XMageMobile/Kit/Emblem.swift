@@ -34,8 +34,4 @@ nonisolated struct Emblem: Hashable, Identifiable, Sendable {
         var random = SeededRandom(name)
         return all[Int(random.next() % UInt64(all.count))]
     }
-
-    static func chosen(_ index: Int, for name: String) -> Emblem {
-        all.indices.contains(index) ? all[index] : named(name)
-    }
 }

@@ -26,7 +26,6 @@ nonisolated struct OnlineTable: Codable, Identifiable, Hashable, Sendable {
         return trimmed.isEmpty ? "\(owner)’s table" : trimmed
     }
 
-    var createdDate: Date? { createdAt > 0 ? Date(timeIntervalSince1970: createdAt / 1000) : nil }
 
     var bestOf: Int {
         guard let match = info.firstMatch(of: /Wins:\s*(\d+)/), let wins = Int(match.1), wins > 1 else { return 1 }

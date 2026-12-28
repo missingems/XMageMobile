@@ -56,4 +56,24 @@ struct FormatRulesTests {
         #expect(list.name == "Burn")
         #expect(list.count == 60)
     }
+
+    @Test func partnersSurviveSavingAndLoading() {
+        let text = "Commander\n1 Boss\n1 Partner\n\nDeck\n98 Island\n"
+        let saved = DeckParser.parse(DeckParser.parse(text, name: "").dck, name: "")
+        #expect(saved.commanders.map(\.name) == ["Boss", "Partner"])
+        #expect(saved.count == 100)
+    }
+
+    @Test func companionsAreLeftToTheServer() {
+        let rules = FormatRules.rules(for: "Variant Magic - Commander")
+        let saved = DeckParser.parse("99 Island\nSB: 1 Boss\nSB: 1 Helper", name: "")
+        let facts = Dictionary(uniqueKeysWithValues: ["Boss", "Helper", "Island"].map {
+            ($0, fact($0, type: $0 == "Island" ? "Basic Land — Island" : "Creature", ["commander": "legal"]))
+        })
+        #expect(rules.check(saved, facts: facts) == .unknown)
+    }
+
+    @Test func constructedSideboardsStaySideboards() {
+        #expect(DeckParser.parse("60 Island\nSB: 1 Shock", name: "").commanders.isEmpty)
+    }
 }
