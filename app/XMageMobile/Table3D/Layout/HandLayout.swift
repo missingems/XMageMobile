@@ -1,8 +1,6 @@
 import CoreGraphics
 
 nonisolated enum HandLayout {
-    static let raisedScale: CGFloat = 1.55
-
     static func slots(count: Int, metrics: ScreenMetrics, raised: Int? = nil) -> [HandSlot] {
         guard count > 0 else { return [] }
         let region = metrics.handRegion
@@ -17,15 +15,15 @@ nonisolated enum HandLayout {
         return (0..<count).map { index in
             let distance = CGFloat(index) - middle
             var x = centre + distance * step
-            let sag = middle > 0 ? pow(distance / middle, 2) * 13 * metrics.unit : 0
+            let sag = middle > 0 ? pow(distance / middle, 2) * (metrics.isHandTucked ? 6 : 13) * metrics.unit : 0
             let angle = tilt * Float(distance)
             if let raised, index != raised {
-                let push = max(0, width * raisedScale * 0.55 + width * 0.3 - abs(CGFloat(index - raised)) * step)
+                let push = max(0, metrics.raisedCardWidth * 0.55 + width * 0.3 - abs(CGFloat(index - raised)) * step)
                 x += index < raised ? -push : push
                 x = min(region.upperBound - width / 2 + 14, max(region.lowerBound + width / 2 - 14, x))
             }
             return HandSlot(center: CGPoint(x: x, y: top + height / 2 + sag - 4 * metrics.unit),
-                            width: index == raised ? width * raisedScale : width, angle: angle)
+                            width: index == raised ? metrics.raisedCardWidth : width, angle: angle)
         }
     }
 

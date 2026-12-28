@@ -13,6 +13,7 @@ final class TableInput {
         var new = Touch(start: point, target: target(at: point))
         if case let .hand(id) = new.target {
             new.wasRaised = model.raisedCardId == id
+            model.lowerHand(false)
             if !new.wasRaised {
                 model.raisedCardId = id
                 SoundBox.shared.play(.cardHover, volume: 0.6)
@@ -121,7 +122,9 @@ final class TableInput {
                     store.activate(card)
                 }
             } else if !current.moved {
+                model.raisedCardId = nil
                 tap(pieceId, state: state)
+                model.lowerHand(true)
             }
         case let .bay(playerId):
             guard !current.moved else { return }
@@ -132,7 +135,13 @@ final class TableInput {
             }
         case .felt:
             guard !current.moved else { return }
-            dismiss()
+            if model.isHandDown || model.inspected != nil {
+                dismiss()
+            } else {
+                model.raisedCardId = nil
+                model.lowerHand(true)
+            }
+            model.spreadLands(nil)
         }
     }
 
@@ -168,7 +177,13 @@ final class TableInput {
         guard let model, let store else { return }
         switch pieceId {
         case let .card(id):
-            guard let card = state.card(withId: id), canAct(card) else { return }
+            guard let card = state.card(withId: id) else { return }
+            if let placement = model.layout?.pieces[pieceId], placement.zone == .land, placement.stackCount != nil, let owner = placement.ownerId {
+                Haptics.light()
+                model.spreadLands(LandTile.key(card, ownerId: owner))
+                return
+            }
+            guard canAct(card) else { return }
             SoundBox.shared.play(.cardPick, volume: 0.7)
             Haptics.light()
             store.activate(card)
@@ -234,7 +249,7 @@ final class TableInput {
            TableHitTest.contains(point, placement: placement, camera: layout.camera, padding: 0) {
             return .hand(raised)
         }
-        if point.y > model.viewport.height - metrics.handPeek - 20 * metrics.unit,
+        if point.y > model.viewport.height - model.viewport.insetBottom - metrics.handPeek - 6 * metrics.unit,
            let index = HandLayout.index(atX: point.x, count: state.hand.count, metrics: metrics), state.hand.indices.contains(index) {
             return .hand(state.hand[index].id)
         }

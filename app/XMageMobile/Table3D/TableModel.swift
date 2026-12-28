@@ -8,6 +8,8 @@ final class TableModel {
     private(set) var floaters: [Floater] = []
     private(set) var turnCall: TurnCall?
     private(set) var focusedPlayerId: String?
+    private(set) var isHandDown = false
+    private(set) var openLands: String?
     var raisedCardId: String?
     var draggedCardId: String?
     var dragArrow: (from: CGPoint, to: CGPoint, valid: Bool)?
@@ -24,7 +26,28 @@ final class TableModel {
     @ObservationIgnored private var verifyTask: Task<Void, Never>?
     #endif
 
-    var metrics: ScreenMetrics { ScreenMetrics(viewport: viewport) }
+    var metrics: ScreenMetrics { ScreenMetrics(viewport: viewport, isHandTucked: isHandTucked) }
+
+    var isPaying: Bool { prompt?.kind == .mana || prompt?.kind == .xmana }
+
+    var isHandTucked: Bool {
+        guard let hand = state?.hand, !hand.contains(where: \.choosable) else { return false }
+        return isHandDown || isPaying
+    }
+
+    func lowerHand(_ down: Bool) {
+        guard isHandDown != down else { return }
+        isHandDown = down
+        SoundBox.shared.play(.cardHover, volume: 0.4)
+        relayout()
+    }
+
+    func spreadLands(_ key: String?) {
+        guard openLands != key else { return }
+        openLands = key
+        SoundBox.shared.play(key == nil ? .panelClose : .cardHover, volume: 0.5)
+        relayout()
+    }
 
     func resize(_ viewport: TableViewport) {
         guard viewport != self.viewport, viewport.size.width > 100, viewport.size.height > 100 else { return }
@@ -43,6 +66,7 @@ final class TableModel {
         }
         let previous = self.state.flatMap { $0.gameId == state.gameId ? $0 : nil }
         self.state = state
+        if previous?.turn != state.turn { openLands = nil }
         if let raisedCardId, !state.hand.contains(where: { $0.id == raisedCardId }) { self.raisedCardId = nil }
         if let inspected, state.card(withId: inspected.id) == nil { self.inspected = nil }
         if let focusedPlayerId, state.player(withId: focusedPlayerId) == nil { self.focusedPlayerId = nil }
@@ -75,6 +99,9 @@ final class TableModel {
         input.promptMode = mode
         input.targetIds = Set(prompt?.kind == .target ? prompt?.targetIds ?? [] : [])
         input.focusedPlayerId = focusedPlayerId
+        input.isHandTucked = isHandTucked
+        input.isPaying = isPaying
+        input.openLands = openLands
         input.raisedCardId = raisedCardId
         input.draggedCardId = draggedCardId
         input.dragPoint = dragPoint.map { SIMD2(Float($0.x), Float($0.y)) }

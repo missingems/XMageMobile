@@ -32,7 +32,7 @@ struct TableLayoutTests {
             let far = layout.camera.project([0, 0, TableLayout.farEdge])
             let near = layout.camera.project([0, 0, TableLayout.nearEdge])
             #expect(far.y >= ScreenMetrics(viewport: viewport).topBand - 2)
-            #expect(near.y <= viewport.height - ScreenMetrics(viewport: viewport).handPeek + 2)
+            #expect(near.y <= viewport.height - ScreenMetrics(viewport: viewport).tableBottom + 2)
             #expect(layout.camera.project([TableLayout.halfWidth, 0, TableLayout.nearEdge]).x <= viewport.width)
         }
     }
@@ -45,20 +45,51 @@ struct TableLayoutTests {
         #expect(abs((ground?.x ?? 0) - point.x) < 0.01 && abs((ground?.z ?? 0) - point.z) < 0.01)
     }
 
-    @Test func landsKeepTheirPlaceInTheWallWhenTapped() {
-        func lands(_ tapped: Set<String>) -> [Card] {
-            [("a", "Swamp"), ("b", "Island"), ("c", "Swamp"), ("d", "Island")].map { Fixtures.card($0.0, ["Land"], tapped: tapped.contains($0.0), name: $0.1) }
+    @Test func landsStackByNameAndSpreadWhenOpened() {
+        let lands = [("a", "Swamp"), ("b", "Island"), ("c", "Swamp"), ("d", "Swamp"), ("e", "Swamp")].map {
+            Fixtures.card($0.0, ["Land"], tapped: $0.0 == "e", name: $0.1)
         }
-        #expect(TileWall.order(lands([])).map(\.id) == ["a", "c", "b", "d"])
-        func layout(_ tapped: Set<String>) -> TableLayout {
-            TableLayout.make(LayoutInput(state: Fixtures.state([Fixtures.player("me", you: true, battlefield: lands(tapped))]), viewport: Fixtures.cover))
+        var input = LayoutInput(state: Fixtures.state([Fixtures.player("me", you: true, battlefield: lands)]), viewport: Fixtures.cover)
+        let closed = TableLayout.make(input)
+        #expect(closed.pieces[.card("d")]!.stackCount == 3)
+        #expect(closed.pieces[.card("a")]!.stackCount == nil && closed.pieces[.card("e")]!.stackCount == nil)
+        #expect(closed.pieces[.card("d")]!.position.x - closed.pieces[.card("a")]!.position.x < LandTile.width / 2)
+        input.openLands = LandTile.key(lands[0], ownerId: "me")
+        let open = TableLayout.make(input)
+        #expect(lands.allSatisfy { open.pieces[.card($0.id)]!.stackCount == nil })
+        #expect(open.pieces[.card("c")]!.position.x - open.pieces[.card("a")]!.position.x >= LandTile.width * 0.9)
+    }
+
+    @Test func payingSpreadsLandsThatCanPay() {
+        var lands = (0..<4).map { Fixtures.card("l\($0)", ["Land"], name: "Swamp") }
+        for index in lands.indices { lands[index].playable = true }
+        var input = LayoutInput(state: Fixtures.state([Fixtures.player("me", you: true, battlefield: lands)]), viewport: Fixtures.cover)
+        input.isPaying = true
+        let layout = TableLayout.make(input)
+        #expect(lands.allSatisfy { layout.pieces[.card($0.id)]!.stackCount == nil && !layout.pieces[.card($0.id)]!.hidden })
+    }
+
+    @Test(arguments: [1, 2, 3])
+    func battlefieldsNeverOverlap(opponents: Int) {
+        let players = (0...opponents).map { Fixtures.player("p\($0)", you: $0 == 0) }
+        let seats = Array(TableLayout.make(LayoutInput(state: Fixtures.state(players), viewport: Fixtures.cover)).seats.values)
+        for (index, seat) in seats.enumerated() {
+            let half = seat.rowWidth / 2 + 0.15
+            for across in 0...30 {
+                for along in 0...30 {
+                    let x = -half + 2 * half * Float(across) / 30
+                    let point = seat.point(x, seat.back + (seat.front - seat.back) * Float(along) / 30)
+                    #expect(!seats.enumerated().contains { $0.offset != index && $0.element.contains(point, margin: 0) })
+                }
+            }
         }
-        let ready = layout([])
-        let paid = layout(["c"])
-        for id in ["a", "b", "c", "d"] {
-            #expect(ready.pieces[.card(id)]!.position.x == paid.pieces[.card(id)]!.position.x)
-        }
-        #expect(paid.pieces[.card("c")]!.position.y < ready.pieces[.card("c")]!.position.y)
+    }
+
+    @Test func handShrinksWhenLowered() {
+        let open = ScreenMetrics(viewport: Fixtures.cover)
+        let tucked = ScreenMetrics(viewport: Fixtures.cover, isHandTucked: true)
+        #expect(tucked.handPeek < open.handPeek / 2)
+        #expect(HandLayout.slots(count: 7, metrics: tucked)[3].width < HandLayout.slots(count: 7, metrics: open)[3].width)
     }
 
     @Test(arguments: [2, 3], [3, 10, 24])

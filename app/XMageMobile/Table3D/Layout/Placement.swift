@@ -21,7 +21,7 @@ nonisolated struct Placement: Equatable, Sendable {
         let base: SIMD2<Float> = switch kind {
         case .handCard, .stackCard, .pileCard: [0.63, 0.88]
         case .token: [TableLayout.tokenWidth, TableLayout.tokenDepth]
-        case .tile: [TileWall.width, TileWall.depth]
+        case .tile: [LandTile.width, LandTile.depth]
         case .pedestal: [0.8, 0.8]
         case .rift: [0.6, 0.6]
         }

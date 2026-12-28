@@ -57,8 +57,9 @@ targets:
       path: XMageMobile/Resources/Info.plist
       properties:
         UIAppFonts:
-          - Rubik-Medium.ttf
-          - Rubik-Bold.ttf
+          - Volkhov-Bold.ttf
+          - TabletopSans-SemiBold.ttf
+          - TabletopSans-Bold.ttf
         CADisableMinimumFrameDurationOnPhone: true
         UIBackgroundModes:
           - audio

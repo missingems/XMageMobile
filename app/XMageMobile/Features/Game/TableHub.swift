@@ -33,10 +33,10 @@ struct TableHub: View {
     private var middle: some View {
         VStack(spacing: 0) {
             Text(step?.title ?? "Getting ready")
-                .font(.display(13 * unit))
+                .font(.display(14 * unit))
                 .foregroundStyle(state.isMyTurn ? Theme.accent : Theme.rose)
             Text("Turn \(state.turn)")
-                .font(.body(9.5 * unit))
+                .font(.body(11 * unit))
                 .foregroundStyle(Theme.paper.opacity(0.7))
         }
         .lineLimit(1)

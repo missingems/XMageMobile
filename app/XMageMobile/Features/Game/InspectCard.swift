@@ -17,7 +17,7 @@ struct InspectCard: View {
                 VStack(alignment: .leading, spacing: 8) {
                     HStack(alignment: .firstTextBaseline) {
                         Text(card.name)
-                            .font(.custom("Rubik-Bold", fixedSize: 19))
+                            .font(.display(19))
                         Spacer(minLength: 4)
                         ManaCostView(cost: card.manaCost, size: 16)
                     }

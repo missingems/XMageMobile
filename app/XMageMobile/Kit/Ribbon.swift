@@ -14,9 +14,9 @@ struct Ribbon: View {
             .padding(.horizontal, size * 1.3)
             .padding(.vertical, size * 0.45)
             .background {
-                Capsule()
+                CutCorner(size: size * 0.45)
                     .fill(color)
-                    .strokeBorder(Theme.edge, lineWidth: 1)
+                    .strokeBorder(Theme.line, lineWidth: 1)
                     .shadow(color: .black.opacity(0.3), radius: 4, y: 3)
             }
             .accessibilityAddTraits(.isHeader)

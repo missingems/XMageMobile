@@ -126,7 +126,7 @@ struct GameScreen: View {
         let lineWidth = fighting ? 150 * unit : viewport.width * 0.46
         let lineX = fighting ? metrics.leading + lineWidth / 2 : viewport.verticalFold.map { $0.minX / 2 } ?? viewport.width / 2
         let hintX = hub?.midX ?? lineX
-        let hintY = hub.map { viewport.verticalFold == nil ? viewport.height - metrics.handPeek - viewport.insetBottom - 25 * unit : $0.maxY + 20 * unit } ?? centre
+        let hintY = hub.map { $0.maxY + 16 * unit } ?? centre
         return ZStack(alignment: .topLeading) {
             Color.clear.allowsHitTesting(false)
             ForEach(TableArrows.make(model: model, state: state), id: \.self) { arrow in
@@ -196,7 +196,7 @@ struct GameScreen: View {
             if let me = state.me, !me.manaPool.isEmpty {
                 ManaPoolChips(pool: me.manaPool, canPay: store.prompt?.kind == .mana || store.prompt?.kind == .xmana, onPay: store.payMana)
                     .fixedSize()
-                    .position(x: viewport.width / 2, y: viewport.height - metrics.handPeek - 26 * unit)
+                    .position(x: hintX, y: hintY + 28 * unit)
             }
             ActionDock(actions: actions, width: metrics.dockWidth, unit: unit, canUndo: store.prompt?.kind == .mana, perform: perform)
                 .frame(width: metrics.dockRect.width, height: metrics.dockRect.height, alignment: .bottomTrailing)

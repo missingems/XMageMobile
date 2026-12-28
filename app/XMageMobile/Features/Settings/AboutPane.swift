@@ -3,7 +3,8 @@ import SwiftUI
 struct AboutPane: View {
     private let credits = [
         ("XMage", "The rules engine behind every game. MIT licence, © the XMage contributors."),
-        ("Rubik", "Typeface by the Rubik Project Authors. SIL Open Font License."),
+        ("Volkhov", "Typeface by Cyreal. SIL Open Font License."),
+        ("Tabletop Sans", "Based on an open typeface by Adobe. SIL Open Font License."),
         ("Scryfall", "Card images and card data come from Scryfall while you play."),
         ("Fan project", "Unofficial fan project, not affiliated with or endorsed by Wizards of the Coast. Magic: The Gathering and card art belong to their owners.")
     ]

@@ -2,6 +2,7 @@ import CoreGraphics
 
 nonisolated struct ScreenMetrics: Equatable, Sendable {
     let viewport: TableViewport
+    var isHandTucked = false
 
     var unit: CGFloat { viewport.unit }
     var topBand: CGFloat { 42 * unit + viewport.insetTop }
@@ -9,8 +10,11 @@ nonisolated struct ScreenMetrics: Equatable, Sendable {
     var hubSize: CGSize { CGSize(width: 206 * hubUnit, height: 92 * hubUnit) }
     var hubWing: CGFloat { 60 * hubUnit }
     var hubUnit: CGFloat { viewport.verticalFold == nil ? unit : unit * 0.6 }
-    var handPeek: CGFloat { 86 * unit }
-    var handCardWidth: CGFloat { 90 * unit }
+    var tableBottom: CGFloat { 40 * unit }
+    var handPeek: CGFloat { (isHandTucked ? 34 : 86) * unit }
+    var handCardWidth: CGFloat { (isHandTucked ? 58 : 90) * unit }
+    var raisedCardWidth: CGFloat { 140 * unit }
+    var draggedCardWidth: CGFloat { 95 * unit }
     var handCardHeight: CGFloat { handCardWidth / 0.716 }
     var portraitSize: CGFloat { 66 * unit }
     var dockWidth: CGFloat { 138 * unit }

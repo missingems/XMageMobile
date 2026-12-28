@@ -49,12 +49,12 @@ nonisolated struct SeatFrame: Equatable, Sendable {
         }
     }
 
-    static let duelMine = SeatFrame(origin: [0, 0, 1.42], facing: -1)
+    static let duelMine = SeatFrame(origin: [0, 0, 1.72], facing: -1)
     static let duelTheirs = SeatFrame(origin: [0, 0, -1.42], facing: 1)
 
     static func arrange(_ count: Int) -> [SeatFrame] {
         guard count > 2 else { return Array([duelMine, duelTheirs].prefix(max(1, count))) }
-        let mine = SeatFrame(origin: [0, 0, 1.47], scale: 0.92, facing: -1, rowWidth: 6.2, sideX: 3.72)
+        let mine = SeatFrame(origin: [0, 0, 1.86], scale: 0.94, facing: -1, rowWidth: 6.2, sideX: 3.72)
         let roomy = count == 3
         let scale: Float = roomy ? 0.78 : 0.72
         let sides = [Float(-1), 1].map { side in

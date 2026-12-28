@@ -54,7 +54,7 @@ struct HubSeat: View {
         let layout = isWing ? AnyLayout(VStackLayout(spacing: 1 * unit)) : AnyLayout(HStackLayout(spacing: 5 * unit))
         return layout {
             Text(name)
-                .font(.body(10.5 * unit))
+                .font(.body(12 * unit))
                 .foregroundStyle(Theme.paper)
             life
             if !player.isYou {
@@ -73,7 +73,7 @@ struct HubSeat: View {
     }
 
     private var plate: some View {
-        RoundedRectangle(cornerRadius: 13 * unit)
+        CutCorner(size: 8 * unit)
             .fill(player.isActive ? Theme.slate : .clear)
             .strokeBorder(player.choosable ? Theme.azure : .clear, lineWidth: 3)
             .padding(3 * unit)
@@ -82,7 +82,7 @@ struct HubSeat: View {
     private func chip(_ stat: PlayerStat) -> some View {
         HStack(spacing: 2 * unit) {
             Image(systemName: stat.symbol).font(.system(size: 7.5 * unit, weight: .bold))
-            Text(stat.text).font(.body(9.5 * unit)).monospacedDigit()
+            Text(stat.text).font(.body(11 * unit)).monospacedDigit()
         }
         .foregroundStyle(stat.fill == Theme.rose ? Theme.rose : Theme.paper.opacity(0.8))
     }

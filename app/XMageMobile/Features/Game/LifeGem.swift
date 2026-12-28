@@ -16,7 +16,7 @@ struct LifeGem: View {
             .padding(.horizontal, size * 0.3)
             .frame(minWidth: size * 1.5, minHeight: size * 1.25)
             .background {
-                Capsule()
+                CutCorner(size: size * 0.35)
                     .fill(life <= 5 ? Theme.rose : Theme.ink)
                     .strokeBorder(Theme.lineDark, lineWidth: 1.5)
             }

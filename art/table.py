@@ -21,7 +21,7 @@ def widen(n, offset):
     return 0.12 + (offset - 0.12) * (1.08 + 0.34 * far)
 
 
-def tall(profile, factor=1.18):
+def tall(profile, factor=0.8):
     return [(o, h * factor if h > 0.03 else h) for o, h in profile]
 
 
@@ -58,12 +58,11 @@ def along(path, spacing, offset):
 
 
 def build():
-    walnut = materials.wood("walnut", tint=(0.95, 0.92, 0.9), along=0.2, across=0.85, wear=0.45)
-    walnut_dark = materials.wood("walnut_dark", tint=(0.55, 0.5, 0.5), offset=(0.3, 0.37))
-    walnut_light = materials.wood("walnut_light", tint=(1.25, 1.18, 1.1), along=0.3, across=0.8, offset=(0.1, 0.63), wear=0.7)
-    brass = materials.metal("brass")
-    brass_plate = materials.metal("brass_plate", base="#AC8038", rough=0.36, hammer=0.2, scale=13, patina=0.6)
-    bead_brass = materials.metal("bead_brass", base="#C89C4E", rough=0.24, hammer=0.0, patina=0.5)
+    walnut = materials.wood("walnut", tint=(0.62, 0.56, 0.54), along=0.2, across=0.85, wear=0.35)
+    walnut_dark = materials.wood("walnut_dark", tint=(0.4, 0.36, 0.36), offset=(0.3, 0.37))
+    brass = materials.metal("brass", base="#7A5E38", rough=0.42, patina=0.7)
+    brass_plate = materials.metal("brass_plate", base="#4A4038", rough=0.5, hammer=0.3, scale=13, patina=0.5)
+    bead_brass = materials.metal("bead_brass", base="#8A6C42", rough=0.35, hammer=0.0, patina=0.6)
 
     path = geo.rounded_rect(HALF_W, HALF_D, RADIUS, corner=16, step=0.45)
     parts = [geo.fan("surface", path, surface_material(), weight=1.25, size=(HALF_W * 2, HALF_D * 2))]
@@ -75,16 +74,6 @@ def build():
     parts.append(geo.loft("rim", path, rim, walnut, weight=1.1, scale=widen, chunk=3.0))
     parts.append(geo.loft("band", path, [(0.87, 0.035), (0.905, 0.02), (0.915, -0.05), (0.905, -0.12), (0.87, -0.135)], brass, weight=0.8, scale=widen, chunk=3.2))
     parts.append(geo.loft("apron", path, [(0.87, -0.13), (0.86, -0.3), (0.9, -0.34), (0.93, -0.42), (0.9, -0.5), (0.82, -0.54), (0.78, -0.75), (0.6, -0.8)], walnut_dark, weight=0.45, scale=widen, chunk=4.0))
-
-    for x, y, angle in along(path, 0.155, 0.42):
-        a, b = math.cos(angle), math.sin(angle)
-        profile = [(0.0, 0.062), (0.038, 0.05), (0.058, 0.02), (0.06, -0.015)]
-        bead = geo.lathe("carve", (0, 0), profile, walnut, segments=8, weight=1.0)
-        for v in bead.data.vertices:
-            u, w = v.co.x * 1.22, v.co.y * 0.95
-            v.co.x, v.co.y = x + u * a - w * b, y + u * b + w * a
-            v.co.z += 0.3
-        parts.append(bead)
 
     for sx, sy in ((1, 1), (-1, 1), (-1, -1), (1, -1)):
         corner = (sx * (HALF_W - RADIUS), sy * (HALF_D - RADIUS))
@@ -126,37 +115,6 @@ def build():
                 at = (end[0][0] + end[1][0] * k + t[0] * 0.17 * sign, end[0][1] + end[1][1] * k + t[1] * 0.17 * sign)
                 rivet(parts, at, h - 0.004, 0.047, bead_brass)
 
-        diag = (sx * math.cos(math.radians(45)), sy * math.sin(math.radians(45)))
-        reach = RADIUS + widen(diag, 0.55)
-        centre = (corner[0] + diag[0] * reach, corner[1] + diag[1] * reach)
-        parts.append(geo.lathe("boss_ring", centre, [(0.50, 0.555), (0.515, 0.60), (0.55, 0.625), (0.59, 0.605), (0.61, 0.55), (0.61, 0.43), (0.645, 0.405), (0.65, 0.24), (0.6, 0.15)], brass, segments=40, weight=1.1))
-        parts.append(geo.lathe("boss_wood", centre, [(0.0, 0.585), (0.22, 0.585), (0.24, 0.57), (0.27, 0.585), (0.46, 0.58), (0.505, 0.555)], walnut_light, segments=40, weight=1.1))
-        for i in range(8):
-            a = math.pi / 8 + i * math.pi / 4
-            rivet(parts, (centre[0] + math.cos(a) * 0.555, centre[1] + math.sin(a) * 0.555), 0.615, 0.03, bead_brass)
-        parts.append(geo.star("boss_star", centre, 0.2, brass, points=4, inner=0.25, height=0.035, z=0.583, turn=math.radians(45), weight=1.2))
-
-    for x, y, _ in along(path, 1.18, 0.71):
-        near_corner = abs(x) > HALF_W - 0.95 and abs(y) > HALF_D - 0.95
-        near_crest = y > 0 and abs(x) < 1.15
-        if not near_corner and not near_crest:
-            rivet(parts, (x, y), 0.43, 0.056, bead_brass)
-
-    crest = (0.0, HALF_D + widen((0, 1), 0.55))
-    plate = geo.lathe("crest", (0, 0), [(0.0, 0.53), (0.30, 0.53), (0.32, 0.51), (0.35, 0.535), (0.40, 0.56), (0.455, 0.54), (0.48, 0.485), (0.485, 0.34)], brass_plate, segments=40, weight=1.2)
-    for v in plate.data.vertices:
-        v.co.x, v.co.y = v.co.x * 1.35, v.co.y * 0.9 + crest[1]
-    parts.append(plate)
-    parts.append(geo.star("crest_star", crest, 0.36, bead_brass, points=8, inner=0.34, height=0.09, z=0.532, weight=1.6))
-    parts.append(geo.lathe("crest_gem", crest, [(0.0, 0.66), (0.05, 0.645), (0.075, 0.61), (0.08, 0.575)], materials.plain("garnet", "#7A1A24", rough=0.08, coat=1.0), segments=16, weight=1.5))
-    for side in (-1, 1):
-        for k, (length, width, at) in enumerate(((0.44, 0.15, 0.92), (0.30, 0.11, 1.34), (0.17, 0.08, 1.63))):
-            leaf = geo.lathe("wing", (0, 0), [(0.0, 0.535), (0.3, 0.525), (0.62, 0.50), (0.9, 0.465), (1.0, 0.43)], brass, segments=16, weight=0.5)
-            for v in leaf.data.vertices:
-                taper = 1.0 - 0.55 * max(0.0, v.co.x * side)
-                v.co.x, v.co.y = side * at + v.co.x * length * 0.55, crest[1] + v.co.y * width * taper
-            parts.append(leaf)
-            rivet(parts, (side * at - side * length * 0.12, crest[1]), 0.53 - k * 0.006, width * 0.3, bead_brass)
     return geo.join(parts, "Body")
 
 

@@ -35,7 +35,7 @@ struct PhaseStrip: View {
                 }
             }
             Text(current.map { "\(state.isMyTurn ? "You" : "Them") · \($0.title) · \(state.turn)" } ?? "Getting ready")
-                .font(.display(10.5 * unit))
+                .font(.body(12 * unit, weight: .bold))
                 .foregroundStyle(Theme.paper)
                 .contentTransition(.identity)
                 .transaction { $0.animation = nil }

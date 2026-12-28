@@ -6,8 +6,8 @@ nonisolated struct TableLayout: Equatable, Sendable {
     static let tokenDepth: Float = 0.87
     static let cardHeight: Float = 0.045
     static let farEdge: Float = -3.05
-    static let nearEdge: Float = 2.66
-    static let crowdedNearEdge: Float = 3.0
+    static let nearEdge: Float = 3.0
+    static let crowdedNearEdge: Float = 3.08
     static let halfWidth: Float = 4.55
 
     var camera: TableCamera
@@ -19,7 +19,7 @@ nonisolated struct TableLayout: Equatable, Sendable {
 
     static func camera(viewport: TableViewport, isCrowded: Bool) -> TableCamera {
         let metrics = ScreenMetrics(viewport: viewport)
-        let nearY = viewport.height - metrics.handPeek - viewport.insetBottom
+        let nearY = viewport.height - metrics.tableBottom - viewport.insetBottom
         var camera = TableCamera.fit(far: farEdge, near: isCrowded ? crowdedNearEdge : nearEdge, halfWidth: halfWidth, farY: isCrowded ? metrics.crowdedTopBand : metrics.topBand, nearY: nearY, size: viewport.size)
         if let fold = viewport.horizontalFold {
             camera.aim(z: isCrowded ? 0.35 : 0, atY: fold.midY)
@@ -103,16 +103,33 @@ nonisolated struct TableLayout: Equatable, Sendable {
                                                height: Float(index) * 0.006, scale: 0.82 * otherRow.scale, input: input)
         }
 
-        let lands = TileWall.order(player.lands)
-        let wall = RowLayout.fit(count: lands.count, itemWidth: TileWall.width, width: seat.rowWidth, spacing: 0.05, minimumVisible: 0.5)
-        for (index, card) in lands.enumerated() {
-            var placement = permanent(card, kind: .tile, zone: .land, owner: player, seat: seat,
-                                      x: wall.offsets[index], forward: seat.landRow, height: Float(index) * 0.004, scale: wall.scale, input: input)
-            if !card.isTapped {
-                placement.position.y += sin(abs(seat.landLean)) * TileWall.depth / 2 * placement.scale
-                placement.orientation = placement.orientation * simd_quatf(angle: seat.landLean, axis: [1, 0, 0])
+        addLands(of: player, seat: seat, input: input)
+    }
+
+    private mutating func addLands(of player: Player, seat: SeatFrame, input: LayoutInput) {
+        let hosts = Set(input.state.players.flatMap(\.battlefield).compactMap(\.attachedTo))
+        let piles = LandTile.piles(player.lands, openName: input.openLands.flatMap { open in
+            player.lands.first { LandTile.key($0, ownerId: player.id) == open }?.name
+        }) { card in
+            card.choosable || card.selected || input.targetIds.contains(card.id) || (input.isPaying && card.playable)
+                || hosts.contains(card.id) || card.counters.contains { $0.count > 0 }
+        }
+        let fit = LandTile.fit(piles, width: seat.rowWidth)
+        for (pile, start) in zip(piles, fit.starts) {
+            for (index, card) in pile.enumerated() {
+                let depth = pile.count - 1 - index
+                let step = Float(max(0, LandTile.shownInPile - 1 - depth) - max(0, LandTile.shownInPile - pile.count))
+                var placement = permanent(card, kind: .tile, zone: .land, owner: player, seat: seat, x: start, forward: seat.landRow,
+                                          height: 0, scale: fit.scale, input: input)
+                if !card.isTapped {
+                    placement.position.y += sin(abs(seat.landLean)) * LandTile.depth / 2 * placement.scale
+                    placement.orientation = placement.orientation * simd_quatf(angle: seat.landLean, axis: [1, 0, 0])
+                }
+                placement.position += placement.orientation.act([LandTile.pileStep, LandTile.thickness + 0.004, 0] * step * placement.scale)
+                placement.hidden = depth >= LandTile.shownInPile
+                if pile.count > 1, depth == 0 { placement.stackCount = pile.count }
+                pieces[.card(card.id)] = placement
             }
-            pieces[.card(card.id)] = placement
         }
     }
 
@@ -238,7 +255,7 @@ nonisolated struct TableLayout: Equatable, Sendable {
     private mutating func addHand(_ input: LayoutInput) {
         let hand = input.state.hand
         guard !hand.isEmpty else { return }
-        let metrics = ScreenMetrics(viewport: input.viewport)
+        let metrics = ScreenMetrics(viewport: input.viewport, isHandTucked: input.isHandTucked)
         let slots = HandLayout.slots(count: hand.count, metrics: metrics, raised: hand.firstIndex { $0.id == input.raisedCardId })
         let base = camera.distance * 0.4
         for (index, card) in hand.enumerated() {
@@ -247,15 +264,15 @@ nonisolated struct TableLayout: Equatable, Sendable {
             var center = slot.center
             var angle = slot.angle
             var depth = base - Float(index) * 0.006
-            if card.playable || card.choosable { center.y -= 12 * metrics.unit }
+            if card.playable || card.choosable { center.y -= (metrics.isHandTucked ? 6 : 12) * metrics.unit }
             if card.id == input.raisedCardId {
-                center.y = input.viewport.height - metrics.handCardHeight * HandLayout.raisedScale / 2 - metrics.bottom
+                center.y = input.viewport.height - metrics.raisedCardWidth / 0.716 / 2 - metrics.bottom
                 depth = base * 0.9
                 angle = 0
             }
             if card.id == input.draggedCardId, let drag = input.dragPoint {
                 center = CGPoint(x: CGFloat(drag.x), y: CGFloat(drag.y))
-                width = metrics.handCardWidth * 1.05
+                width = metrics.draggedCardWidth
                 depth = base * 0.88
                 angle = 0
             }

@@ -10,6 +10,7 @@
 		00EE1589192ABAE1978F752D /* ConnectionPhase.swift in Sources */ = {isa = PBXBuildFile; fileRef = B32157DC6F5EA7D311D31784 /* ConnectionPhase.swift */; };
 		01380D5AD1C955BA34696CE8 /* CardZoom.swift in Sources */ = {isa = PBXBuildFile; fileRef = 03B0E0C815FE0469620A9DAF /* CardZoom.swift */; };
 		01D11DF392E8C9DB2A86B433 /* sfx-attack-swing-1.caf in Resources */ = {isa = PBXBuildFile; fileRef = 724C9868B710019BF11A8E8B /* sfx-attack-swing-1.caf */; };
+		01D743AF040B7124BB33B450 /* wood.jpg in Resources */ = {isa = PBXBuildFile; fileRef = 275EEC9BCF44E444387C8CB2 /* wood.jpg */; };
 		01EF69F451C220F79F304DA7 /* GamePanel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1AFC964A7D348E80F3B8FB77 /* GamePanel.swift */; };
 		03BD9838F7212DF7A9F8EA37 /* TableHub.swift in Sources */ = {isa = PBXBuildFile; fileRef = 914B9042883EC17A0C1D2F93 /* TableHub.swift */; };
 		042B59D05D6B14503B60C43E /* TableViewport.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2DC860C51172A2746806711C /* TableViewport.swift */; };
@@ -91,13 +92,14 @@
 		37EDD6BE2768E39BCA0B43F3 /* AmountBoard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 40ECAE78BC6F57753F20952C /* AmountBoard.swift */; };
 		392B5131AC7FF7E9592D222A /* TurnCall.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5F6046E6693B777B1BF51EE7 /* TurnCall.swift */; };
 		3967783B805904EDA88EC529 /* sfx-life-gain.caf in Resources */ = {isa = PBXBuildFile; fileRef = CAFC48B81F031FA19D1597A3 /* sfx-life-gain.caf */; };
+		39C34302D988626A7567ED73 /* LandTile.swift in Sources */ = {isa = PBXBuildFile; fileRef = 04B12725D298D835A5BF56E5 /* LandTile.swift */; };
 		3A1E1D60F9562F17E055A234 /* GameStore+Chat.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB8D8A92D6F88EA815057C83 /* GameStore+Chat.swift */; };
 		3A25BA7162A48C3BF3415C2C /* TableArrow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4D87530D9853AEDFE9FC109D /* TableArrow.swift */; };
 		3AB816A81AA05DC53E6E9267 /* TargetBoard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 91A8EA9E696A10D7A7224969 /* TargetBoard.swift */; };
 		3B1B5108B5A3D087B1F1CA27 /* MultiAmountBoard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 444B60C3A389E0FAC4A53310 /* MultiAmountBoard.swift */; };
 		3BDAF0D8F7A40B620C864276 /* DeckLine+Card.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B579A5D054609B39B0D84F4 /* DeckLine+Card.swift */; };
 		3C7459756A961B5062863537 /* SampleGame.swift in Sources */ = {isa = PBXBuildFile; fileRef = 752D453E2A53626FDE0AD52D /* SampleGame.swift */; };
-		3E35DA5622BC85E999E26D86 /* Rubik-Medium.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 185922C9E8B56D5F5EDB1EC6 /* Rubik-Medium.ttf */; };
+		3F43D939789A32859392663C /* Volkhov-OFL.txt in Resources */ = {isa = PBXBuildFile; fileRef = A19032DC292A3F8C486DB887 /* Volkhov-OFL.txt */; };
 		3F73822665A7BEFE7BFDA0E4 /* DeckProfileLoader.swift in Sources */ = {isa = PBXBuildFile; fileRef = 15CC78E716FC31AF1DA8A9E2 /* DeckProfileLoader.swift */; };
 		3FCFA6157796C37F00A63DA0 /* TableDirector.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A401F037D85253E017CCF83 /* TableDirector.swift */; };
 		3FCFBD724D9A1EFA8EC9D08B /* sfx-card-draw-2.caf in Resources */ = {isa = PBXBuildFile; fileRef = AC4161640D69101130472F9A /* sfx-card-draw-2.caf */; };
@@ -135,11 +137,11 @@
 		556413F6FF416508E511FC5E /* SoundPane.swift in Sources */ = {isa = PBXBuildFile; fileRef = 892ED29A2755AFBD8EC54099 /* SoundPane.swift */; };
 		55A06844D3044654C772FAE9 /* Particle.swift in Sources */ = {isa = PBXBuildFile; fileRef = BF202D2097AFB1C4A341BEC8 /* Particle.swift */; };
 		55EA4AA749E4F267E9231816 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 879EBB04312FB15840878834 /* Assets.xcassets */; };
+		56C2D355C1805CB8097EDB3F /* TabletopSans-SemiBold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = EC80CD16C58959A4365B9050 /* TabletopSans-SemiBold.ttf */; };
 		581E8337D474894FE00CCB18 /* DeckChoice.swift in Sources */ = {isa = PBXBuildFile; fileRef = 56AF62197AFF71F542E3BD38 /* DeckChoice.swift */; };
 		58AD94694B5D10283E1DC2F7 /* TableCanvasView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B23A1ABA92BF0E1AC950A100 /* TableCanvasView.swift */; };
 		5934D818C27541C8EE0CFA72 /* RandomDeckTile.swift in Sources */ = {isa = PBXBuildFile; fileRef = 102C95DE031EA7E44966C722 /* RandomDeckTile.swift */; };
 		598755961EBAB9959A3BE0B5 /* GameButtonStyle.swift in Sources */ = {isa = PBXBuildFile; fileRef = D9A68592E83E9F9A5424A436 /* GameButtonStyle.swift */; };
-		59A158EB5B4265C0AE9C588E /* TileWall.swift in Sources */ = {isa = PBXBuildFile; fileRef = 298937095EF354D71E09A6CD /* TileWall.swift */; };
 		59C4379DEC1E3FDD0A0352B7 /* sfx-spell-green.caf in Resources */ = {isa = PBXBuildFile; fileRef = 4AE03B3DE79FA294F3FD50BC /* sfx-spell-green.caf */; };
 		5A9D78EE3C2132B6906E9E73 /* PieceView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 591CD16C9B017118A515EF39 /* PieceView.swift */; };
 		5AC3ED61582354D604E1BEEA /* TitledPanel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00E3E85138898B1B426D90E2 /* TitledPanel.swift */; };
@@ -153,12 +155,12 @@
 		6027FEC13CF2583FB41F7145 /* HandLayout.swift in Sources */ = {isa = PBXBuildFile; fileRef = D0B0EE8960445925B046B47E /* HandLayout.swift */; };
 		60D6F4130CDF95F1958C8DF1 /* ChatMessage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 361339F938180FF6A52F6B8D /* ChatMessage.swift */; };
 		60E527AA12CF73B13E0A68B4 /* sfx-your-turn-notify.caf in Resources */ = {isa = PBXBuildFile; fileRef = 29848710DC89C95005703C8B /* sfx-your-turn-notify.caf */; };
-		619A151C05BEF7186CB603B3 /* Rubik-OFL.txt in Resources */ = {isa = PBXBuildFile; fileRef = DFAD62B31B5D42C7257C1F51 /* Rubik-OFL.txt */; };
 		63E495D158807CB5F0510505 /* AmountRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = C4AD683DFE9D2DEEDA8CF81A /* AmountRow.swift */; };
 		6404786EAC6EB8CE53218C8C /* TableBuffers.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6CB286273386192881DB4B1F /* TableBuffers.swift */; };
 		64888FFDB417C5DA228D411D /* sfx-hit-2.caf in Resources */ = {isa = PBXBuildFile; fileRef = CA3E4763E7944FAA515237AA /* sfx-hit-2.caf */; };
 		650AEE3E9F900ED701BBF3DE /* RenameDeckPanel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6C4DF1B981D407E013845CDD /* RenameDeckPanel.swift */; };
 		650B31B3542A71332E7E8A42 /* SeededRandom.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3798688AD6C6BCDB96050FDA /* SeededRandom.swift */; };
+		65400434BD46D0E7381AB4CC /* CutCorner.swift in Sources */ = {isa = PBXBuildFile; fileRef = E0B6B35737D46E3203D14C37 /* CutCorner.swift */; };
 		666A94D053F7D43A5941FF1B /* TableRenderer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7AD69DEECBD91CB03C0FB866 /* TableRenderer.swift */; };
 		67B44B06A87607B612644154 /* CardArt.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2DA2EB5565C45AEDB47F2FDD /* CardArt.swift */; };
 		6828C777B7607ADADDB70BA0 /* EmblemArt.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA9DBCDA8ADFF8F0168A2EB5 /* EmblemArt.swift */; };
@@ -172,6 +174,7 @@
 		6F901D64B83E46A16EC99C57 /* BridgeTransport.swift in Sources */ = {isa = PBXBuildFile; fileRef = 764D8F6C1CAFA0CCA67592C3 /* BridgeTransport.swift */; };
 		710BB327AA29239615DE1AB1 /* PanelSurface.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9566F6A7E2992F9CAB2EB1B0 /* PanelSurface.swift */; };
 		714AEE20B11E91A2FBD800C3 /* CommanderDamage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6C21AA87C7610D5B8C533365 /* CommanderDamage.swift */; };
+		71A39509EA0C3480B800B342 /* table.usdz in Resources */ = {isa = PBXBuildFile; fileRef = CFAE1CBF6BA014BF470BE06E /* table.usdz */; };
 		71D61564786822F5DBCC54EC /* GameType.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8DDB5E27360D9518A3BB4961 /* GameType.swift */; };
 		7277FB2781585A935ECE01FD /* MatchStats.swift in Sources */ = {isa = PBXBuildFile; fileRef = B8EDE8E27788BA8E267677D9 /* MatchStats.swift */; };
 		7293B4D232E925E56F653495 /* WelcomePanel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 768C993B446B4670A7D55583 /* WelcomePanel.swift */; };
@@ -251,6 +254,7 @@
 		A2063703818129E8F3C80825 /* RibbonShape.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4BB3B9056405B8B1752E61B0 /* RibbonShape.swift */; };
 		A22F1C1310ABE73E1353AE43 /* WaitingRoom.swift in Sources */ = {isa = PBXBuildFile; fileRef = D7838F5F5ABCF62C96FB6173 /* WaitingRoom.swift */; };
 		A25610EF1B3CAF77F2418F9C /* TableBuffer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 221A636907CC3E09965A35BA /* TableBuffer.swift */; };
+		A3803F1910DFB37C1041155E /* TabletopSans-OFL.txt in Resources */ = {isa = PBXBuildFile; fileRef = 5A33DA780391A8426D0B3D7B /* TabletopSans-OFL.txt */; };
 		A3C3CF7BE2703AAA9C78E613 /* sfx-creature-die.caf in Resources */ = {isa = PBXBuildFile; fileRef = 1BC3F1A7DBCCC1C8EAC85645 /* sfx-creature-die.caf */; };
 		A42A93979B1014B9B9EDE835 /* DockActions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 51972062BE9C460663407719 /* DockActions.swift */; };
 		A505CD6A3279994383C6501F /* TableModal.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0928D131610AD821C69E6C54 /* TableModal.swift */; };
@@ -265,6 +269,7 @@
 		AA7F8AB2EE4C346D7DBF5AB4 /* Floater.swift in Sources */ = {isa = PBXBuildFile; fileRef = F41A74CC22D83F925855992D /* Floater.swift */; };
 		AB4D32FABA01302E02FE6C70 /* ChatButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = A98C472214EBA7181E6902FE /* ChatButton.swift */; };
 		AB6F0B749123C4D22D25406B /* FallingBits.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3D7D7058121565E4F0317913 /* FallingBits.swift */; };
+		AC28A8B7B69F0E2C5DD09CC2 /* Volkhov-Bold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 6C92804C5A3ED5DB72048CF1 /* Volkhov-Bold.ttf */; };
 		ACEAF8A0F80AF69DE2B5C9B3 /* SoundBox.swift in Sources */ = {isa = PBXBuildFile; fileRef = 24F3C44EDCFDF014391AC3FF /* SoundBox.swift */; };
 		AE0034BADA817B1081EC9164 /* ManaColor.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B6FFFC272CAE711A5FF6EF /* ManaColor.swift */; };
 		AEB7520D236DBD9B9DE90CD0 /* Font+Tabletop.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1999920482FE0A7D0F61DBE6 /* Font+Tabletop.swift */; };
@@ -281,6 +286,7 @@
 		B7E7DE42EAA835D0E7455E0D /* sfx-creature-land-big.caf in Resources */ = {isa = PBXBuildFile; fileRef = CBDF18056C86B1A7B8867F28 /* sfx-creature-land-big.caf */; };
 		B946E56FD2B334B9D7F181B4 /* TableFurniture.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3AEF4ECA6418352EB241C1FB /* TableFurniture.swift */; };
 		B994CB39C5F43399CFB7B78A /* CardBadges.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6A590412EEC31D6C39493F18 /* CardBadges.swift */; };
+		BB2E92E7A88FB8AC18FE07A7 /* TabletopSans-Bold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 28A474AD8C70A8F15A279E84 /* TabletopSans-Bold.ttf */; };
 		BBD1DA8DDD5B8141C0C57166 /* Toast.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0959E49785CF62497AB0984 /* Toast.swift */; };
 		BD4BBD5C93BE7B800E191FA8 /* DebugScreens.swift in Sources */ = {isa = PBXBuildFile; fileRef = 45314139AF13AD097E37BABD /* DebugScreens.swift */; };
 		BD4C07FFEC1DC3208CCE2AA1 /* TalkBubble.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1CB7320E39DC2D958E64D439 /* TalkBubble.swift */; };
@@ -334,7 +340,6 @@
 		DDB64F3E0890FF6F1E3C2FCF /* sfx-tap-2.caf in Resources */ = {isa = PBXBuildFile; fileRef = A1FA4EFED73BDCF5319AA7C8 /* sfx-tap-2.caf */; };
 		DE47727FD16809BC30A1AF65 /* ComputerGameSetup.swift in Sources */ = {isa = PBXBuildFile; fileRef = C25F22801693251959624ABF /* ComputerGameSetup.swift */; };
 		DEDCB483A59AC3D3943FECCC /* DeckLine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1CE6B3D9AF319BF6996E3577 /* DeckLine.swift */; };
-		DEF98A6276AE1F4590F9D711 /* Rubik-Bold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = A4DBD958339D4C7E0F7137CB /* Rubik-Bold.ttf */; };
 		DF93CE9D13FF2810FACBC992 /* CombatGroup.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A0FC47264DA5343332336E2 /* CombatGroup.swift */; };
 		E0A462320A0830EA34C1573B /* TableEvent.swift in Sources */ = {isa = PBXBuildFile; fileRef = A5FDADB5E9F8B593B36711FD /* TableEvent.swift */; };
 		E1D6E3DE30E84E951BEF2641 /* LayoutInput.swift in Sources */ = {isa = PBXBuildFile; fileRef = F54E2D3A793204386755D6B1 /* LayoutInput.swift */; };
@@ -405,6 +410,7 @@
 		019C511833FCEEF59032219B /* EngineManifest.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EngineManifest.swift; sourceTree = "<group>"; };
 		0281A1D05310C027A5282CE5 /* Unlit.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Unlit.swift; sourceTree = "<group>"; };
 		03B0E0C815FE0469620A9DAF /* CardZoom.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CardZoom.swift; sourceTree = "<group>"; };
+		04B12725D298D835A5BF56E5 /* LandTile.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LandTile.swift; sourceTree = "<group>"; };
 		04C2FDAFFE90E818D95676F7 /* DockActionsTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DockActionsTests.swift; sourceTree = "<group>"; };
 		04DCA923FD26D5493CA6296A /* sfx-spell-black.caf */ = {isa = PBXFileReference; path = "sfx-spell-black.caf"; sourceTree = "<group>"; };
 		0801A789A002008C02C7816F /* sfx-spell-blue.caf */ = {isa = PBXFileReference; path = "sfx-spell-blue.caf"; sourceTree = "<group>"; };
@@ -421,7 +427,6 @@
 		156686B2DFC40729F125B312 /* sfx-creature-land-3.caf */ = {isa = PBXFileReference; path = "sfx-creature-land-3.caf"; sourceTree = "<group>"; };
 		15CC78E716FC31AF1DA8A9E2 /* DeckProfileLoader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeckProfileLoader.swift; sourceTree = "<group>"; };
 		176E0AAE8076F4D7A08394C7 /* DeckBoxArt.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeckBoxArt.swift; sourceTree = "<group>"; };
-		185922C9E8B56D5F5EDB1EC6 /* Rubik-Medium.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Rubik-Medium.ttf"; sourceTree = "<group>"; };
 		187437E6A6C4F9B571A55E2E /* ManaCostView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ManaCostView.swift; sourceTree = "<group>"; };
 		193F36EF2E33C22FC67A3DD8 /* sfx-card-hover-2.caf */ = {isa = PBXFileReference; path = "sfx-card-hover-2.caf"; sourceTree = "<group>"; };
 		196D6E08152683076AC79631 /* ConnectionLostOverlay.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConnectionLostOverlay.swift; sourceTree = "<group>"; };
@@ -441,11 +446,12 @@
 		24F3C44EDCFDF014391AC3FF /* SoundBox.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SoundBox.swift; sourceTree = "<group>"; };
 		259BAEDEAEA1BC0DAA55601C /* ShellScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShellScreen.swift; sourceTree = "<group>"; };
 		26E264EAF4B7E2C396A4C87C /* RoomBackdrop.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RoomBackdrop.swift; sourceTree = "<group>"; };
+		275EEC9BCF44E444387C8CB2 /* wood.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; path = wood.jpg; sourceTree = "<group>"; };
 		2830BFD2F0CFA45290E6DA7D /* ColorBreakdown.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ColorBreakdown.swift; sourceTree = "<group>"; };
 		2889D016BCD474650097C5DA /* sfx-your-turn.caf */ = {isa = PBXFileReference; path = "sfx-your-turn.caf"; sourceTree = "<group>"; };
 		28A32A00C3315F30981EDDC8 /* PlayerProfile.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlayerProfile.swift; sourceTree = "<group>"; };
+		28A474AD8C70A8F15A279E84 /* TabletopSans-Bold.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "TabletopSans-Bold.ttf"; sourceTree = "<group>"; };
 		29848710DC89C95005703C8B /* sfx-your-turn-notify.caf */ = {isa = PBXFileReference; path = "sfx-your-turn-notify.caf"; sourceTree = "<group>"; };
-		298937095EF354D71E09A6CD /* TileWall.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TileWall.swift; sourceTree = "<group>"; };
 		2A0FC47264DA5343332336E2 /* CombatGroup.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CombatGroup.swift; sourceTree = "<group>"; };
 		2AD9BAFC39A6CBB54E7EE573 /* SampleLobby.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SampleLobby.swift; sourceTree = "<group>"; };
 		2AF8EEF26FB5273B3EEEF73F /* DeckChip.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeckChip.swift; sourceTree = "<group>"; };
@@ -529,6 +535,7 @@
 		58AB3B840B176CEF5341A49A /* DeckTile.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeckTile.swift; sourceTree = "<group>"; };
 		591CD16C9B017118A515EF39 /* PieceView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PieceView.swift; sourceTree = "<group>"; };
 		59E2131D1279EDF1D081D1F3 /* CardBack.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CardBack.swift; sourceTree = "<group>"; };
+		5A33DA780391A8426D0B3D7B /* TabletopSans-OFL.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = "TabletopSans-OFL.txt"; sourceTree = "<group>"; };
 		5B7A10A6925493CA42F186D5 /* CardImageLoader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CardImageLoader.swift; sourceTree = "<group>"; };
 		5C0820CAFE9D4E9F5876D4AD /* PillSegments.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PillSegments.swift; sourceTree = "<group>"; };
 		5C22534A494674EFFED3AF90 /* RoundButtonStyle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RoundButtonStyle.swift; sourceTree = "<group>"; };
@@ -551,6 +558,7 @@
 		6C21AA87C7610D5B8C533365 /* CommanderDamage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CommanderDamage.swift; sourceTree = "<group>"; };
 		6C4DF1B981D407E013845CDD /* RenameDeckPanel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RenameDeckPanel.swift; sourceTree = "<group>"; };
 		6C7D497BA4A6588D3DFBE298 /* TableHosting.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TableHosting.swift; sourceTree = "<group>"; };
+		6C92804C5A3ED5DB72048CF1 /* Volkhov-Bold.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Volkhov-Bold.ttf"; sourceTree = "<group>"; };
 		6CB286273386192881DB4B1F /* TableBuffers.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TableBuffers.swift; sourceTree = "<group>"; };
 		6E78F5AD5976405C490A5979 /* ActionDock.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ActionDock.swift; sourceTree = "<group>"; };
 		71317E207B3BD29C8C1B3FE6 /* sfx-error-soft.caf */ = {isa = PBXFileReference; path = "sfx-error-soft.caf"; sourceTree = "<group>"; };
@@ -641,12 +649,12 @@
 		A143412F85CD8D12E99E304C /* AdvancedPane.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AdvancedPane.swift; sourceTree = "<group>"; };
 		A16BD66457E99FD91369E312 /* EmbeddedBridge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EmbeddedBridge.swift; sourceTree = "<group>"; };
 		A17984A053AD9F040DC80BE0 /* SampleScriptSteps.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SampleScriptSteps.swift; sourceTree = "<group>"; };
+		A19032DC292A3F8C486DB887 /* Volkhov-OFL.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = "Volkhov-OFL.txt"; sourceTree = "<group>"; };
 		A1B6FFFC272CAE711A5FF6EF /* ManaColor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ManaColor.swift; sourceTree = "<group>"; };
 		A1BEB07836E587042F11E61A /* sfx-card-place-3.caf */ = {isa = PBXFileReference; path = "sfx-card-place-3.caf"; sourceTree = "<group>"; };
 		A1FA4EFED73BDCF5319AA7C8 /* sfx-tap-2.caf */ = {isa = PBXFileReference; path = "sfx-tap-2.caf"; sourceTree = "<group>"; };
 		A34EAEA40405B47566E26A3D /* sfx-panel-open.caf */ = {isa = PBXFileReference; path = "sfx-panel-open.caf"; sourceTree = "<group>"; };
 		A494F7D6E18E7BB235762A5E /* TableColors.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TableColors.swift; sourceTree = "<group>"; };
-		A4DBD958339D4C7E0F7137CB /* Rubik-Bold.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Rubik-Bold.ttf"; sourceTree = "<group>"; };
 		A54829882E610BCB049810C6 /* OnlineScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnlineScreen.swift; sourceTree = "<group>"; };
 		A5FDADB5E9F8B593B36711FD /* TableEvent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TableEvent.swift; sourceTree = "<group>"; };
 		A697F1FA60E6CEABF2A0F3E6 /* TableArt.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TableArt.swift; sourceTree = "<group>"; };
@@ -710,6 +718,7 @@
 		CBDF18056C86B1A7B8867F28 /* sfx-creature-land-big.caf */ = {isa = PBXFileReference; path = "sfx-creature-land-big.caf"; sourceTree = "<group>"; };
 		CE7B6045A348C230B11D405B /* TableFilter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TableFilter.swift; sourceTree = "<group>"; };
 		CFA72D663BE704392BAFCB2B /* GameState+Targets.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "GameState+Targets.swift"; sourceTree = "<group>"; };
+		CFAE1CBF6BA014BF470BE06E /* table.usdz */ = {isa = PBXFileReference; lastKnownFileType = file.usdz; path = table.usdz; sourceTree = "<group>"; };
 		D0798FC36CCE6FE5DC3DF8F7 /* TurnRibbon.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TurnRibbon.swift; sourceTree = "<group>"; };
 		D0B0EE8960445925B046B47E /* HandLayout.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HandLayout.swift; sourceTree = "<group>"; };
 		D0B968E48A6C01AD9CC38B6B /* TableSetup.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TableSetup.swift; sourceTree = "<group>"; };
@@ -736,8 +745,8 @@
 		DF001532EC2DF86A1F1E1AF2 /* CardTile.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CardTile.swift; sourceTree = "<group>"; };
 		DF392A84BD0C221266B924F0 /* SettingsScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsScreen.swift; sourceTree = "<group>"; };
 		DF4030A8C135D87235EFE022 /* sfx-spell-white.caf */ = {isa = PBXFileReference; path = "sfx-spell-white.caf"; sourceTree = "<group>"; };
-		DFAD62B31B5D42C7257C1F51 /* Rubik-OFL.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = "Rubik-OFL.txt"; sourceTree = "<group>"; };
 		E0553CDF0C997DA543994731 /* TableCanvas.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TableCanvas.swift; sourceTree = "<group>"; };
+		E0B6B35737D46E3203D14C37 /* CutCorner.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CutCorner.swift; sourceTree = "<group>"; };
 		E0BCF3466840EB78329739B8 /* CardFace.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CardFace.swift; sourceTree = "<group>"; };
 		E2279D3ABAEFDBD2652581FD /* Fixtures.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Fixtures.swift; sourceTree = "<group>"; };
 		E2D46FF425C462D7BE4974C4 /* SideboardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SideboardView.swift; sourceTree = "<group>"; };
@@ -752,6 +761,7 @@
 		EA0FF0DD87F6D5361A67FEFE /* sfx-untap-all.caf */ = {isa = PBXFileReference; path = "sfx-untap-all.caf"; sourceTree = "<group>"; };
 		EA1479E65F5675A5980E78AB /* Sound.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Sound.swift; sourceTree = "<group>"; };
 		EA9F3457BF8B7788DBBC5E07 /* GameStep.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameStep.swift; sourceTree = "<group>"; };
+		EC80CD16C58959A4365B9050 /* TabletopSans-SemiBold.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "TabletopSans-SemiBold.ttf"; sourceTree = "<group>"; };
 		EC8BC301CC3975107E702437 /* PromptBoard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PromptBoard.swift; sourceTree = "<group>"; };
 		ED217A3688F5FF06F8C1B61B /* ChatBadge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChatBadge.swift; sourceTree = "<group>"; };
 		EE167157E8E87CBCE3BB8C8E /* DeckCardImage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeckCardImage.swift; sourceTree = "<group>"; };
@@ -904,6 +914,7 @@
 				D0B0EE8960445925B046B47E /* HandLayout.swift */,
 				F1719FED141590AC30D0B150 /* HandSlot.swift */,
 				D3C7B79FB2F81AA58E33B6B1 /* HubPosition.swift */,
+				04B12725D298D835A5BF56E5 /* LandTile.swift */,
 				F54E2D3A793204386755D6B1 /* LayoutInput.swift */,
 				6A76A17385C6B39E9A4B30AE /* PieceGlow.swift */,
 				C274EB948D51220F1C72B6DF /* PieceID.swift */,
@@ -919,7 +930,6 @@
 				9FF5DAB6001425D568686F39 /* TableHitTest.swift */,
 				4993F6FE5C1607A4416D11E4 /* TableLayout.swift */,
 				2DC860C51172A2746806711C /* TableViewport.swift */,
-				298937095EF354D71E09A6CD /* TileWall.swift */,
 			);
 			path = Layout;
 			sourceTree = "<group>";
@@ -1193,6 +1203,8 @@
 				C1AF6953F29C160C0712EE7E /* sfx-victory.caf */,
 				29848710DC89C95005703C8B /* sfx-your-turn-notify.caf */,
 				2889D016BCD474650097C5DA /* sfx-your-turn.caf */,
+				CFAE1CBF6BA014BF470BE06E /* table.usdz */,
+				275EEC9BCF44E444387C8CB2 /* wood.jpg */,
 			);
 			path = Table;
 			sourceTree = "<group>";
@@ -1256,9 +1268,11 @@
 		D558183193CB5A957DC4DE59 /* Fonts */ = {
 			isa = PBXGroup;
 			children = (
-				A4DBD958339D4C7E0F7137CB /* Rubik-Bold.ttf */,
-				185922C9E8B56D5F5EDB1EC6 /* Rubik-Medium.ttf */,
-				DFAD62B31B5D42C7257C1F51 /* Rubik-OFL.txt */,
+				28A474AD8C70A8F15A279E84 /* TabletopSans-Bold.ttf */,
+				5A33DA780391A8426D0B3D7B /* TabletopSans-OFL.txt */,
+				EC80CD16C58959A4365B9050 /* TabletopSans-SemiBold.ttf */,
+				6C92804C5A3ED5DB72048CF1 /* Volkhov-Bold.ttf */,
+				A19032DC292A3F8C486DB887 /* Volkhov-OFL.txt */,
 			);
 			path = Fonts;
 			sourceTree = "<group>";
@@ -1422,6 +1436,7 @@
 			children = (
 				F0382E51C65E0BB578780238 /* ButtonPlate.swift */,
 				449B24220D7B81E310D45770 /* CloseButton.swift */,
+				E0B6B35737D46E3203D14C37 /* CutCorner.swift */,
 				3717EFC67CA41EB19A728880 /* Emblem.swift */,
 				FA9DBCDA8ADFF8F0168A2EB5 /* EmblemArt.swift */,
 				BCA53589E95759C0871C374E /* FittingScroll.swift */,
@@ -1568,9 +1583,11 @@
 			files = (
 				55EA4AA749E4F267E9231816 /* Assets.xcassets in Resources */,
 				846DA7C74B252DD4B98895E9 /* EnginePack in Resources */,
-				DEF98A6276AE1F4590F9D711 /* Rubik-Bold.ttf in Resources */,
-				3E35DA5622BC85E999E26D86 /* Rubik-Medium.ttf in Resources */,
-				619A151C05BEF7186CB603B3 /* Rubik-OFL.txt in Resources */,
+				BB2E92E7A88FB8AC18FE07A7 /* TabletopSans-Bold.ttf in Resources */,
+				A3803F1910DFB37C1041155E /* TabletopSans-OFL.txt in Resources */,
+				56C2D355C1805CB8097EDB3F /* TabletopSans-SemiBold.ttf in Resources */,
+				AC28A8B7B69F0E2C5DD09CC2 /* Volkhov-Bold.ttf in Resources */,
+				3F43D939789A32859392663C /* Volkhov-OFL.txt in Resources */,
 				9493727DE8FDA9FCBF0EAE01 /* amb-table.m4a in Resources */,
 				995F9CF7DF850D626BE2C18B /* decks in Resources */,
 				FE0FBA438FA3792513BBF881 /* sample-decks in Resources */,
@@ -1628,6 +1645,8 @@
 				1B2326CA7382FBF63150CD79 /* sfx-victory.caf in Resources */,
 				60E527AA12CF73B13E0A68B4 /* sfx-your-turn-notify.caf in Resources */,
 				22C5A2FA25D75D5E13925748 /* sfx-your-turn.caf in Resources */,
+				71A39509EA0C3480B800B342 /* table.usdz in Resources */,
+				01D743AF040B7124BB33B450 /* wood.jpg in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -1696,6 +1715,7 @@
 				FA6A7EE30F8432C5F2FEE707 /* ConnectionStatus.swift in Sources */,
 				A11484812B256E8B59CAD55B /* Counter.swift in Sources */,
 				31945CE392385DCDFFC02B8E /* CreateTablePanel.swift in Sources */,
+				65400434BD46D0E7381AB4CC /* CutCorner.swift in Sources */,
 				BD4BBD5C93BE7B800E191FA8 /* DebugScreens.swift in Sources */,
 				3FFD5AE04CE0C7506664948E /* DeckBoxArt.swift in Sources */,
 				93CEBCE63AC7B05636C659A3 /* DeckCard.swift in Sources */,
@@ -1768,6 +1788,7 @@
 				0F710945A931E595B8561ED5 /* InspectCard.swift in Sources */,
 				8A0C978BD337A12EB10489C5 /* InstalledPack.swift in Sources */,
 				EF4F275B27716594D14714E6 /* Keyword.swift in Sources */,
+				39C34302D988626A7567ED73 /* LandTile.swift in Sources */,
 				E1D6E3DE30E84E951BEF2641 /* LayoutInput.swift in Sources */,
 				C8F6C9FF9E1161663B114ADA /* LeaveMatchPanel.swift in Sources */,
 				9CB3DD5A8FA916517B1570D3 /* LifeGem.swift in Sources */,
@@ -1927,7 +1948,6 @@
 				3AB816A81AA05DC53E6E9267 /* TargetBoard.swift in Sources */,
 				7520036235D690ECE4EB8F4F /* TextureStore.swift in Sources */,
 				54EA3AF9D74C496B9E3C9532 /* Theme.swift in Sources */,
-				59A158EB5B4265C0AE9C588E /* TileWall.swift in Sources */,
 				B5908473AEDB0099E2BC7F9C /* TiltMotion.swift in Sources */,
 				495487FEDCE1F78C79CA6B1C /* TiltingDeckBox.swift in Sources */,
 				5AC3ED61582354D604E1BEEA /* TitledPanel.swift in Sources */,

@@ -25,8 +25,8 @@ nonisolated enum FaceArtist {
             TableColors.paper.setFill()
             UIBezierPath(roundedRect: CGRect(x: 28, y: 30, width: 334, height: 118), cornerRadius: 12).fill()
             UIBezierPath(roundedRect: CGRect(x: 28, y: 408, width: 334, height: 104), cornerRadius: 12).fill()
-            text(name, in: CGRect(x: 38, y: 38, width: 314, height: 102), font: "Rubik-Bold", size: 42, color: TableColors.ink)
-            text(typeLine, in: CGRect(x: 38, y: 430, width: 314, height: 60), font: "Rubik-Bold", size: 30, color: TableColors.ink)
+            text(name, in: CGRect(x: 38, y: 38, width: 314, height: 102), font: "Volkhov-Bold", size: 42, color: TableColors.ink)
+            text(typeLine, in: CGRect(x: 38, y: 430, width: 314, height: 60), font: "Volkhov-Bold", size: 30, color: TableColors.ink)
         }
     }
 
@@ -94,31 +94,35 @@ nonisolated enum FaceArtist {
         }
     }
 
-    static func felt() -> CGImage? {
-        image(1280, 864, opaque: true) { context, rect in
-            let colors = [UIColor(red: 0.176, green: 0.286, blue: 0.435, alpha: 1).cgColor, UIColor(red: 0.082, green: 0.145, blue: 0.239, alpha: 1).cgColor]
-            guard let gradient = CGGradient(colorsSpace: CGColorSpaceCreateDeviceRGB(), colors: colors as CFArray, locations: [0, 1]) else { return }
-            context.scaleBy(x: 1, y: rect.height / rect.width)
-            let centre = CGPoint(x: rect.midX, y: rect.width * 0.48)
-            context.drawRadialGradient(gradient, startCenter: centre, startRadius: 0, endCenter: centre, endRadius: rect.width * 0.62, options: .drawsAfterEndLocation)
-            context.scaleBy(x: 1, y: rect.width / rect.height)
-            var random = SeededRandom(UInt64(29))
-            for _ in 0..<90_000 {
-                let light = random.unit() > 0.5
-                context.setFillColor(gray: light ? 1 : 0, alpha: 0.02 + random.unit() * 0.035)
-                context.fill(CGRect(x: random.unit() * rect.width, y: random.unit() * rect.height, width: 1 + random.unit() * 2, height: 1))
-            }
+    private static func plate(_ box: CGRect, cut: CGFloat) -> UIBezierPath {
+        let path = UIBezierPath()
+        path.move(to: CGPoint(x: box.minX + cut, y: box.minY))
+        for point in [CGPoint(x: box.maxX - cut, y: box.minY), CGPoint(x: box.maxX, y: box.minY + cut), CGPoint(x: box.maxX, y: box.maxY - cut),
+                      CGPoint(x: box.maxX - cut, y: box.maxY), CGPoint(x: box.minX + cut, y: box.maxY), CGPoint(x: box.minX, y: box.maxY - cut),
+                      CGPoint(x: box.minX, y: box.minY + cut)] {
+            path.addLine(to: point)
         }
+        path.close()
+        return path
     }
 
     static func mat(width: Int, height: Int, color: UIColor) -> CGImage? {
         image(width, height) { _, rect in
-            let path = UIBezierPath(roundedRect: rect.insetBy(dx: 5, dy: 5), cornerRadius: 26)
-            UIColor(red: 0.5, green: 0.68, blue: 1, alpha: 0.035).setFill()
-            path.fill()
-            color.withAlphaComponent(0.4).setStroke()
-            path.lineWidth = 3
-            path.stroke()
+            let outer = plate(rect.insetBy(dx: 5, dy: 5), cut: 30)
+            UIColor(red: 0.05, green: 0.03, blue: 0.02, alpha: 0.52).setFill()
+            outer.fill()
+            color.withAlphaComponent(0.1).setFill()
+            outer.fill()
+            UIColor.black.withAlphaComponent(0.55).setStroke()
+            outer.lineWidth = 9
+            outer.stroke()
+            TableColors.line.setStroke()
+            outer.lineWidth = 3
+            outer.stroke()
+            color.withAlphaComponent(0.65).setStroke()
+            let inner = plate(rect.insetBy(dx: 15, dy: 15), cut: 25)
+            inner.lineWidth = 2
+            inner.stroke()
         }
     }
 
@@ -128,7 +132,7 @@ nonisolated enum FaceArtist {
         } else {
             TableColors.night.setFill()
             UIRectFill(window)
-            text(name, in: window.insetBy(dx: 18, dy: 24), font: "Rubik-Bold", size: 44, color: TableColors.paper)
+            text(name, in: window.insetBy(dx: 18, dy: 24), font: "Volkhov-Bold", size: 44, color: TableColors.paper)
         }
     }
 
@@ -158,19 +162,19 @@ nonisolated enum FaceArtist {
 
     static func badge(size: CGSize, text value: String, fill: UIColor) -> CGImage? {
         image(Int(size.width), Int(size.height)) { _, rect in
-            let path = UIBezierPath(roundedRect: rect.insetBy(dx: 5, dy: 5), cornerRadius: min(34, rect.height / 2 - 5))
+            let path = UIBezierPath(roundedRect: rect.insetBy(dx: 5, dy: 5), cornerRadius: 20)
             fill.setFill()
             path.fill()
-            UIColor.white.withAlphaComponent(0.75).setStroke()
-            path.lineWidth = 5
+            TableColors.gold.withAlphaComponent(0.85).setStroke()
+            path.lineWidth = 4
             path.stroke()
-            text(value, in: rect.insetBy(dx: 12, dy: 4), font: "Rubik-Bold", size: rect.height * 0.68, color: .white)
+            text(value, in: rect.insetBy(dx: 12, dy: 4), font: "Volkhov-Bold", size: rect.height * 0.66, color: TableColors.paper)
         }
     }
 
     static func glyph(_ value: String, size: CGFloat, color: UIColor) -> CGImage? {
         image(128, 128) { _, rect in
-            text(value, in: rect, font: "Rubik-Bold", size: size, color: color, outline: true)
+            text(value, in: rect, font: "Volkhov-Bold", size: size, color: color, outline: true)
         }
     }
 

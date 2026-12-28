@@ -11,12 +11,12 @@ struct StatChip: View {
             Image(systemName: symbol)
                 .font(.system(size: size * 0.75, weight: .bold))
             Text(text)
-                .font(.display(size))
+                .font(.body(size * 1.12, weight: .bold))
                 .monospacedDigit()
         }
         .foregroundStyle(Theme.paper)
         .padding(.horizontal, size * 0.45)
         .padding(.vertical, size * 0.2)
-        .background { Capsule().fill(fill.opacity(0.92)).strokeBorder(Theme.line.opacity(0.8), lineWidth: 1) }
+        .background { CutCorner(size: size * 0.4).fill(fill.opacity(0.92)).strokeBorder(Theme.line.opacity(0.8), lineWidth: 1) }
     }
 }

@@ -29,8 +29,9 @@
 	</dict>
 	<key>UIAppFonts</key>
 	<array>
-		<string>Rubik-Medium.ttf</string>
-		<string>Rubik-Bold.ttf</string>
+		<string>Volkhov-Bold.ttf</string>
+		<string>TabletopSans-SemiBold.ttf</string>
+		<string>TabletopSans-Bold.ttf</string>
 	</array>
 	<key>UIBackgroundModes</key>
 	<array>

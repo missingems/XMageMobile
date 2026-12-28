@@ -12,20 +12,26 @@ final class TableFurniture {
     }
 
     func build() {
-        let rail = ModelEntity(mesh: TableMeshes.slab(width: 10.3, depth: 7.3, height: 0.2, radius: 0.55),
-                               materials: [Unlit.color(TableColors.panel), Unlit.color(TableColors.panel), Unlit.color(TableColors.ink)])
-        rail.position.y = -0.22
-        let felt = ModelEntity(mesh: TableMeshes.slab(width: 9.9, depth: 6.9, height: 0.02, radius: 0.4),
-                               materials: [Unlit.color(TableColors.night), Unlit.color(TableColors.night), Unlit.color(TableColors.ink)])
-        felt.position.y = -0.02
         root.addChild(backdrop)
-        root.addChild(rail)
-        root.addChild(felt)
         Task {
-            guard let texture = await painter.textures.texture("felt", make: FaceArtist.felt) else { return }
-            felt.model?.materials[0] = Unlit.texture(texture)
+            guard let url = TableArt.url("table", "usdz"), let table = try? await Entity(contentsOf: url) else { return }
+            unlight(table)
+            root.addChild(table)
             painter.onChange?()
         }
+    }
+
+    private func unlight(_ entity: Entity) {
+        if var model = entity.components[ModelComponent.self] {
+            model.materials = model.materials.map { material in
+                guard let lit = material as? PhysicallyBasedMaterial else { return material }
+                var unlit = UnlitMaterial(applyPostProcessToneMap: false)
+                unlit.color = .init(tint: lit.baseColor.tint, texture: lit.baseColor.texture)
+                return unlit
+            }
+            entity.components.set(model)
+        }
+        entity.children.forEach(unlight)
     }
 
     func setMats(_ seats: [String: SeatFrame], themes: [String: String]) {

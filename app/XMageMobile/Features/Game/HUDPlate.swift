@@ -6,9 +6,9 @@ struct HUDPlate: View {
     var edge: Color = Theme.lineDark
 
     var body: some View {
-        RoundedRectangle(cornerRadius: radius)
+        CutCorner(size: radius * 0.6)
             .fill(fill)
             .strokeBorder(edge, lineWidth: 1.5)
-            .shadow(color: .black.opacity(0.35), radius: 4, y: 2)
+            .shadow(color: .black.opacity(0.45), radius: 4, y: 2)
     }
 }
