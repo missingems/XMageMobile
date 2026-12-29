@@ -30,7 +30,7 @@ Games of exactly two players use a SwiftUI table; three and four players keep th
 - `PortalModel` turns each `GameState` and `Prompt` into plain items through `PortalLayout`. `PortalTouch` handles taps and drags, `PortalGestures` tracks the finger.
 - The board is a spaceship: white hull with blue light on your side, dark hull with red light on theirs, a window onto the drifting world between them.
 - Life totals are lit numbers (`PortalLifePlate`) on metal plates beside the avatars. The plates are part of the board picture; the number lies in the table's perspective. Blue is you, red is them.
-- Every choice (Next, Resolve, attackers, blockers, Cancel) sits on the buttons in `PortalActions`; the phase button (`PortalKey`) only shows the phase. It is rendered in Blender with the board, up and pressed, lit blue for you and red for them.
+- Every choice (Next, Resolve, attackers, blockers, Cancel) sits on the buttons in `PortalActions`, right under the phase button, extra ones below the main one; the phase button (`PortalKey`) only shows the phase. It is rendered in Blender with the board, up and pressed, lit blue for you and red for them.
 - Abilities on the stack use `PortalAbilityCard`. Drag from it to choose a target, or tap the target.
 - The avatar of the player whose turn it is glows (blue for you, red for them); there is no turn banner.
 - A small arrow on the phase button shows when it can be opened. Tapping it opens "Yield to" with a button per phase (`PortalChoice`); passed phases are dimmed. The last one is Pass Turn (My Turn while the opponent plays): it adds no extra stop and ends when the turn changes. Choosing one sets a `SkipTarget`, which passes priority until that phase. It stops for a new attack, a spell or any other question.

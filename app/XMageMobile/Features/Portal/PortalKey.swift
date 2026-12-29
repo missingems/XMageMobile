@@ -7,7 +7,7 @@ struct PortalKey: ButtonStyle {
     let opensList: Bool
     let frame: PortalFrame
 
-    static let picture = CGRect(x: 1873, y: 595, width: 412, height: 195)
+    static let picture = CGRect(x: 1851, y: 526, width: 412, height: 195)
 
     func makeBody(configuration: Configuration) -> some View {
         let k = frame.k
