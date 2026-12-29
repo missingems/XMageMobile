@@ -7,4 +7,5 @@ nonisolated struct PortalStackItem: Identifiable, Equatable, Sendable {
     var depth: Int
     var outline: PortalOutline?
     var label: String
+    var ability: PortalAbility?
 }

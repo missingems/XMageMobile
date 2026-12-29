@@ -208,6 +208,25 @@ enum SampleStates {
         return game([me, them], hand: myHand, stack: [bolt])
     }
 
+    static var entering: GameState {
+        var player = me
+        var source = Card(id: "m-war", name: "Man-o'-War")
+        source.set = "VIS"
+        source.number = "37"
+        source.types = ["Creature"]
+        source.power = "2"
+        source.toughness = "2"
+        player.battlefield.append(source)
+        var ability = Card(id: "s-etb", name: "Ability")
+        ability.set = "VIS"
+        ability.number = "37"
+        ability.sourceId = "m-war"
+        ability.sourceName = "Man-o'-War"
+        ability.controllerId = "me"
+        ability.rules = ["When Man-o'-War enters, return target creature to its owner's hand."]
+        return game([player, them], hand: myHand, stack: [ability])
+    }
+
     static var waiting: GameState {
         var state = game([me, them], hand: myHand, active: "them")
         state.priorityPlayerId = "them"

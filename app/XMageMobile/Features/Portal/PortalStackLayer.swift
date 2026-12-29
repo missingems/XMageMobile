@@ -10,7 +10,13 @@ struct PortalStackLayer: View {
         ZStack {
             ForEach(model.stack) { item in
                 let back = CGFloat(min(item.depth, 5))
-                PortalCardImage(art: item.art, width: width)
+                Group {
+                    if let ability = item.ability {
+                        PortalAbilityCard(art: item.art, ability: ability, mine: item.mine, width: width)
+                    } else {
+                        PortalCardImage(art: item.art, width: width)
+                    }
+                }
                     .portalShadow(radius: width * 0.05, shadow: width * 0.04, y: width * 0.025)
                     .portalOutline(item.outline?.color, radius: width * 0.055, line: 3)
                     .contentShape(.rect)

@@ -177,6 +177,7 @@ struct WoodTableScreen: View {
         case let .answer(value): store.answer(value)
         case .special: store.special()
         case .reopen: store.reopenPrompt()
+        case .cancelSkip: store.cancelSkip()
         case let .perform(action): store.perform(action)
         case .none: break
         }

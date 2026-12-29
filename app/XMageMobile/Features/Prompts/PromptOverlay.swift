@@ -11,8 +11,14 @@ struct PromptOverlay: View {
                 .transition(.opacity)
         } else if let prompt = store.prompt, prompt.kind == .ask, store.game != nil, minimised != prompt.id {
             if prompt.isMulligan {
-                MulliganScreen(prompt: prompt) { minimised = prompt.id }
-                    .id(prompt.id)
+                Group {
+                    if store.game?.players.count == 2 {
+                        PortalMulligan(prompt: prompt) { minimised = prompt.id }
+                    } else {
+                        MulliganScreen(prompt: prompt) { minimised = prompt.id }
+                    }
+                }
+                .id(prompt.id)
                     .transition(.opacity)
             } else {
                 AskBoard(prompt: prompt) { minimised = prompt.id }

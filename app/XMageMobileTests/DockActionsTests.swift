@@ -17,7 +17,7 @@ struct DockActionsTests {
         #expect(none.secondary.first?.command == .special)
         let combat = [CombatGroup(attackerIds: ["a"], blockerIds: [], defenderId: "o", defenderName: "o", blocked: false)]
         let one = DockActions.make(prompt: select(.attack), mode: .attack, state: Fixtures.state(players, combat: combat))
-        #expect(one.primary.title == "Attack with 1")
+        #expect(one.primary.title == "1 Attacker")
     }
 
     @Test func priorityButtonSaysWhatItDoes() {

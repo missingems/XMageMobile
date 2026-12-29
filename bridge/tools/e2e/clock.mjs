@@ -27,7 +27,12 @@ const second = clocks();
 check(second.some((c, i) => c.left <= first[i].left - 3), "the thinking player's clock ran down", second);
 check(second.filter((c) => c.active).length <= 1, "at most one clock runs", second.map((c) => c.active));
 a.send({ type: "playerAction", action: "CONCEDE" });
-const end = await b.next("gameEnd", 30000).catch(() => null);
+const over = () => b.all.find((m) => m.type === "gameEnd");
+let end = await b.until(over, "gameEnd", 4000).catch(() => null);
+if (!end) {
+  b.pass();
+  end = await b.until(over, "gameEnd after one answer", 8000).catch(() => null);
+}
 check(end?.won === true, "the other player wins", end?.matchInfo);
 await sleep(2500);
 a.send({ type: "leaveGame" });

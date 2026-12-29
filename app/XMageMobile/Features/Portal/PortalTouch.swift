@@ -65,6 +65,12 @@ final class PortalTouch {
             moveHand(id, to: point, state: state)
         case let .piece(id):
             movePiece(id, to: point, state: state)
+        case let .stack(id):
+            guard arrowing || (store?.prompt?.kind == .target && model.stack.first?.id == id && model.stack.first?.mine == true) else { return }
+            arrowing = true
+            drag.arrowFrom = model.spots[id]
+            drag.point = point
+            drag.arrowValid = aimed(at: point) != nil
         default:
             break
         }
@@ -163,9 +169,25 @@ final class PortalTouch {
             } else if !moved {
                 tap(current)
             }
+        case .stack where arrowing:
+            drag.arrowFrom = nil
+            if let id = aimed(at: point) {
+                SoundBox.shared.play(.cardPick, volume: 0.7)
+                Haptics.light()
+                store.activateId(id)
+            }
         default:
             if !moved { tap(current) }
         }
+    }
+
+    private func aimed(at point: CGPoint) -> String? {
+        let reach = 74 * model.frame.k
+        return (store?.prompt?.targetIds ?? []).compactMap { id in
+            model.spots[id].map { (id, hypot($0.x - point.x, $0.y - point.y)) }
+        }
+        .filter { $0.1 < reach }
+        .min { $0.1 < $1.1 }?.0
     }
 
     private func endHand(_ id: String, at point: CGPoint, state: GameState) {
@@ -330,17 +352,14 @@ final class PortalTouch {
             SoundBox.shared.play(.panelOpen, volume: 0.5)
             Haptics.light()
             withAnimation(.spring(duration: 0.4, bounce: 0.2)) { model.isFanned = true }
-        case .cancelSkip:
-            Haptics.light()
-            store?.cancelSkip()
-        case let .run(command):
-            withAnimation(.snappy(duration: 0.25)) { model.isFanned = false }
-            run(command)
+        case .closeFan:
+            felt()
         }
     }
 
     func run(_ command: DockAction.Command) {
         guard let store else { return }
+        withAnimation(.snappy(duration: 0.25)) { model.isFanned = false }
         SoundBox.shared.play(.buttonPrimary)
         Haptics.light()
         switch command {
@@ -348,6 +367,7 @@ final class PortalTouch {
         case let .answer(value): store.answer(value)
         case .special: store.special()
         case .reopen: store.reopenPrompt()
+        case .cancelSkip: store.cancelSkip()
         case let .perform(action): store.perform(action)
         case .none: break
         }

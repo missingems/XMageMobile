@@ -18,57 +18,76 @@ struct PortalOrbTests {
                        isFanned: isFanned, previous: previous)
     }
 
-    @Test func priorityShowsThePhaseThenNext() {
+    @Test func theOrbShowsOnlyThePhase() {
         let state = Fixtures.state(players)
         let closed = orb(select(.priority), state: state)
         #expect(closed.word == "Main")
         #expect(closed.tap == .openFan)
+        #expect(closed.action?.title == "Next")
         #expect(closed.sides.isEmpty)
         let open = orb(select(.priority), state: state, isFanned: true)
-        #expect(open.word == "Next")
-        #expect(open.tap == .run(.done))
+        #expect(open.word == "Main")
+        #expect(open.tap == .closeFan)
     }
 
-    @Test func aStackIsResolvedDirectly() {
+    @Test func aStackIsResolvedWithTheButton() {
         let state = Fixtures.state(players, stack: [Fixtures.card("s", ["Instant"])])
         let shown = orb(select(.priority), state: state)
-        #expect(shown.word == "Resolve")
-        #expect(shown.tap == .run(.done))
+        #expect(shown.word == "Main")
+        #expect(shown.action?.title == "Resolve")
+        #expect(shown.tap == .none)
     }
 
-    @Test func chosenAttackersTurnItAmber() {
+    @Test func chosenAttackersTurnTheButtonAmber() {
         let combat = [CombatGroup(attackerIds: ["a"], blockerIds: [], defenderId: "o", defenderName: "o", blocked: false)]
-        #expect(orb(select(.attack), state: Fixtures.state(players)).tone == .blue)
-        #expect(orb(select(.attack), state: Fixtures.state(players, combat: combat)).tone == .amber)
+        let none = orb(select(.attack), state: Fixtures.state(players))
+        #expect(none.action?.title == "No Attacks")
+        #expect(!none.isAmber)
+        let one = orb(select(.attack), state: Fixtures.state(players, combat: combat))
+        #expect(one.action?.title == "1 Attacker")
+        #expect(one.word == "Main")
+        #expect(one.isAmber)
     }
 
-    @Test func payingOffersCancelAndUndo() {
+    @Test func payingOffersOnlyCancelAndUndo() {
         let shown = orb(Prompt(kind: .mana, message: ""), state: Fixtures.state(players))
-        #expect(shown.tone == .quiet)
+        #expect(shown.action == nil)
         #expect(shown.sides.map(\.title) == ["Cancel", "Undo"])
     }
 
-    @Test func waitingHoldsTheWordThenThinks() {
+    @Test func waitingHoldsTheButtonThenThinks() {
         let state = Fixtures.state(players)
         let held = orb(nil, state: state, previous: orb(select(.priority), state: state))
-        #expect(held.word == "Main")
-        #expect(held.tap == .none)
+        #expect(held.action?.title == "Next")
+        #expect(held.isHeld)
         #expect(!held.isThinking)
-        let thinking = orb(nil, state: state, isThinking: true)
+        let thinking = orb(nil, state: state, isThinking: true, previous: held)
         #expect(thinking.word == "Thinking")
         #expect(thinking.isThinking)
+        #expect(thinking.action == nil)
     }
 
     @Test func skippingCanBeCancelled() {
         let skip = SkipTarget(mine: false, phase: .upkeep, fromTurn: 1)
         let shown = orb(nil, state: Fixtures.state(players), skip: skip, isThinking: true)
-        #expect(shown.word == "To Their Upkeep")
-        #expect(shown.tap == .cancelSkip)
+        #expect(shown.action?.title == "To Their Upkeep")
+        #expect(shown.action?.command == .cancelSkip)
         #expect(shown.isThinking)
     }
 
-    @Test(arguments: ["Main", "Next", "Resolve", "End Turn", "No Attacks", "Attack with 12", "No Blocks", "Block with 3",
-                      "Pick a Target", "Pay Mana", "Choose…", "Their Main 2", "To Their Upkeep", "Thinking"])
+    @Test func anAbilityOnTheStackIsToldApartFromItsCard() {
+        var ability = Card(id: "x", name: "Ability")
+        ability.sourceId = "a"
+        ability.sourceName = "Man-o'-War"
+        ability.rules = ["Return target creature."]
+        let state = Fixtures.state(players, stack: [ability])
+        #expect(PortalAbility.of(ability, in: state) == PortalAbility(name: "Man-o'-War", rule: "Return target creature."))
+        var spell = Fixtures.card("s", ["Instant"])
+        spell.sourceId = "s"
+        #expect(PortalAbility.of(spell, in: state) == nil)
+    }
+
+    @Test(arguments: ["Main", "Main 2", "Their Combat", "Their Main 2", "Their Upkeep", "Thinking"])
     func wordsFitTwoShortLines(title: String) {
         let lines = PortalWords.lines(title).split(separator: "\n")
         #expect(lines.count <= 2)

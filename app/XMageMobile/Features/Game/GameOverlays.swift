@@ -67,7 +67,12 @@ struct GameOverlays<Source: TableOverlaySource>: View {
                     .transition(.move(edge: .trailing))
             }
             if case let .result(result) = store.matchSheet {
-                GameOverView(result: result, onRematch: store.canRematch ? { store.rematch() } : nil, onLeave: store.leaveGame)
+                let onRematch = store.canRematch ? { store.rematch() } : nil
+                if store.game?.players.count == 2 {
+                    PortalResult(result: result, onRematch: onRematch, onLeave: store.leaveGame)
+                } else {
+                    GameOverView(result: result, onRematch: onRematch, onLeave: store.leaveGame)
+                }
             }
         }
         .animation(.snappy(duration: 0.25), value: source.inspected?.id)

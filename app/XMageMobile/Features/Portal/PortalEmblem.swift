@@ -13,9 +13,9 @@ struct PortalEmblem: View {
         let ball = PortalBall.orb(k)
         let seat = frame.seat(PortalLayout.orb.x, PortalLayout.orb.up)
         let at = frame.see(seat)
-        let glow: Color = orb.tone == .amber ? .orange : orb.tone == .quiet ? .white.opacity(0.5) : PortalStyle.accent
+        let glow: Color = orb.isLive ? PortalStyle.accent : .white.opacity(0.5)
         ZStack {
-            PortalEmblemRing(glow: glow, quiet: orb.tone == .quiet, phase: orb.phase, k: k)
+            PortalEmblemRing(glow: glow, quiet: !orb.isLive, phase: orb.phase, k: k)
                 .equatable()
                 .position(seat)
                 .frame(width: frame.w, height: frame.h)
@@ -32,8 +32,7 @@ struct PortalEmblem: View {
                     } else {
                         PortalScript(text: PortalWords.lines(orb.word), ball: ball, wide: 1.06, tall: 0.92, lead: -0.34)
                             .id(orb.word)
-                            .modifier(PortalEngraving(art: "emblem", ball: ball, hue: orb.tone == .amber ? 1 : 0,
-                                                      quiet: orb.tone == .quiet ? 1 : 0))
+                            .modifier(PortalEngraving(art: "emblem", ball: ball, quiet: orb.isLive ? 0 : 0.5))
                             .transition(.opacity)
                     }
                 }

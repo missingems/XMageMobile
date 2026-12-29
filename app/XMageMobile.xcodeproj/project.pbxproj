@@ -46,6 +46,7 @@
 		100F207FD3DA34829162A3A7 /* ScryfallCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7436A31E34AB9C5A4E81CBB8 /* ScryfallCard.swift */; };
 		10E88566A68A224C5F4EE426 /* SeatFrame.swift in Sources */ = {isa = PBXBuildFile; fileRef = 35566C9F6893A8BCD2A37791 /* SeatFrame.swift */; };
 		1132FAB85AA17620B48B054D /* TableMenuItems.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8474F643186728B8B7EBA52C /* TableMenuItems.swift */; };
+		129C2DAF3860DF88DAAFC922 /* PortalMulligan.swift in Sources */ = {isa = PBXBuildFile; fileRef = D76EF68C762486648776105C /* PortalMulligan.swift */; };
 		12B17A4676536B7414288141 /* portal-shine-emblem.png in Resources */ = {isa = PBXBuildFile; fileRef = 07E1AA0120A99B34C8A757AC /* portal-shine-emblem.png */; };
 		13129278B6696BFC6ADEA237 /* PortalPictures.swift in Sources */ = {isa = PBXBuildFile; fileRef = D72519CFD0A87BA55E56A2B1 /* PortalPictures.swift */; };
 		134F64771345C3625700C0A6 /* PortalTilt.swift in Sources */ = {isa = PBXBuildFile; fileRef = 49A21D94A0186A504E225699 /* PortalTilt.swift */; };
@@ -80,6 +81,7 @@
 		23D9189BFD1704B2C3A3AAEA /* Motion.swift in Sources */ = {isa = PBXBuildFile; fileRef = 21DEE939E407D962723DC052 /* Motion.swift */; };
 		24E4DF537921A3FFC58F491B /* PortalHandMetrics.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A6EA399A0C770D8BDE47B93 /* PortalHandMetrics.swift */; };
 		26CD717D4244AEBE4FA62FF5 /* DeckShelf.swift in Sources */ = {isa = PBXBuildFile; fileRef = C7249E610DDA3E6ACECF18CA /* DeckShelf.swift */; };
+		26F5022F904EE723A83CB615 /* PortalPill.swift in Sources */ = {isa = PBXBuildFile; fileRef = C6B8FD7389B4CAE7F4A03BE1 /* PortalPill.swift */; };
 		28534EC7A62E3D3AB10AF02E /* TableTicker.swift in Sources */ = {isa = PBXBuildFile; fileRef = B525CB7A5A617546681C9607 /* TableTicker.swift */; };
 		2880F134D00863EDE98024BB /* sfx-spell-black.caf in Resources */ = {isa = PBXBuildFile; fileRef = 04DCA923FD26D5493CA6296A /* sfx-spell-black.caf */; };
 		2972B39E49F9FEA121C94FF1 /* sfx-creature-land-3.caf in Resources */ = {isa = PBXBuildFile; fileRef = 156686B2DFC40729F125B312 /* sfx-creature-land-3.caf */; };
@@ -175,6 +177,7 @@
 		5818B4844C788C046D5FCB67 /* PortalLands.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9C9E8564A27C9F493E9E6FC7 /* PortalLands.swift */; };
 		581E8337D474894FE00CCB18 /* DeckChoice.swift in Sources */ = {isa = PBXBuildFile; fileRef = 56AF62197AFF71F542E3BD38 /* DeckChoice.swift */; };
 		58AD94694B5D10283E1DC2F7 /* TableCanvasView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B23A1ABA92BF0E1AC950A100 /* TableCanvasView.swift */; };
+		5962B9907FC3AD0534379334 /* PortalVeil.swift in Sources */ = {isa = PBXBuildFile; fileRef = 612C9B34D2C15A6C886D7148 /* PortalVeil.swift */; };
 		598755961EBAB9959A3BE0B5 /* GameButtonStyle.swift in Sources */ = {isa = PBXBuildFile; fileRef = D9A68592E83E9F9A5424A436 /* GameButtonStyle.swift */; };
 		59C4379DEC1E3FDD0A0352B7 /* sfx-spell-green.caf in Resources */ = {isa = PBXBuildFile; fileRef = 4AE03B3DE79FA294F3FD50BC /* sfx-spell-green.caf */; };
 		5A9D78EE3C2132B6906E9E73 /* PieceView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 591CD16C9B017118A515EF39 /* PieceView.swift */; };
@@ -211,9 +214,11 @@
 		6A3113AB03CB97EED5790268 /* TableSetup.swift in Sources */ = {isa = PBXBuildFile; fileRef = D0B968E48A6C01AD9CC38B6B /* TableSetup.swift */; };
 		6B94D150AE6154966F2AD338 /* PortalFanView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4161DA7BEE6F83C7085EA0C2 /* PortalFanView.swift */; };
 		6BACBAC4C2B36695C2C00CCF /* sfx-spell-resolve.caf in Resources */ = {isa = PBXBuildFile; fileRef = 9274594AE30134F3A980DD05 /* sfx-spell-resolve.caf */; };
+		6BEF03CCA73A502AFA5CDD2B /* PortalActions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 42C63375B39EEE9D2625FE67 /* PortalActions.swift */; };
 		6C3638B146F9F0E2597C5A5D /* PortalPieceView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 11D079256FF907918A6071E6 /* PortalPieceView.swift */; };
 		6D05FDA85200502BD6B9CD24 /* CardFace.swift in Sources */ = {isa = PBXBuildFile; fileRef = E0BCF3466840EB78329739B8 /* CardFace.swift */; };
 		6D8B2C9CC5AAB2E0B5B16518 /* CollectionReply.swift in Sources */ = {isa = PBXBuildFile; fileRef = 51135EBF1C9B59D2F94DB5A1 /* CollectionReply.swift */; };
+		6E284752344FFAAFABB76866 /* PortalAbilityCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = E26CE3BA6D3D46CAF8612544 /* PortalAbilityCard.swift */; };
 		6E54B7188D2B6FDCDCD7A8C3 /* BrowserRouter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6851AEB969B5286A0D734F0D /* BrowserRouter.swift */; };
 		6E623E04F99C222867BFEF7D /* TableColors.swift in Sources */ = {isa = PBXBuildFile; fileRef = A494F7D6E18E7BB235762A5E /* TableColors.swift */; };
 		6E7EEE985FB207BC7A6E2B5F /* WelcomeSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7062FD473B2579EDB3C53825 /* WelcomeSheet.swift */; };
@@ -297,6 +302,7 @@
 		98EA12803378B742167E6A62 /* DeckColumn.swift in Sources */ = {isa = PBXBuildFile; fileRef = C7EB1426CEC2BA7BAC7D5B12 /* DeckColumn.swift */; };
 		993D2FB8C3D142F68B4D3F36 /* SideboardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E2D46FF425C462D7BE4974C4 /* SideboardView.swift */; };
 		995F9CF7DF850D626BE2C18B /* decks in Resources */ = {isa = PBXBuildFile; fileRef = 56077ECAB886B457E3E44BB8 /* decks */; };
+		99DDD8784879489685B7AD5B /* PortalAbility.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4953C74B66D6E1609EFFD26F /* PortalAbility.swift */; };
 		9A09728736306A6CE2105B59 /* StackTray.swift in Sources */ = {isa = PBXBuildFile; fileRef = DABF3F9BF3A71E4C5302557D /* StackTray.swift */; };
 		9A2E70225FC3F6F28887989F /* RevealedGroup.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3B6F76872C359C17B76B9FFC /* RevealedGroup.swift */; };
 		9B548E18A07ED52B9551EA44 /* PortraitFace.swift in Sources */ = {isa = PBXBuildFile; fileRef = 73BCBC331B89A2B5EF7F2D0B /* PortraitFace.swift */; };
@@ -354,6 +360,7 @@
 		BD80E5FD1C268A9C0A0CF529 /* ConnectionKeeper.swift in Sources */ = {isa = PBXBuildFile; fileRef = 671FA7778E0D855F77618BC5 /* ConnectionKeeper.swift */; };
 		BDE6DE99CC4CA57F71534426 /* ChatLine.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0C07209D76261481650B1C1 /* ChatLine.swift */; };
 		BEBB3865BA39E526F96C0313 /* PortalSandOrb.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3CE7C843BC83156884B57FD3 /* PortalSandOrb.swift */; };
+		BF40737A9E23A7A7F9CFA6DB /* PortalResult.swift in Sources */ = {isa = PBXBuildFile; fileRef = E039632A9F5770DED3BA7065 /* PortalResult.swift */; };
 		BF97245C340EA8AA83900968 /* NewTableButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F204A5E033D659B7F0A4590 /* NewTableButton.swift */; };
 		BF9EEC0251DCDB842DF8F400 /* SettingColumn.swift in Sources */ = {isa = PBXBuildFile; fileRef = 479AFBD6402F5171E7A8282E /* SettingColumn.swift */; };
 		BFDCE6CE6C04982762628A0C /* EngineSigningKey.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3ECAFA1D43A5DDD7867328F5 /* EngineSigningKey.swift */; };
@@ -378,7 +385,6 @@
 		C9BC3F02708B09F86176EE63 /* NextGameWaitView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E56DE0A494EBA46812BA8FD8 /* NextGameWaitView.swift */; };
 		C9CCC4D7EF032D7CBCD13B9A /* sfx-card-place-1.caf in Resources */ = {isa = PBXBuildFile; fileRef = BA66932FAC9936BA2D8E1B7E /* sfx-card-place-1.caf */; };
 		C9F7C08C27FB974D958B7DA7 /* NewTableSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9A7747F5FADDA5C44DC2CE76 /* NewTableSheet.swift */; };
-		CA8C39A59719156DB31609AD /* PortalSideOrbs.swift in Sources */ = {isa = PBXBuildFile; fileRef = 95E14642183ADED4F57EA2C9 /* PortalSideOrbs.swift */; };
 		CB040BDD268E79246C1C911C /* FormatRulesTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3D84995484C0341A30800DCB /* FormatRulesTests.swift */; };
 		CB40BDE41F653E2E1616D6E4 /* PortalLayoutInput.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2ACE279F34A97A8B923DD76 /* PortalLayoutInput.swift */; };
 		CC2E4502D7D8120B25D4DE5C /* PortalDrag.swift in Sources */ = {isa = PBXBuildFile; fileRef = ACF5FEC0896F7E91A5B4DC67 /* PortalDrag.swift */; };
@@ -450,6 +456,7 @@
 		ED3302EB4086EF8831B3BD34 /* UIColor+Scaled.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3C3249D46D094F21324C40B3 /* UIColor+Scaled.swift */; };
 		ED5DCB8F5E4A97194CA27533 /* BridgeEvent.swift in Sources */ = {isa = PBXBuildFile; fileRef = 34639339F69FB10E705EC0AC /* BridgeEvent.swift */; };
 		EE44BEB3F154DB4900A74405 /* DeckProblem.swift in Sources */ = {isa = PBXBuildFile; fileRef = 994DC5A5360A4AAEAB6AEFE4 /* DeckProblem.swift */; };
+		EE4E1BB08E6A0AD38DFB964F /* PortalLabel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 70EEC9B3F264DE6330D58683 /* PortalLabel.swift */; };
 		EE9A4E03C75DDB26675E4234 /* SoundGate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7418A0A00AD205D4B08D8F1C /* SoundGate.swift */; };
 		EF3EE996C10586E0853E52E6 /* TableCanvas.swift in Sources */ = {isa = PBXBuildFile; fileRef = E0553CDF0C997DA543994731 /* TableCanvas.swift */; };
 		EF4F275B27716594D14714E6 /* Keyword.swift in Sources */ = {isa = PBXBuildFile; fileRef = 77890228BE94711B228C69D9 /* Keyword.swift */; };
@@ -623,6 +630,7 @@
 		41ECFF15C75AE131853EA5E7 /* TableOverlaySource.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TableOverlaySource.swift; sourceTree = "<group>"; };
 		426C8C7B90AF6E406921E370 /* PortalArrowsLayer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PortalArrowsLayer.swift; sourceTree = "<group>"; };
 		42AA013C6206181FFE98FCBF /* Player.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Player.swift; sourceTree = "<group>"; };
+		42C63375B39EEE9D2625FE67 /* PortalActions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PortalActions.swift; sourceTree = "<group>"; };
 		42DE52E86712D880C4F5A22F /* SettingsTab.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsTab.swift; sourceTree = "<group>"; };
 		42F54C0036764168BC383069 /* PortalStackLayer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PortalStackLayer.swift; sourceTree = "<group>"; };
 		43F1E46224256A9082CA27D9 /* ZoneBrowser.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ZoneBrowser.swift; sourceTree = "<group>"; };
@@ -640,6 +648,7 @@
 		48FCE6FE3C1B98CFC4A7C920 /* FaceArtist.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FaceArtist.swift; sourceTree = "<group>"; };
 		49099FB8737FB613040C2158 /* PortalLayout.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PortalLayout.swift; sourceTree = "<group>"; };
 		491E4725ED6472C2FFE5F80D /* GameState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameState.swift; sourceTree = "<group>"; };
+		4953C74B66D6E1609EFFD26F /* PortalAbility.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PortalAbility.swift; sourceTree = "<group>"; };
 		4993F6FE5C1607A4416D11E4 /* TableLayout.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TableLayout.swift; sourceTree = "<group>"; };
 		49A21D94A0186A504E225699 /* PortalTilt.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PortalTilt.swift; sourceTree = "<group>"; };
 		49E62067834312C9D7B8564F /* RankingColumn.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RankingColumn.swift; sourceTree = "<group>"; };
@@ -685,6 +694,7 @@
 		5D93E177DA16129A7F93950D /* Seats.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Seats.swift; sourceTree = "<group>"; };
 		5F6046E6693B777B1BF51EE7 /* TurnCall.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TurnCall.swift; sourceTree = "<group>"; };
 		6100DF8210D0E76CB8E4AE4B /* ManaSymbol.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ManaSymbol.swift; sourceTree = "<group>"; };
+		612C9B34D2C15A6C886D7148 /* PortalVeil.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PortalVeil.swift; sourceTree = "<group>"; };
 		61769EECC24ADCB6AA42C6A6 /* PortalOrbTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PortalOrbTests.swift; sourceTree = "<group>"; };
 		6194346ABCDA36A057DD358C /* RowLayout.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RowLayout.swift; sourceTree = "<group>"; };
 		61FB5760BC0A73D2D71DAC08 /* PortalPieceItem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PortalPieceItem.swift; sourceTree = "<group>"; };
@@ -715,6 +725,7 @@
 		6E02AD8AD349DF7DD2643CED /* PortalCoinsLayer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PortalCoinsLayer.swift; sourceTree = "<group>"; };
 		6E78F5AD5976405C490A5979 /* ActionDock.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ActionDock.swift; sourceTree = "<group>"; };
 		7062FD473B2579EDB3C53825 /* WelcomeSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WelcomeSheet.swift; sourceTree = "<group>"; };
+		70EEC9B3F264DE6330D58683 /* PortalLabel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PortalLabel.swift; sourceTree = "<group>"; };
 		7112CFFA4BE1613E42929F32 /* RatedPlayer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RatedPlayer.swift; sourceTree = "<group>"; };
 		71317E207B3BD29C8C1B3FE6 /* sfx-error-soft.caf */ = {isa = PBXFileReference; path = "sfx-error-soft.caf"; sourceTree = "<group>"; };
 		713340862AD8518D3960FF49 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
@@ -798,7 +809,6 @@
 		94CEFDF4D4FF188143652551 /* PlayerAction.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlayerAction.swift; sourceTree = "<group>"; };
 		9566F6A7E2992F9CAB2EB1B0 /* PanelSurface.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PanelSurface.swift; sourceTree = "<group>"; };
 		95D26C867D561824B702FFB1 /* EngineError.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EngineError.swift; sourceTree = "<group>"; };
-		95E14642183ADED4F57EA2C9 /* PortalSideOrbs.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PortalSideOrbs.swift; sourceTree = "<group>"; };
 		9613861C49AD80B9BB06906B /* RuleText.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RuleText.swift; sourceTree = "<group>"; };
 		963092304F318D6F2B6058EA /* GameChrome.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameChrome.swift; sourceTree = "<group>"; };
 		96F38003C66E9F11F4BEA021 /* GameResult.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameResult.swift; sourceTree = "<group>"; };
@@ -884,6 +894,7 @@
 		C5946FF74DC4F12F85597B72 /* SamplePrompts.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SamplePrompts.swift; sourceTree = "<group>"; };
 		C5B97C454C63AF9B5DE4F9EE /* BrowserColumns.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BrowserColumns.swift; sourceTree = "<group>"; };
 		C65D710DDF68BAC6B85B105D /* portal-board.heic */ = {isa = PBXFileReference; path = "portal-board.heic"; sourceTree = "<group>"; };
+		C6B8FD7389B4CAE7F4A03BE1 /* PortalPill.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PortalPill.swift; sourceTree = "<group>"; };
 		C7249E610DDA3E6ACECF18CA /* DeckShelf.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeckShelf.swift; sourceTree = "<group>"; };
 		C732E3E521363C5B0BAE9F21 /* Autopilot.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Autopilot.swift; sourceTree = "<group>"; };
 		C7EB1426CEC2BA7BAC7D5B12 /* DeckColumn.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeckColumn.swift; sourceTree = "<group>"; };
@@ -912,6 +923,7 @@
 		D67917D7080EE84370CAC1C6 /* GameDiffTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameDiffTests.swift; sourceTree = "<group>"; };
 		D72519CFD0A87BA55E56A2B1 /* PortalPictures.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PortalPictures.swift; sourceTree = "<group>"; };
 		D74328BE36942C95DD2C1019 /* BridgeMessage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BridgeMessage.swift; sourceTree = "<group>"; };
+		D76EF68C762486648776105C /* PortalMulligan.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PortalMulligan.swift; sourceTree = "<group>"; };
 		D7CBFF39AA2395BCDE81090B /* sfx-timer-tick.caf */ = {isa = PBXFileReference; path = "sfx-timer-tick.caf"; sourceTree = "<group>"; };
 		D82C75498B8E447E64748B29 /* portal-land.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; path = "portal-land.jpg"; sourceTree = "<group>"; };
 		D83EED4EBC3DE96CE0141D3C /* PortalPiecesLayer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PortalPiecesLayer.swift; sourceTree = "<group>"; };
@@ -931,10 +943,12 @@
 		DE585D209BBBC2AA163FC02C /* PortalPileItem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PortalPileItem.swift; sourceTree = "<group>"; };
 		DF001532EC2DF86A1F1E1AF2 /* CardTile.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CardTile.swift; sourceTree = "<group>"; };
 		DF4030A8C135D87235EFE022 /* sfx-spell-white.caf */ = {isa = PBXFileReference; path = "sfx-spell-white.caf"; sourceTree = "<group>"; };
+		E039632A9F5770DED3BA7065 /* PortalResult.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PortalResult.swift; sourceTree = "<group>"; };
 		E0553CDF0C997DA543994731 /* TableCanvas.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TableCanvas.swift; sourceTree = "<group>"; };
 		E0B6B35737D46E3203D14C37 /* CutCorner.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CutCorner.swift; sourceTree = "<group>"; };
 		E0BCF3466840EB78329739B8 /* CardFace.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CardFace.swift; sourceTree = "<group>"; };
 		E2279D3ABAEFDBD2652581FD /* Fixtures.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Fixtures.swift; sourceTree = "<group>"; };
+		E26CE3BA6D3D46CAF8612544 /* PortalAbilityCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PortalAbilityCard.swift; sourceTree = "<group>"; };
 		E2D46FF425C462D7BE4974C4 /* SideboardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SideboardView.swift; sourceTree = "<group>"; };
 		E483CA531D5B6A53826141C2 /* BridgeRequest.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BridgeRequest.swift; sourceTree = "<group>"; };
 		E52B4EF3EF7A18D1AE88A6E7 /* SoundPlayers.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SoundPlayers.swift; sourceTree = "<group>"; };
@@ -1646,6 +1660,9 @@
 			children = (
 				16DBA4B78E58FE0A34FAA02C /* LazyPortalTable.swift */,
 				D1288A0E79298C95E4819711 /* orb.metal */,
+				4953C74B66D6E1609EFFD26F /* PortalAbility.swift */,
+				E26CE3BA6D3D46CAF8612544 /* PortalAbilityCard.swift */,
+				42C63375B39EEE9D2625FE67 /* PortalActions.swift */,
 				EDE5492FE03F58D90255F71E /* PortalArrowItem.swift */,
 				426C8C7B90AF6E406921E370 /* PortalArrowsLayer.swift */,
 				FDE53DAC55BB96777D529692 /* PortalArt.swift */,
@@ -1681,6 +1698,7 @@
 				18D2E07B5B781991ECEBF2C2 /* PortalHandLayer.swift */,
 				2A6EA399A0C770D8BDE47B93 /* PortalHandMetrics.swift */,
 				CBC76F28FFC266D30E5F7A35 /* PortalHit.swift */,
+				70EEC9B3F264DE6330D58683 /* PortalLabel.swift */,
 				91F761C3F3E799E93565333B /* PortalLandItem.swift */,
 				9C9E8564A27C9F493E9E6FC7 /* PortalLands.swift */,
 				C89152C26D20EA5C359B2FE9 /* PortalLandsLayer.swift */,
@@ -1692,6 +1710,7 @@
 				6AA1AFD41253254A8CEE6369 /* PortalManaOrbs.swift */,
 				571098A03480B8A6630D46AB /* PortalMode.swift */,
 				138E140FBB78808960C284B9 /* PortalModel.swift */,
+				D76EF68C762486648776105C /* PortalMulligan.swift */,
 				F36D426EAE693F1197FF3435 /* PortalNameTag.swift */,
 				119FA7F74F24B803602B6E83 /* PortalOrb.swift */,
 				5AC764069E411173D3D8799D /* PortalOutline.swift */,
@@ -1703,16 +1722,17 @@
 				DE585D209BBBC2AA163FC02C /* PortalPileItem.swift */,
 				71EECADA54C078DEB2AEBE4B /* PortalPilesLayer.swift */,
 				84D8401BDB619B7BD24FEF8E /* PortalPileView.swift */,
+				C6B8FD7389B4CAE7F4A03BE1 /* PortalPill.swift */,
 				B3ABB54CF5D2BE271BCD95EE /* PortalPlacedPiece.swift */,
 				21386794D18A06849B4937FE /* PortalPointer.swift */,
 				9BCBC68D4887444FBE6EFD4D /* PortalPress.swift */,
+				E039632A9F5770DED3BA7065 /* PortalResult.swift */,
 				3CE7C843BC83156884B57FD3 /* PortalSandOrb.swift */,
 				896CD33EF8BE1830480A7E81 /* PortalScenery.swift */,
 				7D6DF385BE5926F28F00B439 /* PortalScreen.swift */,
 				35DCD867C97F4DF9A97CD7C9 /* PortalScript.swift */,
 				A65511FBF3F8859E297153BA /* PortalSeatItem.swift */,
 				146DA661B83B3CFD6F8562BC /* PortalSeatLayer.swift */,
-				95E14642183ADED4F57EA2C9 /* PortalSideOrbs.swift */,
 				AD4E7D75A7957A6E27DE61E3 /* PortalSkull.swift */,
 				179BE312E951682FE5A4F30D /* PortalSky.swift */,
 				0698FABB989601E45A3C35A3 /* PortalSlot.swift */,
@@ -1724,6 +1744,7 @@
 				4B1445F880E15B0571D8415E /* PortalTheirHand.swift */,
 				49A21D94A0186A504E225699 /* PortalTilt.swift */,
 				4163D234F1D5686E569591CB /* PortalTouch.swift */,
+				612C9B34D2C15A6C886D7148 /* PortalVeil.swift */,
 				03B5B3C58778694C27F5A997 /* PortalWords.swift */,
 				E9BF250B2BA832ECAE3A9B03 /* PortalWorld.swift */,
 			);
@@ -2166,6 +2187,9 @@
 				2219AF9C98813F8D33F9608F /* PlayerStat.swift in Sources */,
 				ED186E2331630B00DD11AB3A /* PlayerStats.swift in Sources */,
 				DCEE511D805CA0AD3FCCD8AD /* PlayersColumn.swift in Sources */,
+				99DDD8784879489685B7AD5B /* PortalAbility.swift in Sources */,
+				6E284752344FFAAFABB76866 /* PortalAbilityCard.swift in Sources */,
+				6BEF03CCA73A502AFA5CDD2B /* PortalActions.swift in Sources */,
 				3863E6DB6BF4A837179ED7DF /* PortalArrowItem.swift in Sources */,
 				A8394BA3BBF56B0AC9231B26 /* PortalArrowsLayer.swift in Sources */,
 				4B380E2EE72061B0358BCE76 /* PortalArt.swift in Sources */,
@@ -2201,6 +2225,7 @@
 				F4A21A554A51E71F792A4DDE /* PortalHandLayer.swift in Sources */,
 				24E4DF537921A3FFC58F491B /* PortalHandMetrics.swift in Sources */,
 				B021461C88A52D8CB3036133 /* PortalHit.swift in Sources */,
+				EE4E1BB08E6A0AD38DFB964F /* PortalLabel.swift in Sources */,
 				6EF5B587F0223F59A99D2335 /* PortalLandItem.swift in Sources */,
 				C2002529294ECF147658C7D8 /* PortalLandTile.swift in Sources */,
 				2B9F192D07074BD614B2EFBD /* PortalLandView.swift in Sources */,
@@ -2212,6 +2237,7 @@
 				53D6407B4D4BCED2D31F5423 /* PortalManaOrbs.swift in Sources */,
 				0F14257D92680A75F6B30724 /* PortalMode.swift in Sources */,
 				CF3DA28A691C63EB752D4E71 /* PortalModel.swift in Sources */,
+				129C2DAF3860DF88DAAFC922 /* PortalMulligan.swift in Sources */,
 				605E703788B88A6DBC17C115 /* PortalNameTag.swift in Sources */,
 				0722C4EEEBAECD811A5125B8 /* PortalOrb.swift in Sources */,
 				56A79E63FCB111AA169EB650 /* PortalOutline.swift in Sources */,
@@ -2223,16 +2249,17 @@
 				7145AAAC51875730C545CF63 /* PortalPileItem.swift in Sources */,
 				D0031804C9B84E3B716449B5 /* PortalPileView.swift in Sources */,
 				ADC0D4F59C3929B853A7E6BF /* PortalPilesLayer.swift in Sources */,
+				26F5022F904EE723A83CB615 /* PortalPill.swift in Sources */,
 				37F53AAF83B78F7CF9775ECA /* PortalPlacedPiece.swift in Sources */,
 				7A9E69FAFF65C533D3D156A2 /* PortalPointer.swift in Sources */,
 				37A680FEB2349FBB27785517 /* PortalPress.swift in Sources */,
+				BF40737A9E23A7A7F9CFA6DB /* PortalResult.swift in Sources */,
 				BEBB3865BA39E526F96C0313 /* PortalSandOrb.swift in Sources */,
 				CC412821071C012C5372FE35 /* PortalScenery.swift in Sources */,
 				DDD6FF8BADE7828A3BD9E6C6 /* PortalScreen.swift in Sources */,
 				4D1942DB559820C8B80518F5 /* PortalScript.swift in Sources */,
 				9557E73AD00AA6971D04E920 /* PortalSeatItem.swift in Sources */,
 				B629E16D92A28F3CA6AA4BA7 /* PortalSeatLayer.swift in Sources */,
-				CA8C39A59719156DB31609AD /* PortalSideOrbs.swift in Sources */,
 				2DD4E649D3F871B18FECE7E4 /* PortalSkull.swift in Sources */,
 				D093400D7B15B5905D66383C /* PortalSky.swift in Sources */,
 				60F2216BC858B3F43804CCE4 /* PortalSlot.swift in Sources */,
@@ -2244,6 +2271,7 @@
 				CE83465D9FEDE80793BA4B46 /* PortalTheirHand.swift in Sources */,
 				134F64771345C3625700C0A6 /* PortalTilt.swift in Sources */,
 				45A367BEFDB90AD73A245DB3 /* PortalTouch.swift in Sources */,
+				5962B9907FC3AD0534379334 /* PortalVeil.swift in Sources */,
 				31AC4A4AFB7FC53B72779DE6 /* PortalWords.swift in Sources */,
 				A20DFAE5B0D09B8CA03D1EE7 /* PortalWorld.swift in Sources */,
 				9B548E18A07ED52B9551EA44 /* PortraitFace.swift in Sources */,

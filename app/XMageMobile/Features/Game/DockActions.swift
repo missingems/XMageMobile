@@ -19,10 +19,10 @@ nonisolated struct DockActions: Equatable, Sendable {
             switch mode {
             case .attack:
                 let count = state.attackerIds.intersection(myCreatures).count
-                primary = DockAction(title: count > 0 ? "Attack with \(count)" : "No Attacks", command: .done)
+                primary = DockAction(title: count > 0 ? "\(count) Attacker\(count == 1 ? "" : "s")" : "No Attacks", command: .done)
             case .block:
                 let count = state.blockerIds.intersection(myCreatures).count
-                primary = DockAction(title: count > 0 ? "Block with \(count)" : "No Blocks", command: .done)
+                primary = DockAction(title: count > 0 ? "\(count) Blocker\(count == 1 ? "" : "s")" : "No Blocks", command: .done)
             case .priority:
                 let lateStep = state.step == GameStep.POSTCOMBAT_MAIN.rawValue || state.step == GameStep.END_TURN.rawValue
                 let title = !state.stack.isEmpty ? "Resolve" : state.isMyTurn && lateStep ? "End Turn" : "Next"

@@ -5,6 +5,7 @@ enum PortalLayout {
     static let myCoin: (x: CGFloat, up: CGFloat) = (-416, -334)
     static let theirCoin: (x: CGFloat, up: CGFloat) = (-536, 568)
     static let orb: (x: CGFloat, up: CGFloat) = (465, 110)
+    static let action: (x: CGFloat, y: CGFloat) = (306, 226)
     static let stackCentre: (x: CGFloat, y: CGFloat) = (216, 290)
 
     static func make(_ input: PortalLayoutInput) -> PortalContents {
@@ -117,9 +118,13 @@ enum PortalLayout {
         }
 
         contents.stack = state.stack.enumerated().compactMap { index, card in
+            let ability = PortalAbility.of(card, in: state)
+            let choosing = index == 0 && card.controllerId == me.id && input.prompt?.kind == .target
             let item = PortalStackItem(id: card.id, art: stackArt(card, in: state), mine: card.controllerId == me.id, depth: index,
-                                       outline: targets.contains(card.id) || (card.choosable && input.prompt != nil) ? .target : nil,
-                                       label: label("On the stack", card, attacking: false, blocking: false, count: 1))
+                                       outline: targets.contains(card.id) || (card.choosable && input.prompt != nil) ? .target : choosing ? .playable : nil,
+                                       label: ability.map { "On the stack, \($0.name) ability, \($0.rule)" }
+                                           ?? label("On the stack", card, attacking: false, blocking: false, count: 1),
+                                       ability: ability)
             return index < 5 || item.outline != nil ? item : nil
         }
         for item in contents.stack {
@@ -206,10 +211,11 @@ enum PortalLayout {
     }
 
     private static func stackArt(_ card: Card, in state: GameState) -> PortalArt {
-        if card.isAbility, let source = card.sourceId, let origin = state.card(withId: source) {
-            return PortalArt(origin)
-        }
-        return PortalArt(card)
+        guard let ability = PortalAbility.of(card, in: state) else { return PortalArt(card) }
+        if let source = card.sourceId, let origin = state.card(withId: source) { return PortalArt(origin) }
+        var art = PortalArt(card)
+        art.name = ability.name
+        return art
     }
 
     private static func piles(of player: Player, mine: Bool, state: GameState, frame: PortalFrame, targets: Set<String>,

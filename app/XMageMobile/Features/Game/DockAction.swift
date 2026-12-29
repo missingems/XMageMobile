@@ -4,6 +4,7 @@ nonisolated struct DockAction: Equatable, Sendable {
         case answer(Bool)
         case special
         case reopen
+        case cancelSkip
         case perform(PlayerAction)
         case none
     }

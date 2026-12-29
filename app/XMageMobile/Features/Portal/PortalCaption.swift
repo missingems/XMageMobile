@@ -40,7 +40,7 @@ struct PortalCaption: View {
     }
 
     private var text: String? {
-        guard model.orb.tap != .openFan, let prompt = model.prompt else { return nil }
+        guard let prompt = model.prompt else { return nil }
         switch model.mode {
         case .priority, .attack, .block: return nil
         default:

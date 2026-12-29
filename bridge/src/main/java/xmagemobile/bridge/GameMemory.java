@@ -24,7 +24,7 @@ final class GameMemory {
 
     private static final Pattern CASTS = Pattern.compile("^Commander (\\d+) times? played from the command zone");
     private static final Pattern DAMAGE = Pattern.compile("^Commander did (\\d+) combat damage to player (.+?)\\.?$");
-    private static final Pattern CAST_LOG = Pattern.compile("^(.+?) casts .*?\\[([0-9a-f]{3})]");
+    private static final Pattern CAST_LOG = Pattern.compile("^(.+?) casts (.+?) \\[[0-9a-f]{3}]");
 
     private static final class Commander {
         private String name;
@@ -36,6 +36,7 @@ final class GameMemory {
 
     private final Map<UUID, Map<UUID, Commander>> commanders = new LinkedHashMap<>();
     private final Map<String, String> casters = new ConcurrentHashMap<>();
+    private final Map<UUID, String> spellCasters = new ConcurrentHashMap<>();
     private final Map<UUID, UUID> firstPriority = new ConcurrentHashMap<>();
 
     void observeLog(String text) {
@@ -165,7 +166,8 @@ final class GameMemory {
                 }
             }
         } else {
-            String name = casters.get(card.getId().toString().substring(0, 3));
+            String name = spellCasters.computeIfAbsent(card.getId(),
+                    id -> card.getName() == null ? null : casters.get(card.getName()));
             if (name != null) {
                 for (PlayerView p : view.getPlayers()) {
                     if (p.getName().equals(name)) {
