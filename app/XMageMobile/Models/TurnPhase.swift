@@ -19,9 +19,9 @@ nonisolated enum TurnPhase: Int, CaseIterable, Comparable, Sendable {
         switch self {
         case .upkeep: "Upkeep"
         case .draw: "Draw"
-        case .main: "Main"
+        case .main: "Main I"
         case .combat: "Combat"
-        case .main2: "Main 2"
+        case .main2: "Main II"
         case .end: "End"
         }
     }

@@ -21,19 +21,19 @@ struct PortalOrbTests {
     @Test func theOrbShowsOnlyThePhase() {
         let state = Fixtures.state(players)
         let closed = orb(select(.priority), state: state)
-        #expect(closed.word == "Main")
+        #expect(closed.word == "Main I")
         #expect(closed.tap == .openFan)
         #expect(closed.action?.title == "Next")
         #expect(closed.sides.isEmpty)
         let open = orb(select(.priority), state: state, isFanned: true)
-        #expect(open.word == "Main")
+        #expect(open.word == "Main I")
         #expect(open.tap == .closeFan)
     }
 
     @Test func aStackIsResolvedWithTheButton() {
         let state = Fixtures.state(players, stack: [Fixtures.card("s", ["Instant"])])
         let shown = orb(select(.priority), state: state)
-        #expect(shown.word == "Main")
+        #expect(shown.word == "Main I")
         #expect(shown.action?.title == "Resolve")
         #expect(shown.tap == .none)
     }
@@ -45,7 +45,7 @@ struct PortalOrbTests {
         #expect(!none.isAmber)
         let one = orb(select(.attack), state: Fixtures.state(players, combat: combat))
         #expect(one.action?.title == "1 Attacker")
-        #expect(one.word == "Main")
+        #expect(one.word == "Main I")
         #expect(one.isAmber)
     }
 
@@ -62,7 +62,7 @@ struct PortalOrbTests {
         #expect(held.isHeld)
         #expect(!held.isThinking)
         let thinking = orb(nil, state: state, isThinking: true, previous: held)
-        #expect(thinking.word == "Main")
+        #expect(thinking.word == "Main I")
         #expect(thinking.isThinking)
         #expect(thinking.action == nil)
     }
