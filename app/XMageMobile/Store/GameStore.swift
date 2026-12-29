@@ -326,9 +326,9 @@ final class GameStore {
     }
     #endif
 
-    func skip(to phase: TurnPhase, mine: Bool) {
+    func skip(to phase: TurnPhase, mine: Bool, passesTurn: Bool = false) {
         guard let game, let prompt, prompt.isPriority else { return }
-        let target = SkipTarget(mine: mine, phase: phase, fromTurn: game.turn, seenAttackers: game.attackerIds)
+        let target = SkipTarget(mine: mine, phase: phase, fromTurn: game.turn, seenAttackers: game.attackerIds, passesTurn: passesTurn)
         skipTarget = target
         send(.setStops(target.stops(adding: stops)))
         respond(.respondBoolean(false))
@@ -654,6 +654,7 @@ final class GameStore {
             if prompt == nil, game?.priorityPlayerId != state.priorityPlayerId { waitingSince = .now }
             clockReadAt = .now
             game = state.marking(prompt)
+            if skipTarget?.isOver(in: state) == true { cancelSkip() }
             if phase != .playing { phase = .playing }
         case let .prompt(next):
             if passesWhileSkipping(next) { break }

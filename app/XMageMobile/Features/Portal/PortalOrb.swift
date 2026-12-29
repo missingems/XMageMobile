@@ -21,7 +21,7 @@ nonisolated struct PortalOrb: Equatable, Sendable {
         var orb = PortalOrb(isThinking: isThinking && prompt == nil, isMine: state.isMyTurn, phase: phase)
         if let phase { orb.word = phase.title }
         if let skip {
-            orb.action = DockAction(title: "To \(skip.title)", command: .cancelSkip, tone: .secondary)
+            orb.action = DockAction(title: skip.passesTurn ? "Passing Turn" : "To \(skip.title)", command: .cancelSkip, tone: .secondary)
             return orb
         }
         guard let prompt else {

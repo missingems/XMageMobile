@@ -9,7 +9,7 @@ struct PortalChoice: View {
             .resizable()
             .frame(width: 150 * unit, height: 58 * unit)
             .overlay {
-                PortalLegend(title: entry.title, isMine: entry.mine, size: 15 * unit)
+                PortalLegend(title: entry.title, isMine: entry.isBlue, size: 15 * unit)
                     .frame(width: 108 * unit)
             }
             .opacity(entry.isPast ? 0.45 : 1)

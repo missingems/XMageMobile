@@ -17,6 +17,10 @@ struct PortalFanView: View {
                     .onTapGesture { touch.felt() }
                     .accessibilityLabel("Close phases")
                     .transition(.opacity)
+                PortalLegend(title: "Yield to", isMine: true, size: 14 * unit)
+                    .accessibilityAddTraits(.isHeader)
+                    .position(x: at.x - 152 * unit, y: at.y - (CGFloat(entries.count) / 2 + 0.28) * 47 * unit)
+                    .transition(.opacity)
                 ForEach(Array(entries.enumerated()), id: \.element.id) { i, entry in
                     let t = CGFloat(i) - CGFloat(entries.count - 1) / 2
                     Button {
@@ -28,7 +32,7 @@ struct PortalFanView: View {
                     .buttonStyle(PortalPress())
                     .disabled(entry.isPast || entry.isNow)
                     .accessibilityElement(children: .ignore)
-                    .accessibilityLabel("Skip to \(entry.title)\(entry.isNow ? ", current phase" : entry.isPast ? ", passed" : "")")
+                    .accessibilityLabel("\(entry.passesTurn ? "" : "Yield to ")\(entry.title)\(entry.isNow ? ", current phase" : entry.isPast ? ", passed" : "")")
                     .position(x: at.x - 152 * unit, y: at.y + t * 47 * unit)
                     .transition(.asymmetric(
                         insertion: .scale(scale: 0.4, anchor: .trailing).combined(with: .opacity)

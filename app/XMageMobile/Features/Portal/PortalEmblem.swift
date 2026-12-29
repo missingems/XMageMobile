@@ -21,9 +21,11 @@ struct PortalEmblem: View {
         } primaryAction: {
             touch.tapOrb()
         }
-        .buttonStyle(PortalKey(title: orb.word, isMine: orb.isMine, isThinking: orb.isThinking && scenePhase == .active, frame: frame))
+        .buttonStyle(PortalKey(title: orb.word, isMine: orb.isMine, isThinking: orb.isThinking && scenePhase == .active,
+                                opensList: orb.tap != .none, frame: frame))
         .menuOrder(.fixed)
         .accessibilityLabel((orb.isMine ? "" : "Their ") + orb.word + (orb.isThinking ? ", opponent is thinking" : ""))
+        .accessibilityHint(orb.tap == .openFan ? "Choose a step to yield to" : "")
         .position(x: at.x, y: at.y)
     }
 }

@@ -377,7 +377,7 @@ final class PortalTouch {
         withAnimation(.snappy(duration: 0.25)) { model.isFanned = false }
         SoundBox.shared.play(.buttonPrimary)
         Haptics.light()
-        store?.skip(to: entry.phase, mine: entry.mine)
+        store?.skip(to: entry.phase, mine: entry.mine, passesTurn: entry.passesTurn)
     }
 
     func released(_ released: PortalTarget) {

@@ -33,7 +33,7 @@ Games of exactly two players use a SwiftUI table; three and four players keep th
 - Every choice (Next, Resolve, attackers, blockers, Cancel) sits on the buttons in `PortalActions`; the phase button (`PortalKey`) only shows the phase. It is rendered in Blender with the board, up and pressed, lit blue for you and red for them.
 - Abilities on the stack use `PortalAbilityCard`. Drag from it to choose a target, or tap the target.
 - The avatar of the player whose turn it is glows (blue for you, red for them); there is no turn banner.
-- Tapping the phase button opens a button per phase (`PortalChoice`); passed phases are dimmed. Choosing one sets a `SkipTarget`, which passes priority until that phase. It stops for a new attack, a spell or any other question.
+- A small arrow on the phase button shows when it can be opened. Tapping it opens "Yield to" with a button per phase (`PortalChoice`); passed phases are dimmed. The last one is Pass Turn (My Turn while the opponent plays): it adds no extra stop and ends when the turn changes. Choosing one sets a `SkipTarget`, which passes priority until that phase. It stops for a new attack, a spell or any other question.
 - The phase button pulses while the opponent thinks. The clocks are XMage's own time per player (`GameClock`), chosen in New Table (30 minutes by default).
 - `PortalMana` reads what a land makes from its rules text. While paying, only lands that can pay the remaining cost are lit.
 - XMage tells a player about a concede only once their open question is answered.

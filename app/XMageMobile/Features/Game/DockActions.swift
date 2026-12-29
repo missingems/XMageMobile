@@ -3,7 +3,7 @@ nonisolated struct DockActions: Equatable, Sendable {
     var secondary: [DockAction]
 
     static func make(prompt: Prompt?, mode: Prompt.Mode?, state: GameState) -> DockActions {
-        let skip = DockAction(title: state.isMyTurn ? "End Turn" : "To My Turn",
+        let skip = DockAction(title: state.isMyTurn ? "Pass Turn" : "To My Turn",
                               command: .perform(state.isMyTurn ? .passUntilNextTurn : .passUntilMyNextTurn), tone: .secondary)
         guard let prompt else {
             return DockActions(primary: DockAction(title: "Waiting", command: .none), secondary: [skip])
@@ -25,9 +25,9 @@ nonisolated struct DockActions: Equatable, Sendable {
                 primary = DockAction(title: count > 0 ? "\(count) Blocker\(count == 1 ? "" : "s")" : "No Blocks", command: .done)
             case .priority:
                 let lateStep = state.step == GameStep.POSTCOMBAT_MAIN.rawValue || state.step == GameStep.END_TURN.rawValue
-                let title = !state.stack.isEmpty ? "Resolve" : state.isMyTurn && lateStep ? "End Turn" : "Next"
+                let title = !state.stack.isEmpty ? "Resolve" : state.isMyTurn && lateStep ? "Pass Turn" : "Next"
                 primary = DockAction(title: title, command: .done)
-                if !(title == "End Turn") { secondary.append(skip) }
+                if !(title == "Pass Turn") { secondary.append(skip) }
             default:
                 primary = DockAction(title: prompt.doneLabel ?? "Done", command: .done)
             }

@@ -6,15 +6,18 @@ nonisolated struct SkipTarget: Hashable, Sendable {
     let fromTurn: Int
     var seenAttackers: Set<String> = []
     var attackPassedOn: Int?
+    var passesTurn = false
 
     var title: String { mine ? phase.title : "Their \(phase.title)" }
 
     func stops(adding standard: TurnStops) -> TurnStops {
         var stops = standard
-        guard let step = phase.stop else { return stops }
+        guard !passesTurn, let step = phase.stop else { return stops }
         if mine { stops.yours.insert(step) } else { stops.theirs.insert(step) }
         return stops
     }
+
+    func isOver(in state: GameState) -> Bool { passesTurn && state.turn > fromTurn }
 
     func answer(to prompt: Prompt, mode: Prompt.Mode?, in state: GameState) -> Answer {
         guard let now = TurnPhase(step: state.step), state.turn <= fromTurn + 1, state.stack.isEmpty else { return .stop }

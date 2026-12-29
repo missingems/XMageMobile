@@ -92,7 +92,8 @@ struct PortalOrbTests {
         #expect(entries.count == 7)
         #expect(entries.filter(\.isPast).map(\.phase) == [.upkeep, .draw, .main])
         #expect(entries.filter(\.isNow).map(\.phase) == [.combat])
-        #expect(entries.last?.title == "Their Turn")
+        #expect(entries.last?.title == "Pass Turn")
+        #expect(entries.last?.passesTurn == true)
         #expect(PortalFanEntry.entries(myTurn: false, now: .main).last?.title == "My Turn")
     }
 }

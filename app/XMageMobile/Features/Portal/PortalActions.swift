@@ -25,7 +25,7 @@ struct PortalActions: View {
                     }
                 }
                 .buttonStyle(PortalPill(tone: action.command == .cancelSkip ? .dark : orb.isAmber ? .amber : .blue, height: height, width: 136 * k))
-                .accessibilityHint(action.command == .cancelSkip ? "Stops skipping" : "")
+                .accessibilityHint(action.command == .cancelSkip ? "Stops yielding" : "")
                 .disabled(orb.isHeld)
                 .opacity(orb.isHeld ? 0.45 : 1)
                 .transition(.scale(scale: 0.7).combined(with: .opacity))

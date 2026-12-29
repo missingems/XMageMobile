@@ -56,6 +56,15 @@ struct SkipTargetTests {
         #expect(target.answer(to: priority, mode: .attack, in: state("DECLARE_ATTACKERS")) == .stop)
     }
 
+    @Test func passingTheTurnAddsNoStopAndEndsWithTheTurn() {
+        let pass = SkipTarget(mine: false, phase: .upkeep, fromTurn: 1, passesTurn: true)
+        #expect(pass.stops(adding: .standard) == .standard)
+        #expect(pass.answer(to: priority, mode: .priority, in: state("POSTCOMBAT_MAIN")) == .pass)
+        #expect(pass.answer(to: priority, mode: .priority, in: state("END_TURN", turn: 2, myTurn: false)) == .stop)
+        #expect(!pass.isOver(in: state("END_TURN")))
+        #expect(pass.isOver(in: state("UPKEEP", turn: 2, myTurn: false)))
+    }
+
     @Test func titleAndStopsFollowTheSide() {
         let theirs = SkipTarget(mine: false, phase: .draw, fromTurn: 1)
         #expect(theirs.title == "Their Draw")

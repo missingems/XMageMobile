@@ -4,6 +4,7 @@ struct PortalKey: ButtonStyle {
     let title: String
     let isMine: Bool
     let isThinking: Bool
+    let opensList: Bool
     let frame: PortalFrame
 
     static let picture = CGRect(x: 1873, y: 595, width: 412, height: 195)
@@ -20,7 +21,7 @@ struct PortalKey: ButtonStyle {
                 .offset(x: frame.w / 2 + (Self.picture.midX - 1212) / 2.4 * k - frame.see(seat).x,
                         y: frame.h / 2 + (Self.picture.midY - 840) / 2.4 * k - frame.see(seat).y)
                 .animation(.easeInOut(duration: 0.3), value: isMine)
-            PortalLegend(title: title, isMine: isMine, size: max(17 * k, 13), isPulsing: isThinking)
+            PortalLegend(title: title, isMine: isMine, size: max(17 * k, 13), isPulsing: isThinking, opensList: opensList)
                 .frame(width: size.width, height: size.height)
                 .projectionEffect(frame.plane(at: seat, size: size, z: isDown ? 7 : 13))
         }
