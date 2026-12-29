@@ -21,17 +21,20 @@ nonisolated struct ScryfallCard: Decodable, Sendable {
     struct Face: Decodable, Sendable {
         let name: String
         let imageURIs: Images?
+        var artist: String?
 
         enum CodingKeys: String, CodingKey {
-            case name
+            case name, artist
             case imageURIs = "image_uris"
         }
     }
 
     let imageURIs: Images?
     let cardFaces: [Face]?
+    var artist: String?
 
     enum CodingKeys: String, CodingKey {
+        case artist
         case imageURIs = "image_uris"
         case cardFaces = "card_faces"
     }
@@ -42,5 +45,9 @@ nonisolated struct ScryfallCard: Decodable, Sendable {
             return face.imageURIs?.url(for: variant)
         }
         return imageURIs?.url(for: variant) ?? faces.first?.imageURIs?.url(for: variant)
+    }
+
+    func artist(forFaceNamed name: String) -> String? {
+        cardFaces?.first { $0.name.caseInsensitiveCompare(name) == .orderedSame }?.artist ?? artist ?? cardFaces?.first?.artist
     }
 }

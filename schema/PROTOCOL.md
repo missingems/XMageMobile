@@ -12,7 +12,7 @@ A field that has no value is usually sent as `null`; some are left out (marked `
 | `reconnect` | `server`?, `port`?, `username`?, `resumeToken`? | Log in again with the last `connect` and pick the game up. The optional fields are for a bridge that has no earlier `connect` (see Reconnecting) |
 | `disconnect` | | Leave everything and log out |
 | `startAIGame` | `deck` or `deckText`+`deckName`, `gameType`?, `opponents` 1–3, `opponentDecks`?, `opponentDeck`?, `deckType`? | Create a table against the computer and start it |
-| `createTable` | `deck` or `deckText`+`deckName`, `name`, `password`, `bestOf` 1 or 3, `rated`, `gameType`?, `seats` 2–4, `computers` 0–3, `computerDecks`?, `deckType`?, `autoStart`? (default true) | Create a table and take a seat. With `autoStart` it starts when full, otherwise it waits for `startTable`. A computer without a named deck gets a random one in Freeform Unlimited, and a copy of yours in any other format |
+| `createTable` | `deck` or `deckText`+`deckName`, `name`, `password`, `bestOf` 1 or 3, `rated`, `minutes`? (time per player for the match, rounded up to a limit XMage offers; 0 = none), `bufferSeconds`? (free time before the clock runs), `gameType`?, `seats` 2–4, `computers` 0–3, `computerDecks`?, `deckType`?, `autoStart`? (default true) | Create a table and take a seat. With `autoStart` it starts when full, otherwise it waits for `startTable`. A computer without a named deck gets a random one in Freeform Unlimited, and a copy of yours in any other format |
 | `joinTable` | `tableId`, `password`, `deck` or `deckText`+`deckName` | Take a seat |
 | `startTable` | | Start your own full table |
 | `leaveTable` | | Leave the waiting room (the owner removes the table) |
@@ -82,7 +82,7 @@ After `leaveGame` the bridge sends no more `game` or `prompt` messages for that 
 `stateId` increases with every `game` message of a bridge session. `commander` turns true once a commander has been seen.
 In `revealed`, `lookedAt` and `hand` cards carry only `id`, `set`, `number`.
 
-`Player`: `id`, `name`, `life`, `libraryCount`, `handCount`, `isYou`, `isActive`, `hasPriority`, `hasLeft`, `isMonarch`, `hasInitiative`, `choosable`, `avatar`, `secondsLeft` (`null` without a match clock), `manaPool` (`{W,U,B,R,G,C}`), `counters` (`[{name,count}]`), `battlefield`, `graveyard`, `exile` (`[Card]`), `command` (`[{id,name,set,number,rules,playable,choosable}]`, what is in the command zone now), `companion` (`[Card]`), `commanders`.
+`Player`: `id`, `name`, `life`, `libraryCount`, `handCount`, `isYou`, `isActive`, `hasPriority`, `hasLeft`, `isMonarch`, `hasInitiative`, `choosable`, `avatar`, `secondsLeft` (`null` without a match clock), `bufferLeft`, `timerActive` (only with a clock; the app counts down between updates), `manaPool` (`{W,U,B,R,G,C}`), `counters` (`[{name,count}]`), `battlefield`, `graveyard`, `exile` (`[Card]`), `command` (`[{id,name,set,number,rules,playable,choosable}]`, what is in the command zone now), `companion` (`[Card]`), `commanders`.
 
 `commanders`: `[{id,name,set,number,casts,tax,damage:[{playerId,amount}]}]`. It stays filled when the commander leaves the command zone. `tax` is `2 × casts`. `damage` is the combat damage this commander has dealt, per player hit. XMage only reports casts and damage in the card's rules text, so they update when the card is next visible and may trail by one update.
 

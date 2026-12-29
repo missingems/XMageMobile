@@ -184,6 +184,7 @@ struct RootView: View {
                 computers: defaults.integer(forKey: "autoComputers"),
                 bestOf: defaults.integer(forKey: "autoBestOf") > 1 ? 3 : 1,
                 rated: defaults.bool(forKey: "autoRated"),
+                minutes: defaults.integer(forKey: "autoMinutes"),
                 startsWhenFull: true))
             return true
         case "join":

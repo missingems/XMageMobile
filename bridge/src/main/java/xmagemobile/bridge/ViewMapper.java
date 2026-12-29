@@ -186,7 +186,11 @@ final class ViewMapper {
         o.addProperty("choosable", targets.contains(p.getPlayerId()));
         o.addProperty("hasInitiative", p.isInitiative());
         o.addProperty("avatar", p.getUserData() == null ? 0 : p.getUserData().getAvatarId());
-        o.addProperty("secondsLeft", view.getPriorityTime() > 0 ? p.getPriorityTimeLeftSecs() : null);
+        if (view.getPriorityTime() > 0) {
+            o.addProperty("secondsLeft", p.getPriorityTimeLeftSecs());
+            o.addProperty("bufferLeft", p.getBufferTimeLeft());
+            o.addProperty("timerActive", p.isTimerActive());
+        }
         o.add("commanders", memory.commanders(p.getPlayerId(), view));
 
         ManaPoolView pool = p.getManaPool();

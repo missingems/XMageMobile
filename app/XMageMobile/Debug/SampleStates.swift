@@ -188,5 +188,68 @@ enum SampleStates {
         }
         return game([mine] + others, hand: myHand, turn: 9, commander: true)
     }
+
+    static var payingMana: GameState {
+        var mine = me
+        mine.battlefield = mine.battlefield.map { card in
+            var copy = card
+            if card.isLand, !card.isTapped { copy.playable = true }
+            return copy
+        }
+        mine.manaPool.B = 1
+        var spell = S.card("s-bowmasters", "Orcish Bowmasters", ["Creature"], ["B"], pt: ("1", "1"))
+        spell.controllerId = "me"
+        return game([mine, them], hand: myHand.filter { $0.id != "h-bowmasters" }, stack: [spell])
+    }
+
+    static var targeting: GameState {
+        var bolt = S.card("s-push", "Fatal Push", ["Instant"], ["B"])
+        bolt.controllerId = "me"
+        return game([me, them], hand: myHand, stack: [bolt])
+    }
+
+    static var waiting: GameState {
+        var state = game([me, them], hand: myHand, active: "them")
+        state.priorityPlayerId = "them"
+        return state
+    }
+
+    static var clocked: GameState {
+        var mine = me
+        mine.secondsLeft = 754
+        mine.timerActive = true
+        var theirs = them
+        theirs.secondsLeft = 48
+        theirs.timerActive = false
+        return game([mine, theirs], hand: myHand)
+    }
+
+    static var full: GameState {
+        var mine = me
+        mine.life = 123
+        var creatures = crowd("me", creatures: 12, others: 3, landCount: 0)
+        var equipment = S.card("m-clamp", "Skullclamp", ["Artifact"], [])
+        equipment.attachedTo = creatures[0].id
+        var aura = S.card("m-aura", "Rancor", ["Enchantment"], ["G"])
+        aura.attachedTo = creatures[0].id
+        creatures[1].counters = [Counter(name: "+1/+1", count: 2), Counter(name: "stun", count: 1)]
+        creatures[2].faceDown = true
+        var token = S.creature("t-1", "Orc Army", "B", 1, 1)
+        token.isToken = true
+        var twin = token
+        twin = S.creature("t-2", "Orc Army", "B", 1, 1)
+        twin.isToken = true
+        let names = ["Plains", "Island", "Swamp", "Mountain", "Forest", "Wastes"]
+        let lands = names.enumerated().flatMap { index, name in
+            (0...index % 3).map { S.land("me-land-\(name)\($0)", name, tapped: $0 == 1) }
+        }
+        mine.battlefield = creatures + [equipment, aura, token, twin] + lands
+        var theirs = them
+        theirs.life = -4
+        theirs.battlefield = crowd("them", creatures: 11, others: 4, landCount: 10)
+        theirs.counters = [Counter(name: "poison", count: 4)]
+        return game([mine, theirs], hand: myHand + [S.land("h-2", "Plains"), S.card("h-3", "Wrath of God", ["Sorcery"], ["W"]),
+                                                    S.card("h-4", "Counterspell", ["Instant"], ["U"])], turn: 12)
+    }
 }
 #endif

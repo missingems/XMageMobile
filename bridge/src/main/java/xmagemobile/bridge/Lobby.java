@@ -3,6 +3,7 @@ package xmagemobile.bridge;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
 import mage.cards.decks.DeckCardLists;
+import mage.constants.MatchBufferTime;
 import mage.constants.MatchTimeLimit;
 import mage.constants.MultiplayerAttackOption;
 import mage.constants.RangeOfInfluence;
@@ -165,6 +166,8 @@ final class Lobby {
         }
         options.setWinsNeeded(Json.integer(json, "bestOf", 1) >= 3 ? 2 : 1);
         options.setRated(Json.bool(json, "rated", false));
+        options.setMatchTimeLimit(timeLimit(Json.integer(json, "minutes", 0)));
+        options.setMatchBufferTime(bufferTime(Json.integer(json, "bufferSeconds", 0)));
         options.setPassword(password);
 
         TableView table = s.createTable(link.roomId(), options);
@@ -389,6 +392,20 @@ final class Lobby {
         options.setQuitRatio(100);
         options.setMinimumRating(0);
         return options;
+    }
+
+    static MatchTimeLimit timeLimit(int minutes) {
+        return Arrays.stream(MatchTimeLimit.values())
+                .filter(limit -> limit.getPrioritySecs() >= minutes * 60)
+                .findFirst()
+                .orElse(MatchTimeLimit.MIN_120);
+    }
+
+    static MatchBufferTime bufferTime(int seconds) {
+        return Arrays.stream(MatchBufferTime.values())
+                .filter(buffer -> buffer.getBufferSecs() >= seconds)
+                .findFirst()
+                .orElse(MatchBufferTime.SEC__30);
     }
 
     private Optional<DeckCardLists> deck(JsonObject json, boolean commander) {

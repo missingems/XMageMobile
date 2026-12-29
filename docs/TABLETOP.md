@@ -23,6 +23,17 @@ Two typefaces: Volkhov Bold for titles, card names, numbers and buttons, and Tab
 
 Motion: springs with real weight, short (0.18–0.45 s), one overshoot at most. Cards tilt with drag velocity. Creatures land with a thump, dust and a tiny camera kick. Nothing blocks input for longer than 0.5 s. Respect Reduce Motion (fades instead of flights, no camera kick).
 
+## Two-player table (`app/XMageMobile/Features/Portal`)
+
+Games of exactly two players use a SwiftUI table; three and four players keep the wooden RealityKit table (`WoodTableScreen`).
+
+- `PortalModel` turns each `GameState` and `Prompt` into plain items through `PortalLayout`. `PortalTouch` handles taps and drags, `PortalGestures` tracks the finger.
+- The words in the life and phase globes are bent and lit by `orb.metal` (`etched`).
+- Tapping the phase globe opens the numbered phases; passed phases are dimmed. Choosing one sets a `SkipTarget`, which passes priority until that phase. It stops for a new attack, a spell or any other question.
+- Sand in the globe means the opponent is thinking. The clocks are XMage's own time per player (`GameClock`), chosen in New Table (30 minutes by default).
+- `PortalMana` reads what a land makes from its rules text. While paying, only lands that can pay the remaining cost are lit.
+- XMage tells a player about a concede only once their open question is answered.
+
 ## World
 
 RealityKit, `RealityView`, virtual camera. **1 unit = 10 cm.** Card = 0.63 × 0.88 × 0.012, corner radius 0.035. Table surface is the plane y = 0, +x right, +z toward the player, origin at the centre of the playing surface. The camera looks down about 58° and keeps the whole table edge visible at the far side, with a strip of backdrop.
@@ -65,7 +76,7 @@ App → bridge
 | type | fields |
 |---|---|
 | `startAIGame` | `deck` or `deckText` + `deckName`, `gameType`, `opponents` (1–3), `opponentDecks` |
-| `createTable` | adds `deckText`, `deckName`, `gameType`, `seats` (2–4), `computers` (0–3), `computerDecks` |
+| `createTable` | adds `deckText`, `deckName`, `gameType`, `minutes`, `bufferSeconds`, `seats` (2–4), `computers` (0–3), `computerDecks` |
 | `joinTable` | adds `deckText`, `deckName` |
 | `chatWatch` | `channel` = `lobby`, `on` |
 | `chatSend` | `channel` = `lobby` / `table` / `game`, `text` |
@@ -82,7 +93,7 @@ Bridge → app
 | `game` | see below |
 | `prompt` | adds `mode` = `priority` / `attack` / `block` / null, `isPriority`, `specialLabel` for "All attack" |
 
-`GameState` adds `commander` (bool), `stateId` (increasing int). `Player` adds `commanders`: `[{id, name, set, number, casts, damage: [{playerId, amount}]}]`, `hasInitiative`, `avatar` (int), `secondsLeft`. `Card` in `stack` always carries `controllerId` and `sourceId`; every card carries `colorIdentity` when known.
+`GameState` adds `commander` (bool), `stateId` (increasing int). `Player` adds `commanders`: `[{id, name, set, number, casts, damage: [{playerId, amount}]}]`, `hasInitiative`, `avatar` (int), `secondsLeft`, `bufferLeft`, `timerActive`. `Card` in `stack` always carries `controllerId` and `sourceId`; every card carries `colorIdentity` when known.
 
 ## Engine packs (OTA)
 

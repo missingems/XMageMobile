@@ -14,7 +14,15 @@ final class GameStore {
     private(set) var username: String?
     private(set) var decks: [String] = []
     private(set) var game: GameState?
-    private(set) var prompt: Prompt?
+    private(set) var prompt: Prompt? {
+        didSet {
+            guard (prompt == nil) != (oldValue == nil) || waitingSince == nil && prompt == nil else { return }
+            waitingSince = prompt == nil ? .now : nil
+        }
+    }
+    private(set) var waitingSince: Date?
+    private(set) var skipTarget: SkipTarget?
+    private var clockReadAt = Date.now
     private(set) var waitingText: String?
     private(set) var log: [LogLine] = []
     private(set) var banner: String?
@@ -318,6 +326,42 @@ final class GameStore {
     }
     #endif
 
+    func skip(to phase: TurnPhase, mine: Bool) {
+        guard let game, let prompt, prompt.isPriority else { return }
+        let target = SkipTarget(mine: mine, phase: phase, fromTurn: game.turn, seenAttackers: game.attackerIds)
+        skipTarget = target
+        send(.setStops(target.stops(adding: stops)))
+        respond(.respondBoolean(false))
+    }
+
+    func cancelSkip() {
+        guard skipTarget != nil else { return }
+        skipTarget = nil
+        send(.setStops(stops))
+    }
+
+    private func passesWhileSkipping(_ next: Prompt) -> Bool {
+        guard let skipTarget, let game else { return false }
+        guard skipTarget.answer(to: next, mode: next.mode, in: game) == .pass else {
+            cancelSkip()
+            return false
+        }
+        if next.mode == .attack { self.skipTarget?.attackPassedOn = game.turn }
+        send(.respondBoolean(false))
+        return true
+    }
+
+    func clock(for player: Player) -> GameClock? {
+        guard let seconds = player.secondsLeft else { return nil }
+        let isMine = player.id == game?.me?.id
+        guard result == nil else {
+            return GameClock(seconds: seconds, buffer: 0, isRunning: false, readAt: clockReadAt)
+        }
+        let isAsked = isMine && prompt != nil
+        let isRunning = isMine ? isAsked || player.timerActive == true : prompt == nil && player.timerActive == true
+        return GameClock(seconds: seconds, buffer: player.bufferLeft ?? 0, isRunning: isRunning, readAt: clockReadAt)
+    }
+
     func payMana(_ symbol: String) {
         guard let kind = prompt?.kind, kind == .mana || kind == .xmana else { return }
         respond(.respondManaType(symbol))
@@ -431,6 +475,7 @@ final class GameStore {
 
     private func resetGame() {
         resumeCheck?.cancel()
+        cancelSkip()
         game = nil
         prompt = nil
         presentedPrompt = nil
@@ -545,6 +590,7 @@ final class GameStore {
                     phase = .lobby
                     send(.watchTables(true))
                 }
+                skipTarget = nil
                 send(.setStops(stops))
             case "reconnecting":
                 isReconnecting = true
@@ -564,6 +610,7 @@ final class GameStore {
             matchup = (deck, opponent)
         case let .gameStarted(_, _, online):
             resumeCheck?.cancel()
+            cancelSkip()
             acceptsTable = false
             let remembered = pendingLogin.flatMap { ResumeTicket.load(for: $0).isOnlineMatch }
             isOnlineMatch = online ?? (waitingTable != nil || isOnlineMatch || remembered == true)
@@ -604,9 +651,13 @@ final class GameStore {
         case let .game(state):
             resumeCheck?.cancel()
             matchStats.record(state, previous: game)
+            if prompt == nil, game?.priorityPlayerId != state.priorityPlayerId { waitingSince = .now }
+            clockReadAt = .now
             game = state.marking(prompt)
             if phase != .playing { phase = .playing }
         case let .prompt(next):
+            if passesWhileSkipping(next) { break }
+            if prompt == nil, game?.me?.timerActive != true { clockReadAt = .now }
             prompt = next
             game = game?.marking(next)
             waitingText = nil
@@ -641,6 +692,7 @@ final class GameStore {
         case let .gameOver(text):
             showBanner(text)
         case let .gameEnd(won, info, matchInfo):
+            cancelSkip()
             prompt = nil
             presentedPrompt = nil
             let matchContinues = isOnlineMatch && matchInfo.localizedStandardContains("need")

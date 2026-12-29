@@ -27,6 +27,12 @@ struct NewTableSheet: View {
                     Text("One Game").tag(1)
                     Text("Best of 3").tag(3)
                 }
+                Picker("Time per Player", selection: $draft.minutes) {
+                    ForEach(TableDraft.clocks, id: \.self) { minutes in
+                        Text(minutes == 0 ? "No Limit" : "\(minutes) Minutes").tag(minutes)
+                    }
+                }
+                Toggle("Ranked", isOn: $draft.isRanked).disabled(!draft.canBeRanked)
                 SecureField("Password (Optional)", text: $draft.password)
             }
             .navigationTitle("New Table")

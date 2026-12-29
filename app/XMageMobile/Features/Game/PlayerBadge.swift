@@ -4,6 +4,7 @@ struct PlayerBadge: View {
     let player: Player
     let state: GameState
     let isMine: Bool
+    let clock: GameClock?
     let unit: CGFloat
     let isFocused: Bool
     let action: () -> Void
@@ -45,6 +46,7 @@ struct PlayerBadge: View {
         }
         .overlay(alignment: .topLeading) {
             VStack(alignment: .leading, spacing: 2) {
+                time
                 ForEach(rows(stats, per: 2), id: \.first!.id) { row in
                     HStack(spacing: 2) {
                         ForEach(row) { chip($0) }
@@ -71,9 +73,16 @@ struct PlayerBadge: View {
             .padding(3 * unit)
             .background { HUDPlate(fill: player.isActive ? Theme.slate : Theme.panelDark, radius: 21 * unit, edge: isFocused ? Theme.gold : Theme.lineDark) }
             HStack(spacing: 2) {
+                time
                 ForEach(stats) { chip($0) }
             }
             .fixedSize()
+        }
+    }
+
+    @ViewBuilder private var time: some View {
+        if let clock {
+            PortalClockText(clock: clock, size: 14 * unit).padding(.horizontal, 3)
         }
     }
 

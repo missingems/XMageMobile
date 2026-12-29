@@ -1,0 +1,44 @@
+import SwiftUI
+
+nonisolated struct PortalFrame: Equatable, Sendable {
+    let w: CGFloat
+    let h: CGFloat
+    let k: CGFloat
+    let e: CGFloat
+    let c: CGFloat
+    let m: CGFloat = 0.8
+
+    init(_ size: CGSize) {
+        w = size.width
+        h = size.height
+        k = min(size.width / 951, size.height / 669)
+        e = sin(35 * .pi / 180) / (1025 * max(k, 0.01))
+        c = cos(35 * .pi / 180)
+    }
+
+    func seat(_ x: CGFloat, _ up: CGFloat) -> CGPoint {
+        CGPoint(x: w / 2 + x * k, y: h / 2 - up * k)
+    }
+
+    func see(_ point: CGPoint) -> CGPoint {
+        let up = h / 2 - point.y
+        let q = 1 + up * e
+        return CGPoint(x: w / 2 + m * (point.x - w / 2) / q, y: h / 2 - m * up * c / q)
+    }
+
+    func unsee(_ point: CGPoint) -> CGPoint {
+        let y = h / 2 - point.y
+        let up = y / (m * c - y * e)
+        return CGPoint(x: w / 2 + (point.x - w / 2) * (1 + up * e) / m, y: h / 2 - up)
+    }
+
+    func spot(_ x: CGFloat, _ up: CGFloat) -> CGPoint {
+        see(seat(x, up))
+    }
+
+    func tilt(_ z: CGFloat = 0) -> PortalTilt {
+        let a = 1 - z * k * c * e / sin(35 * .pi / 180) + e * h / 2
+        return PortalTilt(m11: m, m21: -e * w / 2, m31: w / 2 * (a - m), m22: m * c - e * h / 2,
+                          m32: h / 2 * (a - m * c) - m * z * k * sin(35 * .pi / 180), m23: -e, m33: a)
+    }
+}

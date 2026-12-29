@@ -27,6 +27,11 @@ nonisolated struct OnlineTable: Codable, Identifiable, Hashable, Sendable {
     }
 
 
+    var minutes: Int? {
+        guard let match = info.firstMatch(of: /Time:\s*(\d+)\s*m/), let minutes = Int(match.1), minutes > 0 else { return nil }
+        return minutes
+    }
+
     var bestOf: Int {
         guard let match = info.firstMatch(of: /Wins:\s*(\d+)/), let wins = Int(match.1), wins > 1 else { return 1 }
         return wins * 2 - 1

@@ -2,7 +2,7 @@ import RealityKit
 import SwiftUI
 
 @Observable
-final class TableModel {
+final class TableModel: TableOverlaySource {
     private(set) var layout: TableLayout?
     private(set) var viewport = TableViewport(size: .zero)
     private(set) var floaters: [Floater] = []
@@ -123,16 +123,7 @@ final class TableModel {
         #endif
     }
 
-    var mode: Prompt.Mode? {
-        guard let prompt, prompt.kind == .select else { return nil }
-        if let mode = prompt.mode { return mode }
-        if prompt.isPriority { return .priority }
-        switch state?.step.flatMap(GameStep.init(rawValue:)) {
-        case .DECLARE_ATTACKERS where state?.isMyTurn == true: return .attack
-        case .DECLARE_BLOCKERS where state?.isMyTurn == false: return .block
-        default: return .other
-        }
-    }
+    var mode: Prompt.Mode? { prompt?.selectMode(in: state) }
 
     func screenPoint(of id: String) -> CGPoint? {
         guard let layout else { return nil }

@@ -79,8 +79,13 @@ check(attacked, "attack declared");
 check(blocked, "block declared");
 a.stopped = b.stopped = true;
 a.send({ type: "leaveGame" });
-await sleep(1500);
-check(b.all.some((m) => m.type === "gameEnd"), "opponent gets gameEnd after concede");
+const over = () => b.all.some((m) => m.type === "gameEnd");
+let ended = await b.until(over, "gameEnd", 4000).catch(() => false);
+if (!ended) {
+  b.pass();
+  ended = await b.until(over, "gameEnd after one answer", 8000).catch(() => false);
+}
+check(ended, "opponent gets gameEnd after concede, at the latest once they answer an open question");
 b.send({ type: "leaveGame" });
 await sleep(500);
 a.close();

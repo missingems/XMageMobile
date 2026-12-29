@@ -131,7 +131,8 @@ struct PlayersColumn: View {
                 guard router.tableID == TableDraft.id, router.draft == draft, router.deckID == deck, store.phase == .lobby else { return }
                 store.createTable(TableSetup(deck: choice, gameType: store.gameType(for: draft.format, seats: draft.seats),
                                              deckType: draft.format, name: table.title, password: draft.password.isEmpty ? nil : draft.password,
-                                             seats: draft.seats, computers: draft.computers, computerDecks: rivals, bestOf: draft.bestOf))
+                                             seats: draft.seats, computers: draft.computers, computerDecks: rivals, bestOf: draft.bestOf,
+                                             rated: draft.countsForRanking, minutes: draft.minutes))
             }
         } else {
             store.joinTable(table, deck: choice, password: table.passworded ? password : nil)

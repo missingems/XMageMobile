@@ -12,6 +12,14 @@ struct TableRow: View {
                         if table.passworded {
                             Image(systemName: "lock.fill").imageScale(.small).accessibilityLabel("Needs a password")
                         }
+                        if table.rated {
+                            Label("Ranked", systemImage: "trophy.fill")
+                                .labelStyle(.titleAndIcon)
+                                .imageScale(.small)
+                                .foregroundStyle(.tint)
+                                .layoutPriority(1)
+                            Text("·")
+                        }
                         Text(detail).lineLimit(1)
                     }
                     .font(.subheadline)
@@ -24,6 +32,10 @@ struct TableRow: View {
     }
 
     private var detail: String {
-        table.bestOf > 1 ? "\(table.format) · Best of \(table.bestOf)" : table.format
+        var parts: [String] = []
+        if let minutes = table.minutes { parts.append("\(minutes) min") }
+        if table.bestOf > 1 { parts.append("Best of \(table.bestOf)") }
+        parts.append(table.format)
+        return parts.joined(separator: " · ")
     }
 }

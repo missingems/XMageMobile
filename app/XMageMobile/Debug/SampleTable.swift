@@ -1,9 +1,21 @@
 #if DEBUG
 enum SampleTable: String {
     case duel, busy, commander4, commander3, clash, crammed, attack, block, stack, empty
+    case mana, target, waiting, clock, full, commanderduel
 
-    var prompt: Prompt {
+    var prompt: Prompt? {
         switch self {
+        case .waiting:
+            return nil
+        case .mana:
+            var prompt = Prompt(kind: .mana, message: "Pay {1}{B} for Orcish Bowmasters")
+            prompt.mode = .other
+            return prompt
+        case .target:
+            var prompt = Prompt(kind: .target, message: "Select any target")
+            prompt.required = true
+            prompt.targetIds = ["o-guide", "o-goblin", "o-chandra", "them"]
+            return prompt
         case .attack:
             var prompt = Prompt(kind: .select, message: "Select attackers")
             prompt.mode = .attack
@@ -44,6 +56,12 @@ enum SampleTable: String {
         case .block: SampleStates.block
         case .stack: SampleStates.stacked
         case .empty: SampleStates.empty
+        case .mana: SampleStates.payingMana
+        case .target: SampleStates.targeting
+        case .waiting: SampleStates.waiting
+        case .clock: SampleStates.clocked
+        case .full: SampleStates.full
+        case .commanderduel: SampleStates.commander(opponents: 1)
         }
     }
 }

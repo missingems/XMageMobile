@@ -1,6 +1,6 @@
 import SwiftUI
 
-struct PlayerStat: Identifiable {
+nonisolated struct PlayerStat: Identifiable, Equatable {
     let id: String
     let symbol: String
     let text: String
