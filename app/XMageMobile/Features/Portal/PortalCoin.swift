@@ -10,6 +10,10 @@ struct PortalCoin: View, Equatable {
             && a.seat.isLegal == b.seat.isLegal && a.active == b.active && a.size == b.size
     }
 
+    private var glow: Color {
+        seat.isLegal || seat.mine ? PortalStyle.accent : PortalStyle.danger
+    }
+
     private var tones: [Color] {
         let found = seat.colors.map(ManaIdentity.color)
         if found.isEmpty { return [Theme.slate, Theme.night] }
@@ -25,11 +29,17 @@ struct PortalCoin: View, Equatable {
             .overlay {
                 if seat.isLegal || active {
                     Circle()
-                        .inset(by: -size * 0.12)
-                        .stroke(seat.isLegal ? PortalStyle.accent : .white.opacity(0.9), lineWidth: seat.isLegal ? 5 : 3)
-                        .shadow(color: seat.isLegal ? PortalStyle.accent : .white, radius: 6)
+                        .inset(by: -size * 0.1)
+                        .stroke(seat.isLegal ? PortalStyle.accent : .white, lineWidth: size * 0.065)
+                        .shadow(color: glow, radius: size * 0.05)
+                        .shadow(color: glow, radius: size * 0.16)
+                        .shadow(color: glow, radius: size * 0.16)
+                        .transition(.scale(scale: 1.7).combined(with: .opacity))
                 }
             }
+            .brightness(active || seat.isLegal ? 0 : -0.22)
+            .saturation(active || seat.isLegal ? 1 : 0.6)
+            .animation(.spring(duration: 0.55, bounce: 0.2), value: active)
     }
 
     @ViewBuilder private var face: some View {

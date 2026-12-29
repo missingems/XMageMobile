@@ -18,7 +18,7 @@ struct PortalScreen: View {
                     let frame = model.frame
                     let unit = max(frame.k, 0.8)
                     GameOverlays(source: model, chrome: chrome, height: frame.h, unit: unit, leading: 16, trailing: 16, top: 90 * unit,
-                                 ribbon: CGPoint(x: frame.w / 2, y: frame.h * 0.4), hasHub: false, isPortal: true)
+                                 ribbon: CGPoint(x: frame.w / 2, y: frame.h * 0.4), hasHub: false)
                 }
             }
             .onAppear { touch.store = store }

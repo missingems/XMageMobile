@@ -23,7 +23,6 @@ final class PortalModel: TableOverlaySource {
     private(set) var canPayPool = false
     private(set) var targetsHand: Set<String> = []
     private(set) var isPaying = false
-    private(set) var turnCall: TurnCall?
     private(set) var hits: [PortalHit] = []
     private(set) var shakes = 0
     private(set) var named: String?
@@ -31,6 +30,7 @@ final class PortalModel: TableOverlaySource {
     var inspected: Card?
     var zone: ZoneRequest?
     var floaters: [Floater] { [] }
+    var turnCall: TurnCall? { nil }
     var isFanned = false {
         didSet {
             guard isFanned != oldValue else { return }
@@ -51,7 +51,6 @@ final class PortalModel: TableOverlaySource {
     @ObservationIgnored private var dropped: [String: PortalSlot] = [:]
     @ObservationIgnored private var startingLife = 20
     @ObservationIgnored private var director = PortalDirector()
-    @ObservationIgnored private var turnTask: Task<Void, Never>?
     @ObservationIgnored private var nameTask: Task<Void, Never>?
 
     var mode: Prompt.Mode? { prompt?.selectMode(in: state) }
@@ -184,16 +183,6 @@ final class PortalModel: TableOverlaySource {
         Task { [weak self] in
             try? await Task.sleep(for: .seconds(1.3))
             self?.hits.removeAll { $0.id == hit.id }
-        }
-    }
-
-    func callTurn(_ call: TurnCall) {
-        turnCall = call
-        turnTask?.cancel()
-        turnTask = Task { [weak self] in
-            try? await Task.sleep(for: .seconds(1.4))
-            guard !Task.isCancelled else { return }
-            self?.turnCall = nil
         }
     }
 

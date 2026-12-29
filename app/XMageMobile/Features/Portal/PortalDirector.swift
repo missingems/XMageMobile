@@ -46,8 +46,7 @@ struct PortalDirector {
                 Haptics.rigid(0.7)
             case .blocked:
                 sounds.play(.cardPlace, volume: 0.8)
-            case let .turn(mine, number):
-                model.callTurn(TurnCall(mine: mine, name: state.player(withId: state.activePlayerId)?.name ?? "Opponent", number: number))
+            case let .turn(mine, _):
                 sounds.play(mine ? .yourTurn : .opponentTurn)
                 if mine { Haptics.success() }
             }

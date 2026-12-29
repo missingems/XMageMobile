@@ -11,6 +11,7 @@ struct PortalEngraving: ViewModifier, Animatable {
     var quiet: CGFloat = 0
     var flash: CGFloat = 0
     var sand: CGFloat = 0
+    var solid: CGFloat = 0
 
     var animatableData: AnimatablePair<CGFloat, AnimatablePair<CGFloat, CGFloat>> {
         get { .init(level, .init(hue, quiet)) }
@@ -27,7 +28,7 @@ struct PortalEngraving: ViewModifier, Animatable {
             .background(.white.opacity(0.002))
             .layerEffect(ShaderLibrary.etched(.float2(ball.size), .float2(ball.mid), .float2(ball.reach), .float(tilt), .float(1),
                                               .float(level), .float(phase), .float(swell), .float(hue), .float(quiet), .float(flash),
-                                              .float(sand), .image(PortalPictures.table(art))),
+                                              .float(sand), .float(solid), .image(PortalPictures.table(art))),
                          maxSampleOffset: ball.size)
             .overlay { PortalPictures.table("shine-\(art)").resizable() }
             .allowsHitTesting(false)

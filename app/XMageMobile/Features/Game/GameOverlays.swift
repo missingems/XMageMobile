@@ -10,7 +10,6 @@ struct GameOverlays<Source: TableOverlaySource>: View {
     let top: CGFloat
     let ribbon: CGPoint
     let hasHub: Bool
-    var isPortal = false
 
     @Environment(GameStore.self) private var store
 
@@ -20,13 +19,11 @@ struct GameOverlays<Source: TableOverlaySource>: View {
                 FloaterLabel(floater: floater, unit: unit)
             }
             if let call = source.turnCall, call.mine || !hasHub {
-                Group {
-                    if isPortal { PortalTurnCall(call: call, unit: unit) } else { TurnRibbon(call: call, unit: unit) }
-                }
-                .id(call.id)
-                .position(ribbon)
-                .allowsHitTesting(false)
-                .transition(.scale(scale: 0.7).combined(with: .opacity))
+                TurnRibbon(call: call, unit: unit)
+                    .id(call.id)
+                    .position(ribbon)
+                    .allowsHitTesting(false)
+                    .transition(.scale(scale: 0.7).combined(with: .opacity))
             }
             if let peek = chrome.peek, source.inspected == nil, source.zone == nil {
                 RevealPeek(group: peek, unit: unit) { chrome.reveal(peek, in: source) }

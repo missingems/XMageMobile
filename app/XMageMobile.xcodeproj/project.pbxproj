@@ -234,7 +234,6 @@
 		763C675E4B29C0C8DE5A220E /* CardCrop.swift in Sources */ = {isa = PBXBuildFile; fileRef = F038A7156A05829EC6E1EC51 /* CardCrop.swift */; };
 		763F5EB9815D2598895464FD /* sfx-button-down.caf in Resources */ = {isa = PBXBuildFile; fileRef = DE15844DDBAAE1406C796A0B /* sfx-button-down.caf */; };
 		764A29CB866D17B63FB17C01 /* portal-shine-bloodme.png in Resources */ = {isa = PBXBuildFile; fileRef = 3676B19F7099D338621FC18F /* portal-shine-bloodme.png */; };
-		766D9CE6C8059048897BDC82 /* PortalTurnCall.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F6C6C815382853AD31087DA /* PortalTurnCall.swift */; };
 		76A725569567DE4BA949ABD1 /* GameScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 586F398A4A0508D82B6A106F /* GameScreen.swift */; };
 		78641BB02B098C2107C50141 /* RankingColumn.swift in Sources */ = {isa = PBXBuildFile; fileRef = 49E62067834312C9D7B8564F /* RankingColumn.swift */; };
 		78FFF2BB6CDF08DC93FA4F02 /* PileSpot.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3E9EA252608AF8CF6AADA61C /* PileSpot.swift */; };
@@ -785,7 +784,6 @@
 		8DDB5E27360D9518A3BB4961 /* GameType.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameType.swift; sourceTree = "<group>"; };
 		8DF067C1152D064B3247AB21 /* BrowserView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BrowserView.swift; sourceTree = "<group>"; };
 		8F204A5E033D659B7F0A4590 /* NewTableButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NewTableButton.swift; sourceTree = "<group>"; };
-		8F6C6C815382853AD31087DA /* PortalTurnCall.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PortalTurnCall.swift; sourceTree = "<group>"; };
 		900DB187B2A82AEA7BFA3E21 /* FoldersColumn.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FoldersColumn.swift; sourceTree = "<group>"; };
 		9068A157DDC648AC426FCF77 /* ChatChannel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChatChannel.swift; sourceTree = "<group>"; };
 		914B9042883EC17A0C1D2F93 /* TableHub.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TableHub.swift; sourceTree = "<group>"; };
@@ -1726,7 +1724,6 @@
 				4B1445F880E15B0571D8415E /* PortalTheirHand.swift */,
 				49A21D94A0186A504E225699 /* PortalTilt.swift */,
 				4163D234F1D5686E569591CB /* PortalTouch.swift */,
-				8F6C6C815382853AD31087DA /* PortalTurnCall.swift */,
 				03B5B3C58778694C27F5A997 /* PortalWords.swift */,
 				E9BF250B2BA832ECAE3A9B03 /* PortalWorld.swift */,
 			);
@@ -2247,7 +2244,6 @@
 				CE83465D9FEDE80793BA4B46 /* PortalTheirHand.swift in Sources */,
 				134F64771345C3625700C0A6 /* PortalTilt.swift in Sources */,
 				45A367BEFDB90AD73A245DB3 /* PortalTouch.swift in Sources */,
-				766D9CE6C8059048897BDC82 /* PortalTurnCall.swift in Sources */,
 				31AC4A4AFB7FC53B72779DE6 /* PortalWords.swift in Sources */,
 				A20DFAE5B0D09B8CA03D1EE7 /* PortalWorld.swift in Sources */,
 				9B548E18A07ED52B9551EA44 /* PortraitFace.swift in Sources */,

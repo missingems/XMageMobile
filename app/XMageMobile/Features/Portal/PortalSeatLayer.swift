@@ -34,7 +34,7 @@ struct PortalSeatLayer: View {
             .contentShape(.circle)
             .onTapGesture { touch.tap(.seat(seat.id)) }
             .accessibilityElement()
-            .accessibilityLabel("\(seat.mine ? "You" : seat.name), \(seat.life) life, \(seat.handCount) cards in hand\(seat.isLegal ? ", can be chosen" : "")")
+            .accessibilityLabel("\(seat.mine ? "You" : seat.name), \(seat.life) life, \(seat.handCount) cards in hand\(seat.isActive ? ", taking a turn" : "")\(seat.isLegal ? ", can be chosen" : "")")
             .accessibilityAddTraits(.isButton)
             .position(point)
     }

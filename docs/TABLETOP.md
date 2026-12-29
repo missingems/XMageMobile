@@ -28,7 +28,9 @@ Motion: springs with real weight, short (0.18–0.45 s), one overshoot at most. 
 Games of exactly two players use a SwiftUI table; three and four players keep the wooden RealityKit table (`WoodTableScreen`).
 
 - `PortalModel` turns each `GameState` and `Prompt` into plain items through `PortalLayout`. `PortalTouch` handles taps and drags, `PortalGestures` tracks the finger.
+- The board is a spaceship: white hull with blue light on your side, dark hull with red light on theirs, a window onto the drifting world between them.
 - The words in the life and phase globes are bent and lit by `orb.metal` (`etched`).
+- The avatar of the player whose turn it is glows (blue for you, red for them); there is no turn banner.
 - Tapping the phase globe opens the numbered phases; passed phases are dimmed. Choosing one sets a `SkipTarget`, which passes priority until that phase. It stops for a new attack, a spell or any other question.
 - Sand in the globe means the opponent is thinking. The clocks are XMage's own time per player (`GameClock`), chosen in New Table (30 minutes by default).
 - `PortalMana` reads what a land makes from its rules text. While paying, only lands that can pay the remaining cost are lit.

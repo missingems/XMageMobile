@@ -11,7 +11,7 @@ static float2 wrap(float2 d, float tilt, float2 half_, float2 reach, float grow)
     return half_ + float2(lon * cos(lat), lat) * reach / grow;
 }
 
-[[ stitchable ]] half4 etched(float2 p, SwiftUI::Layer words, float2 size, float2 mid, float2 reach, float tilt, float grow, float level, float phase, float swell, float hue, float quiet, float flash, float sand, texture2d<half> orb) {
+[[ stitchable ]] half4 etched(float2 p, SwiftUI::Layer words, float2 size, float2 mid, float2 reach, float tilt, float grow, float level, float phase, float swell, float hue, float quiet, float flash, float sand, float solid, texture2d<half> orb) {
     constexpr sampler s(address::clamp_to_zero, filter::linear);
     float2 d = (p - mid) / reach;
     float l = length(d);
@@ -47,7 +47,8 @@ static float2 wrap(float2 d, float tilt, float2 half_, float2 reach, float grow)
     half cut = half(ink), glow = half(clamp(lit, 0.0, 1.0)), dark = half(clamp(-lit, 0.0, 1.0)) * (0.35h + 0.65h * cut);
     half fade = half(1 - quiet * 0.35);
     half3 frost = mix(half3(0.93h, 0.95h, 1.0h), min(back.rgb * 1.7h + 0.50h, 1.0h), half(wet) * 0.62h);
-    half fill = cut * mix(0.50h, 0.74h, half(wet)) * fade;
+    frost = mix(frost, half3(1.0h, 0.93h, 0.88h) * half(0.80 + 0.20 * sqrt(max(1 - l * l, 0.0))), half(solid));
+    half fill = cut * mix(mix(0.50h, 0.74h, half(wet)), 0.94h, half(solid)) * fade;
     o = half4(mix(o.rgb, frost, fill), max(o.a, fill));
     half shade = dark * 0.80h * fade;
     o = half4(o.rgb * (1 - shade), max(o.a, shade * 0.8h));
