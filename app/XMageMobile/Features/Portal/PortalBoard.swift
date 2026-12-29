@@ -36,7 +36,7 @@ struct PortalBoard: View {
                 .frame(width: frame.w, height: frame.h)
                 .projectionEffect(frame.tilt(11).plane)
                 .allowsHitTesting(false)
-            PortalDiceLayer(model: model)
+            PortalLifeLayer(model: model)
             PortalSeatLayer(model: model, touch: touch)
         }
     }
