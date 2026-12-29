@@ -121,7 +121,7 @@ struct WoodTableScreen: View {
                 }
                 .accessibilityLabel("Chat")
                 TableMenuButton(unit: unit, revealed: state.revealed ?? [], onLog: { chrome.showsLog = true },
-                                onConcede: { chrome.confirmsConcede = true }, onReveal: { chrome.reveal($0, in: model) })
+                                onConcede: { chrome.confirmsConcede = true }, onLeave: { chrome.confirmsLeave = true }, onReveal: { chrome.reveal($0, in: model) })
             }
             .fixedSize()
             .frame(width: viewport.width - metrics.topTrailing, height: 40 * unit, alignment: .trailing)

@@ -19,5 +19,6 @@ struct ShellSample {
     var prompt: Prompt?
     var sideboarding: SideboardSession?
     var result: GameResult?
+    var isAwaitingNextGame = false
 }
 #endif

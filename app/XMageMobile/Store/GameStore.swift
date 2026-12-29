@@ -322,6 +322,7 @@ final class GameStore {
         prompt = sample.prompt
         presentedPrompt = sample.prompt.flatMap { $0.needsSheet ? $0 : nil }
         sideboarding = sample.sideboarding
+        isAwaitingNextGame = sample.isAwaitingNextGame
         result = sample.result
     }
     #endif

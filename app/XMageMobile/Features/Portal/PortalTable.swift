@@ -26,9 +26,11 @@ struct PortalTable: View {
             PortalStackLayer(model: model, touch: touch)
             PortalArrowsLayer(model: model)
             PortalFanView(model: model, touch: touch)
-            PortalEmblem(model: model, touch: touch, chrome: chrome, revealed: revealed)
+            PortalEmblem(model: model, touch: touch)
             PortalActions(model: model, touch: touch)
             PortalChatButton(chrome: chrome, size: max(34 * frame.k, 30))
+                .position(x: frame.w - 40 * frame.k - 8 - max(44 * frame.k, 40), y: 32 * frame.k + 4)
+            PortalMenuButton(model: model, chrome: chrome, revealed: revealed, size: max(34 * frame.k, 30))
                 .position(x: frame.w - 40 * frame.k - 8, y: 32 * frame.k + 4)
             PortalBurstsLayer(model: model)
         }

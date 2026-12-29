@@ -20,7 +20,6 @@ struct SideboardView: View {
 
     private var mainCount: Int { main.reduce(0) { $0 + $1.count } }
     private var sideCount: Int { side.reduce(0) { $0 + $1.count } }
-    private var isChanged: Bool { main != Self.sorted(session.main) }
 
     private var problem: String? {
         if mainCount < session.mainCount {
@@ -33,31 +32,36 @@ struct SideboardView: View {
     }
 
     var body: some View {
-        ZStack {
-            RoomBackdrop(dim: 0.25)
-            VStack(spacing: 8) {
-                header
-                HStack(spacing: 12) {
-                    SideboardPile(title: "Main Deck", cards: main,
-                                  onMove: { move($0, toSideboard: true) }, onZoom: { zoomed = $0 })
-                    SideboardPile(title: "Sideboard", cards: side, emptyText: "This deck has no sideboard.",
-                                  onMove: { move($0, toSideboard: false) }, onZoom: { zoomed = $0 })
-                        .frame(width: 260)
+        GeometryReader { proxy in
+            let k = PortalFrame(proxy.size).k
+            ZStack {
+                PortalVeil(tint: PortalStyle.accent)
+                VStack(spacing: 18 * k) {
+                    header(k)
+                    HStack(alignment: .top, spacing: 28 * k) {
+                        SideboardPile(title: "Main Deck", cards: main, unit: k,
+                                      onMove: { move($0, toSideboard: true) }, onZoom: { zoomed = $0 })
+                        Rectangle().fill(.white.opacity(0.14)).frame(width: 1)
+                        SideboardPile(title: "Sideboard", cards: side, unit: k, emptyText: "No sideboard",
+                                      onMove: { move($0, toSideboard: false) }, onZoom: { zoomed = $0 })
+                            .frame(width: max(74 * k, 54) * 3 + 20 * k)
+                    }
+                    Text(problem ?? store.sideboardMessage ?? "Tap a card to swap it. Hold to read it.")
+                        .font(.system(size: max(15 * k, 13), weight: .medium))
+                        .foregroundStyle(problem == nil && store.sideboardMessage == nil ? .white.opacity(0.6) : PortalStyle.danger)
                 }
-                Text(problem ?? store.sideboardMessage ?? "Tap a card to move one copy. Hold to read it.")
-                    .font(.body(13, weight: .bold))
-                    .foregroundStyle(problem == nil && store.sideboardMessage == nil ? Theme.paper.opacity(0.75) : Theme.rose)
-            }
-            .padding(.horizontal, 14)
-            .padding(.vertical, 8)
-            if let zoomed {
-                CardZoom(card: zoomed) { self.zoomed = nil }
-            }
-            if confirmsLeave {
-                LeaveMatchPanel(onStay: { confirmsLeave = false }, onLeave: { store.leaveGame() })
+                .foregroundStyle(.white)
+                .padding(.horizontal, 32 * k)
+                .padding(.top, 24 * k)
+                .padding(.bottom, 20 * k)
+                if let zoomed {
+                    CardZoom(card: zoomed) { self.zoomed = nil }
+                }
             }
         }
-        .presentationBackground(Theme.ink)
+        .ignoresSafeArea()
+        .leaveMatchAlert(isPresented: $confirmsLeave, onLeave: store.leaveGame)
+        .presentationBackground(.clear)
         .interactiveDismissDisabled()
         .task(id: session.deadline) {
             let wait = session.deadline.timeIntervalSinceNow - Self.autoSubmitLead
@@ -73,28 +77,32 @@ struct SideboardView: View {
         }
     }
 
-    private var header: some View {
+    private func header(_ k: CGFloat) -> some View {
         ZStack {
-            VStack(spacing: 0) {
-                Ribbon(title: "Sideboarding", size: 20)
-                HStack(spacing: 6) {
+            VStack(spacing: 4 * k) {
+                Text("Sideboarding")
+                    .font(PortalStyle.font(max(34 * k, 24)))
+                    .accessibilityAddTraits(.isHeader)
+                HStack(spacing: 6 * k) {
                     if let previous = session.previousGame {
-                        Text(previous.won ? "You won that one ·" : "They took that one ·")
+                        Text(previous.won ? "You won the last game" : "You lost the last game")
+                        Text("·")
                     }
-                    Image(systemName: "hourglass")
                     Text(timerInterval: Date.now...max(session.deadline, .now), countsDown: true)
                         .monospacedDigit()
-                        .frame(width: 44, alignment: .leading)
                 }
-                .font(.body(13, weight: .bold))
-                .foregroundStyle(Theme.gold)
+                .font(.system(size: max(16 * k, 13), weight: .medium))
+                .opacity(0.8)
+                .fixedSize()
             }
-            HStack {
-                CloseButton(label: "Leave match") { confirmsLeave = true }
+            HStack(spacing: 12 * k) {
                 Spacer()
-                Button(store.isSubmittingDeck ? "Sending…" : isChanged ? "Ready" : "Keep Deck", action: submit)
-                    .buttonStyle(.game(.primary, size: 18))
+                Button("Leave") { confirmsLeave = true }
+                    .buttonStyle(PortalPill(tone: .dark, height: max(46 * k, 40), width: max(120 * k, 92)))
+                Button(store.isSubmittingDeck ? "Sending…" : "Ready", action: submit)
+                    .buttonStyle(PortalPill(tone: .blue, height: max(46 * k, 40), width: max(120 * k, 92)))
                     .disabled(problem != nil || store.isSubmittingDeck)
+                    .opacity(problem != nil || store.isSubmittingDeck ? 0.45 : 1)
             }
         }
     }

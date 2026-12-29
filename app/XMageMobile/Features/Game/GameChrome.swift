@@ -5,6 +5,7 @@ final class GameChrome {
     var showsLog = false
     var showsChat = false
     var confirmsConcede = false
+    var confirmsLeave = false
     var peek: RevealedGroup?
     var talk: ChatMessage?
 

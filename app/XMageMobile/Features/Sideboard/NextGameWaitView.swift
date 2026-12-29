@@ -6,27 +6,29 @@ struct NextGameWaitView: View {
     @State private var confirmsLeave = false
 
     var body: some View {
-        ZStack {
-            TableModal(dimming: 0.6) {
-                TitledPanel(title: "Deck Locked In") {
-                    VStack(spacing: 14) {
-                        Image(systemName: "hourglass")
-                            .font(.system(size: 44, weight: .bold))
-                            .foregroundStyle(Theme.gold)
-                            .symbolEffect(.rotate)
-                        Text("The next game starts when everyone is done swapping cards.")
-                            .font(.body(16, weight: .semibold))
-                            .multilineTextAlignment(.center)
-                        Button("Leave Match") { confirmsLeave = true }
-                            .buttonStyle(.game(.danger, size: 16))
-                    }
+        GeometryReader { proxy in
+            let k = PortalFrame(proxy.size).k
+            ZStack {
+                PortalVeil(tint: PortalStyle.accent)
+                VStack(spacing: 14 * k) {
+                    Text("Deck Ready")
+                        .font(PortalStyle.font(max(52 * k, 32)))
+                        .accessibilityAddTraits(.isHeader)
+                    Text("Waiting for your opponent")
+                        .font(.system(size: max(17 * k, 14), weight: .medium))
+                        .opacity(0.8)
+                    ProgressView()
+                        .controlSize(.large)
+                        .tint(.white)
+                        .padding(.vertical, 18 * k)
+                    Button("Leave Match") { confirmsLeave = true }
+                        .buttonStyle(PortalPill(tone: .dark, height: max(50 * k, 44), width: 190 * k))
                 }
-                .frame(maxWidth: 420)
-            }
-            if confirmsLeave {
-                LeaveMatchPanel(onStay: { confirmsLeave = false }, onLeave: onLeave)
+                .foregroundStyle(.white)
             }
         }
+        .ignoresSafeArea()
+        .leaveMatchAlert(isPresented: $confirmsLeave, onLeave: onLeave)
         .presentationBackground(.clear)
         .interactiveDismissDisabled()
     }

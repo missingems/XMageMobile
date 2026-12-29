@@ -15,11 +15,11 @@ struct DeckCardImage: View {
                     .scaledToFill()
             } else {
                 ZStack {
-                    shape.fill(LinearGradient(colors: [Theme.slate, Theme.ink], startPoint: .top, endPoint: .bottom))
-                    shape.strokeBorder(Theme.lineDark, lineWidth: 1.5)
+                    shape.fill(LinearGradient(colors: [Color(white: 0.22), Color(white: 0.12)], startPoint: .top, endPoint: .bottom))
+                    shape.strokeBorder(.white.opacity(0.12), lineWidth: 1)
                     Text(card.name)
-                        .font(.display(max(9, width * 0.11)))
-                        .foregroundStyle(Theme.paper)
+                        .font(PortalStyle.font(max(9, width * 0.12), strong: false))
+                        .foregroundStyle(.white)
                         .multilineTextAlignment(.center)
                         .padding(width * 0.07)
                 }

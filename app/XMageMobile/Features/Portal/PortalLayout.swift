@@ -4,10 +4,12 @@ enum PortalLayout {
     static let previewId = "portal-preview"
     static let myCoin: (x: CGFloat, up: CGFloat) = (-416, -334)
     static let theirCoin: (x: CGFloat, up: CGFloat) = (-536, 568)
-    static let myPlate: (x: CGFloat, up: CGFloat) = (-313, -342)
+    static let myPlate: (x: CGFloat, up: CGFloat) = (-313, -325)
     static let theirPlate: (x: CGFloat, up: CGFloat) = (-403, 570)
     static let orb: (x: CGFloat, up: CGFloat) = (474, 145)
-    static let action: (x: CGFloat, y: CGFloat) = (368, -36)
+    static let myClock: (x: CGFloat, up: CGFloat) = (-302, -379)
+    static let theirClock: (x: CGFloat, up: CGFloat) = (-386, 503)
+    static let action: (x: CGFloat, up: CGFloat) = (474, 57)
     static let flight: CGFloat = 26
     static let stackCentre: (x: CGFloat, y: CGFloat) = (216, 290)
 

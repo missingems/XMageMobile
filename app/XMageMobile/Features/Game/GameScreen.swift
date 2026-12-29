@@ -67,9 +67,11 @@ struct GameScreen: View {
             GameLogView(lines: store.log)
                 .presentationDetents([.medium, .large])
         }
-        .confirmationDialog("Concede this game?", isPresented: $chrome.confirmsConcede, titleVisibility: .visible) {
+        .alert("Concede this game?", isPresented: $chrome.confirmsConcede) {
             Button("Concede", role: .destructive) { store.concede() }
+            Button("Keep Playing", role: .cancel) {}
         }
+        .leaveMatchAlert(isPresented: $chrome.confirmsLeave, onLeave: store.leaveGame)
     }
 
     private var sideSheet: Binding<MatchSheet?> {

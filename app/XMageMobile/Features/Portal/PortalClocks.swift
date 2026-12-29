@@ -7,17 +7,16 @@ struct PortalClocks: View {
         let frame = model.frame
         ZStack {
             if let clock = model.them?.clock, model.me?.clock != nil {
-                PortalClockText(clock: clock, size: max(24 * frame.k, 17))
-                    .position(spot(-190, -287, in: frame))
+                face(clock, at: PortalLayout.theirClock, size: 31, in: frame)
             }
             if let clock = model.me?.clock, model.them?.clock != nil {
-                PortalClockText(clock: clock, size: max(24 * frame.k, 17))
-                    .position(spot(-172, 272, in: frame))
+                face(clock, at: PortalLayout.myClock, size: 25, in: frame)
             }
         }
     }
 
-    private func spot(_ x: CGFloat, _ y: CGFloat, in frame: PortalFrame) -> CGPoint {
-        frame.unsee(CGPoint(x: frame.w / 2 + x * frame.k, y: frame.h / 2 + y * frame.k))
+    private func face(_ clock: GameClock, at spot: (x: CGFloat, up: CGFloat), size: CGFloat, in frame: PortalFrame) -> some View {
+        PortalClockText(clock: clock, size: size * frame.k)
+            .position(frame.seat(spot.x, spot.up))
     }
 }

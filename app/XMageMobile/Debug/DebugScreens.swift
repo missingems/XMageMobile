@@ -97,13 +97,17 @@ enum DebugScreens {
                 sample.game = game
                 sample.stats.eliminated = ["Tobias", "Mila"]
             }
-        case "sideboard", "waiting-next":
+        case "waiting-next":
+            sample.phase = .playing
+            sample.game = SampleStates.duel
+            sample.isAwaitingNextGame = true
+        case "sideboard":
             sample.phase = .playing
             sample.game = SampleStates.duel
             if let list = shelf.list(PlayerProfile.defaultDeck) {
                 let side = ["Duress", "Dismember", "Damnation", "Unlicensed Hearse"]
                     .map { DeckCard(name: $0, set: "", number: "", count: 2) }
-                sample.sideboarding = SideboardSession(deckName: list.name, main: list.lines.map(\.deckCard), sideboard: side,
+                sample.sideboarding = SideboardSession(deckName: list.name, main: list.main.map(\.deckCard), sideboard: side,
                                                        deadline: .now.addingTimeInterval(170),
                                                        previousGame: GameResult(won: false, summary: ""))
             }

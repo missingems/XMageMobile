@@ -4,6 +4,7 @@ struct TableMenuItems: View {
     let revealed: [RevealedGroup]
     let onLog: () -> Void
     let onConcede: () -> Void
+    let onLeave: () -> Void
     let onReveal: (RevealedGroup) -> Void
 
     @Environment(GameStore.self) private var store
@@ -39,7 +40,7 @@ struct TableMenuItems: View {
         Toggle("Mute Sounds", systemImage: "speaker.slash", isOn: $muted)
         Divider()
         Button("Concede", systemImage: "flag.slash", role: .destructive, action: onConcede)
-        Button("Leave Game", systemImage: "rectangle.portrait.and.arrow.right") { store.leaveGame() }
+        Button("Leave Game", systemImage: "rectangle.portrait.and.arrow.right", role: .destructive, action: onLeave)
     }
 
     private func stops(_ title: String, _ path: WritableKeyPath<TurnStops, Set<TurnStops.Step>>) -> some View {

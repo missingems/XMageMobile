@@ -29,6 +29,9 @@ Games of exactly two players use a SwiftUI table; three and four players keep th
 
 - `PortalModel` turns each `GameState` and `Prompt` into plain items through `PortalLayout`. `PortalTouch` handles taps and drags, `PortalGestures` tracks the finger.
 - The board is a spaceship: white hull with blue light on your side, dark hull with red light on theirs, a window onto the drifting world between them.
+- The Next button (`PortalActions`, `PortalGoKey`) is a rendered key lying on the board under the phase button: blue for the next step, amber with attackers or blockers chosen, unlit when there is nothing to press. Clocks sit under the life plates.
+- The menu button in the top right corner (`PortalMenuButton`) holds the log, stops, undo, sound, Concede and Leave Game; both ask first.
+- Sideboarding and the wait for the next game (`Features/Sideboard`) use the same look as Opening Hand and the result screen.
 - Under power and toughness sits a row of tokens (`PortalToken`): dark for abilities, green for +1/+1, red for harm, gold for other counters. Counters turn the numbers green, damage and -1/-1 red (`PortalStat`).
 - Flying creatures hover (`PortalHover`): lifted 26 units towards the camera, their shadow stays on the table. Attackers and blockers are drawn above other cards.
 - Life totals are lit numbers (`PortalLifePlate`) on metal plates beside the avatars. The plates are part of the board picture; the number lies in the table's perspective. Blue is you, red is them.
