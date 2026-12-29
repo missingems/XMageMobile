@@ -4,9 +4,11 @@ nonisolated struct PortalPieceItem: Identifiable, Equatable, Sendable {
     let id: String
     var art: PortalArt
     var mine: Bool
-    var stat: String?
-    var hurt = false
-    var counters: [String] = []
+    var stat: PortalStat?
+    var tokens: [PortalToken] = []
+    var isFlying = false
+    var isAssigned = false
+    var lift = PortalLift()
     var count = 1
     var tapped = false
     var forward = false

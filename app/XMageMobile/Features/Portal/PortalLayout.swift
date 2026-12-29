@@ -8,6 +8,7 @@ enum PortalLayout {
     static let theirPlate: (x: CGFloat, up: CGFloat) = (-403, 570)
     static let orb: (x: CGFloat, up: CGFloat) = (474, 145)
     static let action: (x: CGFloat, y: CGFloat) = (368, -36)
+    static let flight: CGFloat = 26
     static let stackCentre: (x: CGFloat, y: CGFloat) = (216, 290)
 
     static func make(_ input: PortalLayoutInput) -> PortalContents {
@@ -57,7 +58,9 @@ enum PortalLayout {
                 if items[index].forward { centre.y += (mine ? -26 : 26) * frame.k }
                 items[index].centre = centre
                 items[index].width = grid.card * frame.k
-                contents.spots[items[index].id] = frame.see(centre)
+                if items[index].isFlying { items[index].lift = frame.lift(flight, at: centre) }
+                let lift = items[index].lift.offset
+                contents.spots[items[index].id] = frame.see(CGPoint(x: centre.x + lift.width, y: centre.y + lift.height))
                 for attachment in items[index].attachments {
                     contents.spots[attachment.id] = frame.see(CGPoint(x: centre.x + grid.card * frame.k * 0.4, y: centre.y - grid.card * frame.k * 0.85))
                 }
@@ -171,9 +174,10 @@ enum PortalLayout {
             }
             seen[key] = items.count
             var item = PortalPieceItem(id: card.id, art: PortalArt(card), mine: mine, label: "")
-            item.stat = stat(card)
-            item.hurt = (card.damage ?? 0) > 0
-            item.counters = card.faceDown ? [] : card.counters.filter { $0.count > 0 }.prefix(3).map { "\($0.count) \(CardBadges.shortName($0.name))" }
+            item.stat = PortalStat.of(card)
+            item.tokens = PortalToken.tokens(for: card)
+            item.isFlying = PortalToken.isFlying(card)
+            item.isAssigned = attacking.contains(card.id) || blocking.contains(card.id)
             item.tapped = card.isTapped
             item.forward = attacking.contains(card.id)
             item.outline = outline(card)
@@ -186,7 +190,7 @@ enum PortalLayout {
         return items
     }
 
-    static func stat(_ card: Card) -> String? {
+    nonisolated static func stat(_ card: Card) -> String? {
         if card.showsPowerToughness, let power = card.power, let toughness = card.toughness {
             if let damage = card.damage, damage > 0, let value = Int(toughness) { return "\(power)/\(value - damage)" }
             return "\(power)/\(toughness)"
@@ -204,6 +208,7 @@ enum PortalLayout {
         if blocking { parts.append("blocking") }
         if count > 1 { parts.append("stack of \(count)") }
         if card.summoningSick == true, card.isCreature { parts.append("summoning sick") }
+        if !card.faceDown, card.showsPowerToughness { parts += Keyword.parse(card.rules).map { $0.title.lowercased() } }
         parts += card.counters.filter { $0.count > 0 }.map { "\($0.count) \($0.name) counters" }
         if card.playable { parts.append("playable") }
         if card.choosable { parts.append("can be chosen") }

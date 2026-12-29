@@ -32,6 +32,13 @@ nonisolated struct PortalFrame: Equatable, Sendable {
         return CGPoint(x: w / 2 + (point.x - w / 2) * (1 + up * e) / m, y: h / 2 - up)
     }
 
+    func lift(_ z: CGFloat, at seat: CGPoint) -> PortalLift {
+        let height = 1025 * c
+        let grow = height / (height - z) - 1
+        let foot = CGPoint(x: w / 2, y: h / 2 + 1025 * sin(35 * .pi / 180) * k)
+        return PortalLift(scale: 1 + grow, offset: CGSize(width: (seat.x - foot.x) * grow, height: (seat.y - foot.y) * grow))
+    }
+
     func spot(_ x: CGFloat, _ up: CGFloat) -> CGPoint {
         see(seat(x, up))
     }

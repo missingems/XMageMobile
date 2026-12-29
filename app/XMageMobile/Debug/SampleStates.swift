@@ -21,10 +21,14 @@ enum SampleStates {
         pride.counters = [Counter(name: "+1/+1", count: 1)]
         var hurt = S.creature("m-sheoldred", "Sheoldred, the Apocalypse", "B", 4, 5)
         hurt.damage = 2
+        hurt.rules = ["Deathtouch"]
+        pride.rules = ["First strike, lifelink"]
+        var angel = S.creature("m-angel", "Resplendent Angel", "W", 3, 3)
+        angel.rules = ["Flying"]
         return [
             hurt, pride,
             S.creature("m-bowmasters", "Orcish Bowmasters", "B", 1, 1, tapped: true),
-            S.creature("m-angel", "Resplendent Angel", "W", 3, 3),
+            angel,
             S.card("m-necro", "Necropotence", ["Enchantment"], ["B"]),
             S.land("m-swamp1", "Swamp"), S.land("m-swamp2", "Swamp"), S.land("m-swamp3", "Swamp", tapped: true),
             S.land("m-plains1", "Plains"), S.land("m-urborg", "Urborg, Tomb of Yawgmoth"),
@@ -117,6 +121,9 @@ enum SampleStates {
         ("Monastery Swiftspear", "R", 1, 2), ("Vampire Nighthawk", "B", 2, 3),
     ]
 
+    private static let rules = ["Goblin Guide": ["Haste"], "Serra Angel": ["Flying", "Vigilance"], "Birds of Paradise": ["Flying"],
+                                "Thalia, Guardian of Thraben": ["First strike"], "Monastery Swiftspear": ["Haste", "Prowess"],
+                                "Vampire Nighthawk": ["Flying", "Deathtouch", "Lifelink"], "Snapcaster Mage": ["Flash"]]
     private static let relics = ["Sol Ring", "Arcane Signet", "Rhystic Study", "Smothering Tithe", "Skullclamp", "Oblivion Ring"]
     private static let lands = ["Plains", "Island", "Swamp", "Mountain", "Forest"]
 
@@ -124,7 +131,9 @@ enum SampleStates {
         var cards: [Card] = []
         for index in 0..<creatures {
             let (name, color, power, toughness) = pool[(index + prefix.count) % pool.count]
-            cards.append(S.creature("\(prefix)-c\(index)", name, color, power, toughness, tapped: index % 5 == 3))
+            var creature = S.creature("\(prefix)-c\(index)", name, color, power, toughness, tapped: index % 5 == 3)
+            creature.rules = rules[name] ?? []
+            cards.append(creature)
         }
         for index in 0..<others {
             cards.append(S.card("\(prefix)-o\(index)", relics[index % relics.count], ["Artifact"], []))

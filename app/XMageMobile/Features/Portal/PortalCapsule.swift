@@ -3,12 +3,12 @@ import SwiftUI
 struct PortalCapsule: View {
     let text: String
     let size: CGFloat
-    var color = Color.white
+    var label: Text?
 
     var body: some View {
-        Text(text)
+        (label ?? Text(text))
             .font(PortalStyle.font(size))
-            .foregroundStyle(color)
+            .foregroundStyle(.white)
             .contentTransition(.numericText())
             .lineLimit(1)
             .fixedSize()

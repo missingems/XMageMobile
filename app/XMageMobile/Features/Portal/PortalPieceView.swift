@@ -27,20 +27,22 @@ struct PortalPieceView: View, Equatable {
             }
             PortalCardImage(art: item.art, width: width, showsArtist: true)
                 .overlay(alignment: .bottomTrailing) {
-                    if let stat = item.stat {
-                        PortalCapsule(text: stat, size: max(width * 0.16, 14), color: item.hurt ? Color(red: 1, green: 0.55, blue: 0.5) : .white)
-                            .padding(.trailing, width * 0.05)
-                            .padding(.bottom, foot + width * 0.03)
-                    }
-                }
-                .overlay(alignment: .topTrailing) {
-                    VStack(alignment: .trailing, spacing: 2) {
-                        ForEach(item.counters, id: \.self) { counter in
-                            PortalCapsule(text: counter, size: max(width * 0.095, 9))
+                    VStack(alignment: .trailing, spacing: width * 0.025) {
+                        if let stat = item.stat {
+                            PortalCapsule(text: stat.text, size: max(width * 0.16, 14), label: stat.label)
+                        }
+                        if !item.tokens.isEmpty {
+                            HStack(spacing: width * 0.02) {
+                                ForEach(item.tokens) { token in
+                                    PortalTokenView(token: token, size: max(width * 0.18, 13))
+                                        .transition(.scale(scale: 0.4).combined(with: .opacity))
+                                }
+                            }
                         }
                     }
-                    .padding(.top, width * 0.16)
-                    .padding(.trailing, width * 0.04)
+                    .fixedSize()
+                    .padding(.trailing, width * 0.05)
+                    .padding(.bottom, foot + width * 0.03)
                 }
                 .overlay(alignment: .topLeading) {
                     if item.count > 1 {
