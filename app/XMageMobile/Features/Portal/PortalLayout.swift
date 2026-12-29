@@ -233,17 +233,17 @@ enum PortalLayout {
             return hasPrompt && cards.contains(where: \.playable) ? .playable : nil
         }
         var piles = [PortalPileItem(kind: .library, playerId: player.id, art: nil, count: player.libraryCount,
-                                    centre: frame.seat(mine ? 440 : 465, mine ? -334 : 536), width: (mine ? 66 : 70) * frame.k,
+                                    centre: frame.seat(mine ? 348 : 426, mine ? -329 : 512), width: (mine ? 62 : 74) * frame.k,
                                     label: "\(whose) library, \(player.libraryCount) cards")]
         if let top = player.graveyard.last {
             piles.append(PortalPileItem(kind: .graveyard, playerId: player.id, art: PortalArt(top), count: player.graveyard.count,
-                                        outline: outline(player.graveyard), centre: frame.seat(465, mine ? -184 : 392), width: 78 * frame.k,
+                                        outline: outline(player.graveyard), centre: frame.seat(mine ? 422 : 524, mine ? -329 : 512), width: (mine ? 62 : 78) * frame.k,
                                         label: "\(whose) graveyard, \(player.graveyard.count) cards"))
         }
         let exiled = player.exile + player.companion
         if let top = player.exile.last ?? player.companion.last {
             piles.append(PortalPileItem(kind: .exile, playerId: player.id, art: PortalArt(top), count: exiled.count,
-                                        outline: outline(exiled), centre: frame.seat(468, mine ? -44 : 258), width: 74 * frame.k,
+                                        outline: outline(exiled), centre: frame.seat(mine ? 442 : 522, mine ? -208 : 370), width: (mine ? 70 : 74) * frame.k,
                                         label: "\(whose) exile, \(exiled.count) cards"))
         }
         if let object = player.command.first(where: { $0.playable || $0.choosable }) ?? player.command.first {
