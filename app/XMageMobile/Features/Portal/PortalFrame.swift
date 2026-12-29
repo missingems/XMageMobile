@@ -36,6 +36,13 @@ nonisolated struct PortalFrame: Equatable, Sendable {
         see(seat(x, up))
     }
 
+    func plane(at seat: CGPoint, size: CGSize, z: CGFloat = 0) -> ProjectionTransform {
+        let seen = see(seat)
+        let there = CGAffineTransform(translationX: seat.x - size.width / 2, y: seat.y - size.height / 2)
+        let back = CGAffineTransform(translationX: size.width / 2 - seen.x, y: size.height / 2 - seen.y)
+        return ProjectionTransform(there).concatenating(tilt(z).plane).concatenating(ProjectionTransform(back))
+    }
+
     func tilt(_ z: CGFloat = 0) -> PortalTilt {
         let a = 1 - z * k * c * e / sin(35 * .pi / 180) + e * h / 2
         return PortalTilt(m11: m, m21: -e * w / 2, m31: w / 2 * (a - m), m22: m * c - e * h / 2,

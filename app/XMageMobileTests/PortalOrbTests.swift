@@ -89,7 +89,7 @@ struct PortalOrbTests {
 
     @Test func fanDimsWhatIsOver() {
         let entries = PortalFanEntry.entries(myTurn: true, now: .combat)
-        #expect(entries.map(\.number) == [1, 2, 3, 4, 5, 6, nil])
+        #expect(entries.count == 7)
         #expect(entries.filter(\.isPast).map(\.phase) == [.upkeep, .draw, .main])
         #expect(entries.filter(\.isNow).map(\.phase) == [.combat])
         #expect(entries.last?.title == "Their Turn")

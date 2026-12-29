@@ -16,14 +16,13 @@ struct PortalDie: View, Equatable {
     let text: String
     let tone: Tone
     let reach: CGFloat
-    var rolls = 0
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var before: String?
     @State private var tumbles = 0
 
     static func == (a: PortalDie, b: PortalDie) -> Bool {
-        a.text == b.text && a.tone == b.tone && a.reach == b.reach && a.rolls == b.rolls
+        a.text == b.text && a.tone == b.tone && a.reach == b.reach
     }
 
     var body: some View {
@@ -48,10 +47,6 @@ struct PortalDie: View, Equatable {
             }
             .onChange(of: text) { old, _ in
                 before = old
-                roll()
-            }
-            .onChange(of: rolls) {
-                before = text
                 roll()
             }
             .allowsHitTesting(false)
