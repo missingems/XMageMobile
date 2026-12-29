@@ -99,10 +99,8 @@ enum PortalLayout {
             if state.isCommander, let commander {
                 art = PortalArt(commander.asCard)
             }
-            let starting = max(input.startingLife, 1)
             contents.seats.append(PortalSeatItem(
                 id: player.id, name: player.name, mine: mine, life: player.life,
-                level: min(max(CGFloat(player.life) / CGFloat(max(starting, player.life)), 0), 1),
                 colors: ManaIdentity.colors(of: player, in: state), art: art,
                 isActive: state.activePlayerId == player.id,
                 isLegal: player.choosable || targets.contains(player.id),
@@ -243,7 +241,7 @@ enum PortalLayout {
             let card = object.asCard
             piles.append(PortalPileItem(kind: .command, playerId: player.id, art: PortalArt(card), count: player.command.count,
                                         outline: hasPrompt && object.choosable ? .target : hasPrompt && object.playable ? .playable : nil,
-                                        centre: frame.seat(mine ? -263 : -312, mine ? -352 : 558), width: 40 * frame.k,
+                                        centre: frame.seat(mine ? -228 : -306, mine ? -326 : 558), width: 40 * frame.k,
                                         label: "\(whose) command zone, \(card.name)"))
         }
         return piles

@@ -14,7 +14,7 @@ struct PortalSeatLayer: View {
             }
             if let me = model.me {
                 hit(me, size: CGSize(width: 92 * k, height: 92 * k), at: frame.spot(PortalLayout.myCoin.x, PortalLayout.myCoin.up))
-                stats(me.stats, at: CGPoint(x: frame.w / 2 - 232 * k, y: frame.h / 2 + 245 * k))
+                stats(me.stats, at: CGPoint(x: frame.w / 2 - 122 * k, y: frame.h / 2 + 245 * k))
             }
             if let named = model.named, let seat = [model.them, model.me].compactMap(\.self).first(where: { $0.id == named }),
                let spot = model.spots[named] {

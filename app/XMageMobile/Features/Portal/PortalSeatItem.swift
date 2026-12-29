@@ -5,7 +5,6 @@ nonisolated struct PortalSeatItem: Identifiable, Equatable, Sendable {
     var name: String
     var mine: Bool
     var life: Int
-    var level: CGFloat
     var colors: [String]
     var art: PortalArt?
     var isActive: Bool

@@ -6,46 +6,45 @@ struct PortalEmblem: View {
     let chrome: GameChrome
     let revealed: [RevealedGroup]
 
+    @Environment(\.scenePhase) private var scenePhase
+    @State private var rolls = 0
+
     var body: some View {
         let frame = model.frame
         let k = frame.k
         let orb = model.orb
-        let ball = PortalBall.orb(k)
-        let seat = frame.seat(PortalLayout.orb.x, PortalLayout.orb.up)
-        let at = frame.see(seat)
-        let glow: Color = orb.isLive ? PortalStyle.accent : .white.opacity(0.5)
-        ZStack {
-            PortalEmblemRing(glow: glow, quiet: !orb.isLive, phase: orb.phase, k: k)
-                .equatable()
-                .position(seat)
-                .frame(width: frame.w, height: frame.h)
-                .projectionEffect(frame.tilt(13).plane)
-                .allowsHitTesting(false)
-            Menu {
-                TableMenuItems(revealed: revealed, onLog: { chrome.showsLog = true }, onConcede: { chrome.confirmsConcede = true },
-                               onReveal: { chrome.reveal($0, in: model) })
-            } label: {
-                ZStack {
-                    if orb.isThinking {
-                        PortalSandOrb(word: orb.word, ball: ball, since: model.waitingSince)
-                            .transition(.opacity)
-                    } else {
-                        PortalScript(text: PortalWords.lines(orb.word), ball: ball, wide: 1.06, tall: 0.92, lead: -0.34)
-                            .id(orb.word)
-                            .modifier(PortalEngraving(art: "emblem", ball: ball, quiet: orb.isLive ? 0 : 0.5))
-                            .transition(.opacity)
-                    }
-                }
-                .animation(.easeInOut(duration: 0.25), value: orb.isThinking)
-                .frame(width: ball.size.width, height: ball.size.height)
-                .contentShape(.circle)
-            } primaryAction: {
-                touch.tapOrb()
+        let at = frame.see(frame.seat(PortalLayout.orb.x, PortalLayout.orb.up))
+        Menu {
+            TableMenuItems(revealed: revealed, onLog: { chrome.showsLog = true }, onConcede: { chrome.confirmsConcede = true },
+                           onReveal: { chrome.reveal($0, in: model) })
+        } label: {
+            ZStack {
+                PortalDie(text: orb.phase.map { "\($0.rawValue + 1)" } ?? "", tone: orb.isMine ? .mine : .theirs, reach: 51 * k, rolls: rolls)
+                    .equatable()
+                    .frame(width: 110 * k, height: 104 * k)
+                Text(orb.word)
+                    .font(PortalStyle.font(max(18 * k, 14)))
+                    .foregroundStyle(.white)
+                    .shadow(color: .black.opacity(0.75), radius: 2, y: 1)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.7)
+                    .frame(width: 112 * k)
+                    .offset(y: 60 * k)
             }
-            .buttonStyle(PortalPress())
-            .menuOrder(.fixed)
-            .accessibilityLabel([PortalWords.lines(orb.word).replacing("\n", with: " "), orb.phase?.title].compactMap(\.self).joined(separator: ", "))
-            .position(at)
+            .contentShape(.rect)
+        } primaryAction: {
+            touch.tapOrb()
+        }
+        .buttonStyle(PortalPress())
+        .menuOrder(.fixed)
+        .accessibilityLabel((orb.isMine ? "" : "Their ") + orb.word + (orb.isThinking ? ", opponent is thinking" : ""))
+        .position(x: at.x, y: at.y - 9 * k)
+        .task(id: orb.isThinking && scenePhase == .active) {
+            guard orb.isThinking, scenePhase == .active else { return }
+            while !Task.isCancelled {
+                rolls += 1
+                try? await Task.sleep(for: .seconds(2.4))
+            }
         }
     }
 }

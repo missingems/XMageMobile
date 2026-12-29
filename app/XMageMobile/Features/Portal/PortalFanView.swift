@@ -9,7 +9,6 @@ struct PortalFanView: View {
         let k = frame.k
         let at = frame.spot(PortalLayout.orb.x, PortalLayout.orb.up)
         let entries = model.fan
-        let ball = PortalBall.orb(k, width: 74)
         ZStack {
             if model.isFanned {
                 Color.black.opacity(0.35)
@@ -22,7 +21,7 @@ struct PortalFanView: View {
                     Button {
                         touch.skip(to: entry)
                     } label: {
-                        label(entry, ball: ball, k: k)
+                        label(entry, k: k)
                     }
                     .buttonStyle(PortalPress())
                     .disabled(entry.isPast || entry.isNow)
@@ -40,7 +39,7 @@ struct PortalFanView: View {
         }
     }
 
-    private func label(_ entry: PortalFanEntry, ball: PortalBall, k: CGFloat) -> some View {
+    private func label(_ entry: PortalFanEntry, k: CGFloat) -> some View {
         HStack(spacing: 0) {
             Text(entry.title)
                 .font(PortalStyle.font(max(17 * k, 14)))
@@ -54,15 +53,9 @@ struct PortalFanView: View {
                 if entry.isNow {
                     Circle().fill(PortalStyle.accent).frame(width: 56 * k, height: 56 * k).blur(radius: 9 * k)
                 }
-                Group {
-                    if let number = entry.number {
-                        PortalScript(text: "\(number)", ball: ball, wide: 0.9, tall: 0.9)
-                    } else {
-                        Image(systemName: "arrow.right").font(.system(size: 26 * k, weight: .black)).foregroundStyle(.white)
-                    }
-                }
-                .modifier(PortalEngraving(art: "emblem", ball: ball, quiet: entry.isPast ? 1 : entry.isNow ? 0 : 0.45))
-                .offset(x: -4 * k, y: 6.7 * k)
+                PortalDie(text: entry.number.map(String.init) ?? "1", tone: entry.mine ? .mine : .theirs, reach: 28 * k)
+                    .equatable()
+                    .frame(width: 60 * k, height: 54 * k)
             }
             .frame(width: 60 * k, height: 54 * k)
         }

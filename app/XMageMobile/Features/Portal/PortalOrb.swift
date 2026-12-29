@@ -7,8 +7,8 @@ nonisolated struct PortalOrb: Equatable, Sendable {
 
     var word = "Waiting"
     var tap = Tap.none
-    var isLive = false
     var isThinking = false
+    var isMine = true
     var phase: TurnPhase?
     var action: DockAction?
     var isAmber = false
@@ -18,9 +18,8 @@ nonisolated struct PortalOrb: Equatable, Sendable {
     static func make(prompt: Prompt?, mode: Prompt.Mode?, state: GameState, skip: SkipTarget?, isThinking: Bool,
                      isFanned: Bool, previous: PortalOrb) -> PortalOrb {
         let phase = TurnPhase(step: state.step)
-        var orb = PortalOrb(isLive: prompt != nil || skip != nil, isThinking: isThinking && prompt == nil, phase: phase)
-        if let phase { orb.word = (state.isMyTurn ? "" : "Their ") + phase.title }
-        if orb.isThinking { orb.word = "Thinking" }
+        var orb = PortalOrb(isThinking: isThinking && prompt == nil, isMine: state.isMyTurn, phase: phase)
+        if let phase { orb.word = phase.title }
         if let skip {
             orb.action = DockAction(title: "To \(skip.title)", command: .cancelSkip, tone: .secondary)
             return orb

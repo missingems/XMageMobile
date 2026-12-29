@@ -12,7 +12,7 @@ struct PortalClocks: View {
             }
             if let clock = model.me?.clock, model.them?.clock != nil {
                 PortalClockText(clock: clock, size: max(24 * frame.k, 17))
-                    .position(spot(-192, 270, in: frame))
+                    .position(spot(-172, 272, in: frame))
             }
         }
     }

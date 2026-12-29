@@ -49,7 +49,6 @@ final class PortalModel: TableOverlaySource {
     @ObservationIgnored private var preview: PortalSlot?
     @ObservationIgnored private var moving: (id: String, slot: PortalSlot)?
     @ObservationIgnored private var dropped: [String: PortalSlot] = [:]
-    @ObservationIgnored private var startingLife = 20
     @ObservationIgnored private var director = PortalDirector()
     @ObservationIgnored private var nameTask: Task<Void, Never>?
 
@@ -82,13 +81,11 @@ final class PortalModel: TableOverlaySource {
         if previous == nil {
             slots = [:]
             dropped = [:]
-            startingLife = 20
             raised = nil
             inspected = nil
             zone = nil
         }
         state = next
-        startingLife = max(startingLife, next.isCommander ? 40 : 20, next.turn <= 1 ? next.players.map(\.life).max() ?? 0 : 0)
         let events = previous.map { GameDiff.events(from: $0, to: next) } ?? []
         for case let .renamed(from, to) in events {
             if let slot = dropped.removeValue(forKey: from) { dropped[to] = slot }
@@ -140,7 +137,7 @@ final class PortalModel: TableOverlaySource {
             saved[id] = slot
         }
         let contents = PortalLayout.make(PortalLayoutInput(state: state, prompt: prompt, mode: mode, frame: frame, saved: saved,
-                                                           moving: moving, preview: preview, clocks: clocks, startingLife: startingLife))
+                                                           moving: moving, preview: preview, clocks: clocks))
         spots = contents.spots
         if preview == nil, moving == nil {
             slots = contents.slots

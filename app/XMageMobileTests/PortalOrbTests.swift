@@ -62,7 +62,7 @@ struct PortalOrbTests {
         #expect(held.isHeld)
         #expect(!held.isThinking)
         let thinking = orb(nil, state: state, isThinking: true, previous: held)
-        #expect(thinking.word == "Thinking")
+        #expect(thinking.word == "Main")
         #expect(thinking.isThinking)
         #expect(thinking.action == nil)
     }
@@ -87,14 +87,6 @@ struct PortalOrbTests {
         #expect(PortalAbility.of(spell, in: state) == nil)
     }
 
-    @Test(arguments: ["Main", "Main 2", "Their Combat", "Their Main 2", "Their Upkeep", "Thinking"])
-    func wordsFitTwoShortLines(title: String) {
-        let lines = PortalWords.lines(title).split(separator: "\n")
-        #expect(lines.count <= 2)
-        #expect(lines.allSatisfy { $0.count <= 9 })
-        #expect(lines.joined(separator: " ") == title)
-    }
-
     @Test func fanDimsWhatIsOver() {
         let entries = PortalFanEntry.entries(myTurn: true, now: .combat)
         #expect(entries.map(\.number) == [1, 2, 3, 4, 5, 6, nil])
@@ -102,12 +94,5 @@ struct PortalOrbTests {
         #expect(entries.filter(\.isNow).map(\.phase) == [.combat])
         #expect(entries.last?.title == "Their Turn")
         #expect(PortalFanEntry.entries(myTurn: false, now: .main).last?.title == "My Turn")
-    }
-
-    @Test func sandRunsDownThenTurnsOver() {
-        #expect(PortalSandOrb.level(after: 0) == 1)
-        #expect(abs(PortalSandOrb.level(after: 30) - 0.52) < 0.001)
-        #expect(PortalSandOrb.level(after: 60.3) == 1)
-        #expect(PortalSandOrb.level(after: 60.6 + 30) < 0.53)
     }
 }
