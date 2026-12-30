@@ -566,6 +566,7 @@ final class GameStore {
         switch message {
         case let .hello(version, _, _):
             xmageVersion = version
+            game?.stateId = nil
             if let pendingLogin {
                 if case .failed = phase {} else { phase = .loggingIn }
                 send(loginRequest(pendingLogin))

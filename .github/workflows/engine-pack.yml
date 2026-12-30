@@ -21,7 +21,14 @@ jobs:
 
       - name: Look for a new XMage build
         id: check
+        env:
+          ENGINE_SIGNING_KEY: ${{ secrets.ENGINE_SIGNING_KEY }}
         run: |
+          if [ -z "$ENGINE_SIGNING_KEY" ]; then
+            echo "::notice::ENGINE_SIGNING_KEY is not set, so no engine pack is built."
+            echo "new=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
           curl -fsS --max-time 60 https://xmage.today/config.json -o config.json
           build=$(jq -r '.XMage.version' config.json)
           url=$(jq -r '.XMage.full' config.json)

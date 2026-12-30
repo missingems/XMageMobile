@@ -68,7 +68,7 @@ final class TableModel: TableOverlaySource {
         self.state = state
         if previous?.turn != state.turn { openLands = nil }
         if let raisedCardId, !state.hand.contains(where: { $0.id == raisedCardId }) { self.raisedCardId = nil }
-        if let inspected, state.card(withId: inspected.id) == nil { self.inspected = nil }
+        if let inspected, previous?.card(withId: inspected.id) != nil, state.card(withId: inspected.id) == nil { self.inspected = nil }
         if let focusedPlayerId, state.player(withId: focusedPlayerId) == nil { self.focusedPlayerId = nil }
         let events = previous.map { GameDiff.events(from: $0, to: state) } ?? []
         #if DEBUG

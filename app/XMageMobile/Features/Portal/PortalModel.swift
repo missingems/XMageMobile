@@ -92,7 +92,7 @@ final class PortalModel: TableOverlaySource {
             if let slot = slots.removeValue(forKey: from) { slots[to] = slot }
         }
         if let raised, !next.hand.contains(where: { $0.id == raised }) { self.raised = nil }
-        if let inspected, next.card(withId: inspected.id) == nil { self.inspected = nil }
+        if let inspected, previous?.card(withId: inspected.id) != nil, next.card(withId: inspected.id) == nil { self.inspected = nil }
         rebuild(animated: previous != nil)
         director.run(events, state: next, model: self)
     }

@@ -130,6 +130,23 @@ struct TableLayoutTests {
         #expect(layout.pieces[.card("b-1")]!.hidden && layout.pieces[.card("c-1")]!.hidden)
     }
 
+    @Test func attachmentsHideWithTheirHost() {
+        func attached(_ id: String, to host: String) -> Card {
+            var card = Fixtures.card(id, ["Artifact"])
+            card.attachedTo = host
+            return card
+        }
+        let players = ["me", "a", "b"].map { id in
+            Fixtures.player(id, you: id == "me", battlefield: [Fixtures.card("\(id)-1", ["Creature"]), attached("\(id)-gear", to: "\(id)-1")]
+                + (id == "b" ? [attached("aura", to: "a-1"), attached("curse", to: "me")] : []))
+        }
+        var input = LayoutInput(state: Fixtures.state(players), viewport: Fixtures.cover)
+        input.focusedPlayerId = "a"
+        let layout = TableLayout.make(input)
+        #expect(!layout.pieces[.card("a-gear")]!.hidden && !layout.pieces[.card("me-gear")]!.hidden && !layout.pieces[.card("aura")]!.hidden)
+        #expect(layout.pieces[.card("b-gear")]!.hidden && layout.pieces[.card("curse")]!.hidden)
+    }
+
     @Test func blockersStandInFrontOfAnAttackerFromTheSide() {
         let players = ["me", "left", "across", "right"].map { Fixtures.player($0, you: $0 == "me", battlefield: [Fixtures.card("\($0)-1", ["Creature"])]) }
         let combat = [CombatGroup(attackerIds: ["left-1"], blockerIds: ["me-1"], defenderId: "me", defenderName: "me", blocked: true)]

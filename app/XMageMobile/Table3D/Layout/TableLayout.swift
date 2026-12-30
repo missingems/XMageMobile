@@ -223,9 +223,11 @@ nonisolated struct TableLayout: Equatable, Sendable {
                     let step = Float(index + 1)
                     placement.position = host.position + ownerSeat.rotation.act([0.2 * step * host.scale, -0.004 * step, -0.24 * step * host.scale])
                     placement.orientation = host.orientation
+                    placement.hidden = host.hidden
                 } else {
                     placement = permanent(card, kind: .token, zone: .attached, owner: player, seat: ownerSeat,
                                           x: -2.6 + Float(index), forward: -0.1, height: 0, scale: 0.6, input: input)
+                    placement.hidden = hiddenSeats.contains(player.id)
                 }
                 placement.asleep = false
                 pieces[.card(card.id)] = placement
