@@ -11,6 +11,7 @@ actor CardImageLoader {
     private var misses: Set<String> = []
     private var nextSlot = ContinuousClock.now
     private var cardBackRetryAfter: ContinuousClock.Instant?
+    private let thumbnails = NSCache<NSString, UIImage>()
 
     init() {
         let configuration = URLSessionConfiguration.default
@@ -19,6 +20,28 @@ actor CardImageLoader {
         configuration.httpAdditionalHeaders = ["User-Agent": "XMageMobile/0.1", "Accept": "image/*,*/*"]
         session = URLSession(configuration: configuration)
         memory.countLimit = 300
+        thumbnails.totalCostLimit = 48 * 1024 * 1024
+    }
+
+    func thumbnail(set: String?, number: String?, name: String, faceDown: Bool, pixelWidth: CGFloat) async -> UIImage? {
+        let key = "\(Int(pixelWidth))/\(faceDown ? "back" : "\(set ?? "")/\(number ?? "")/\(name)")" as NSString
+        if let cached = thumbnails.object(forKey: key) { return cached }
+        let found = faceDown ? await cardBack() : await image(set: set, number: number, name: name)
+        guard let full = found else { return nil }
+        var small = full
+        if full.size.width * full.scale > pixelWidth * 1.15 {
+            let size = CGSize(width: pixelWidth, height: (pixelWidth * full.size.height / full.size.width).rounded())
+            small = await full.byPreparingThumbnail(ofSize: size) ?? full
+        }
+        thumbnails.setObject(small, forKey: key, cost: Int(small.size.width * small.size.height * small.scale * small.scale) * 4)
+        return small
+    }
+
+    func artist(set: String?, number: String?, name: String) async -> String? {
+        for url in Self.candidateURLs(set: set, number: number, name: name) {
+            if let card = await lookup(url), let artist = card.artist(forFaceNamed: name) { return artist }
+        }
+        return nil
     }
 
     func image(set: String?, number: String?, name: String, variant: CardImageVariant = .normal) async -> UIImage? {
@@ -107,10 +130,10 @@ actor CardImageLoader {
         return await image.byPreparingForDisplay() ?? image
     }
 
-    private func waitForSlot() async {
+    func waitForSlot(spacing: Duration = .milliseconds(110)) async {
         let now = ContinuousClock.now
         let slot = max(now, nextSlot)
-        nextSlot = slot + .milliseconds(110)
+        nextSlot = slot + spacing
         if slot > now {
             try? await Task.sleep(until: slot)
         }

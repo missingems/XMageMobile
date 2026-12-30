@@ -53,7 +53,7 @@ struct CardBadges: View {
 
     private func pill(_ text: String, tint: Color) -> some View {
         Text(text)
-            .font(.system(size: max(9, 10 * scale), weight: .bold, design: .rounded))
+            .font(.body(max(9, 10 * scale), weight: .bold))
             .monospacedDigit()
             .foregroundStyle(.white)
             .padding(.horizontal, 4 * scale)

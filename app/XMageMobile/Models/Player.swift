@@ -19,10 +19,20 @@ nonisolated struct Player: Codable, Identifiable, Hashable, Sendable {
     var exile: [Card]
     var command: [CommandObject]
     var companion: [Card]
+    var commanders: [Commander]?
+    var hasInitiative: Bool?
+    var avatar: Int?
+    var secondsLeft: Int?
+    var bufferLeft: Int?
+    var timerActive: Bool?
 
     var lands: [Card] { battlefield.filter { $0.isLand && $0.attachedTo == nil } }
     var creatures: [Card] { battlefield.filter { !$0.isLand && $0.isCreature && $0.attachedTo == nil } }
     var otherPermanents: [Card] { battlefield.filter { !$0.isLand && !$0.isCreature && $0.attachedTo == nil } }
+
+    func commanderDamage(from commanderId: String, to playerId: String) -> Int {
+        commanders?.first { $0.id == commanderId }?.damage.first { $0.playerId == playerId }?.amount ?? 0
+    }
 
     func attachments(of card: Card) -> [Card] {
         battlefield.filter { $0.attachedTo == card.id }

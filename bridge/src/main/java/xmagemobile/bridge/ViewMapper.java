@@ -16,6 +16,7 @@ import mage.view.PlayerView;
 import mage.view.RevealedView;
 import mage.view.SimpleCardView;
 import mage.view.SimpleCardsView;
+import mage.view.StackAbilityView;
 
 import java.util.Collection;
 import java.util.List;
@@ -32,8 +33,10 @@ final class ViewMapper {
     private final UUID gameId;
     private final UUID myPlayerId;
     private final Set<UUID> targets;
+    private final GameMemory memory;
 
-    ViewMapper(UUID gameId, UUID myPlayerId, Set<UUID> targets) {
+    ViewMapper(UUID gameId, UUID myPlayerId, Set<UUID> targets, GameMemory memory) {
+        this.memory = memory;
         this.gameId = gameId;
         this.myPlayerId = myPlayerId;
         this.targets = targets == null ? Set.of() : targets;
@@ -59,7 +62,7 @@ final class ViewMapper {
         o.addProperty("priorityPlayerId", str(priorityId));
         o.add("players", players);
         o.add("hand", cards(view.getMyHand(), view, null));
-        o.add("stack", cards(view.getStack(), view, null));
+        o.add("stack", stack(view));
 
         JsonArray combat = new JsonArray();
         for (CombatGroupView group : view.getCombat()) {
@@ -73,7 +76,28 @@ final class ViewMapper {
         }
         o.add("combat", combat);
         o.add("revealed", revealed(view));
+        o.addProperty("commander", memory.hasCommanders());
         return o;
+    }
+
+    private JsonArray stack(GameView view) {
+        JsonArray a = new JsonArray();
+        for (CardView c : view.getStack().values()) {
+            JsonObject o = card(c, view, memory.controller(c, view));
+            UUID source = c.getId();
+            if (c instanceof StackAbilityView ability) {
+                CardView from = ability.getSourceCard();
+                source = from.getId();
+                o.addProperty("sourceName", from.getName());
+                if (from.getExpansionSetCode() != null && !from.getExpansionSetCode().isEmpty()) {
+                    o.addProperty("set", from.getExpansionSetCode());
+                    o.addProperty("number", from.getCardNumber());
+                }
+            }
+            o.addProperty("sourceId", str(source));
+            a.add(o);
+        }
+        return a;
     }
 
     private JsonArray revealed(GameView view) {
@@ -160,6 +184,14 @@ final class ViewMapper {
         o.addProperty("hasLeft", p.hasLeft());
         o.addProperty("isMonarch", p.isMonarch());
         o.addProperty("choosable", targets.contains(p.getPlayerId()));
+        o.addProperty("hasInitiative", p.isInitiative());
+        o.addProperty("avatar", p.getUserData() == null ? 0 : p.getUserData().getAvatarId());
+        if (view.getPriorityTime() > 0) {
+            o.addProperty("secondsLeft", p.getPriorityTimeLeftSecs());
+            o.addProperty("bufferLeft", p.getBufferTimeLeft());
+            o.addProperty("timerActive", p.isTimerActive());
+        }
+        o.add("commanders", memory.commanders(p.getPlayerId(), view));
 
         ManaPoolView pool = p.getManaPool();
         JsonObject mana = new JsonObject();
@@ -188,7 +220,8 @@ final class ViewMapper {
             co.addProperty("id", str(c.getId()));
             co.addProperty("name", c.getName());
             co.addProperty("set", c.getExpansionSetCode());
-            co.addProperty("number", c.getImageNumber() > 0 ? String.valueOf(c.getImageNumber()) : null);
+            co.addProperty("number", c instanceof CardView card ? card.getCardNumber()
+                    : c.getImageNumber() > 0 ? String.valueOf(c.getImageNumber()) : null);
             co.add("rules", strings(c.getRules()));
             co.addProperty("playable", isPlayable(view, c.getId()));
             co.addProperty("choosable", targets.contains(c.getId()));
@@ -222,6 +255,11 @@ final class ViewMapper {
         o.addProperty("typeLine", c.getTypeText());
         o.add("types", strings(c.getCardTypes().stream().map(Object::toString).toList()));
         o.add("colors", colors(c.getColor()));
+        o.add("subtypes", strings(c.getSubTypes() == null ? List.of() : c.getSubTypes().stream().map(Object::toString).toList()));
+        o.add("superTypes", strings(c.getSuperTypes() == null ? List.of() : c.getSuperTypes().stream().map(Object::toString).toList()));
+        if (!c.isFaceDown() && !c.getOriginalColorIdentity().isEmpty()) {
+            o.add("colorIdentity", identity(c.getOriginalColorIdentity()));
+        }
         o.add("rules", rules(c.getRules(), c.isFaceDown() ? null : c.getName()));
         o.addProperty("power", emptyToNull(c.getPower()));
         o.addProperty("toughness", emptyToNull(c.getToughness()));
@@ -274,6 +312,16 @@ final class ViewMapper {
             if (color.isBlack()) a.add("B");
             if (color.isRed()) a.add("R");
             if (color.isGreen()) a.add("G");
+        }
+        return a;
+    }
+
+    private static JsonArray identity(String symbols) {
+        JsonArray a = new JsonArray();
+        for (String color : List.of("W", "U", "B", "R", "G")) {
+            if (symbols.contains(color)) {
+                a.add(color);
+            }
         }
         return a;
     }

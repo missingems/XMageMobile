@@ -36,6 +36,8 @@ struct Autopilot {
         let me = state.me
         let step = state.step.flatMap(GameStep.init(rawValue:))
         switch prompt.kind {
+        case .target where !state.stack.isEmpty && UserDefaults.standard.bool(forKey: "autopilotHoldTarget"):
+            return
         case .target:
             if prompt.message.localizedStandardContains("starting player"), let me {
                 store.choosePlayer(me)

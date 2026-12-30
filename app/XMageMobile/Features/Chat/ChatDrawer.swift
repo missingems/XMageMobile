@@ -1,0 +1,32 @@
+import SwiftUI
+
+struct ChatDrawer: View {
+    var channel: ChatChannel = .lobby
+    let onClose: () -> Void
+
+    @Environment(GameStore.self) private var store
+
+    var body: some View {
+        ZStack(alignment: .trailing) {
+            Color.black.opacity(0.45)
+                .ignoresSafeArea()
+                .onTapGesture { onClose() }
+                .accessibilityLabel("Close chat")
+                .accessibilityAddTraits(.isButton)
+            VStack(spacing: 8) {
+                HStack {
+                    Ribbon(title: channel == .lobby ? "Common Room" : "Table Talk", size: 18)
+                    Spacer()
+                    CloseButton { onClose() }
+                }
+                ChatPanel(channel: channel)
+            }
+            .padding(12)
+            .frame(width: 340)
+            .background { PanelSurface(surface: .panel).ignoresSafeArea(.container, edges: .vertical) }
+            .padding(.trailing, 4)
+        }
+        .onAppear { if channel == .lobby { store.watchLobbyChat(true) } }
+        .onDisappear { if channel == .lobby { store.watchLobbyChat(false) } }
+    }
+}

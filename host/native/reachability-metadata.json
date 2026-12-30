@@ -1,0 +1,598 @@
+{
+ "reflection": [
+  {
+   "type": "boolean[]",
+   "serializable": true
+  },
+  {
+   "type": "byte[]",
+   "serializable": true
+  },
+  {
+   "type": "char[]",
+   "serializable": true
+  },
+  {
+   "type": "com.sun.beans.editors.BooleanEditor",
+   "methods": [
+    {
+     "name": "<init>",
+     "parameterTypes": []
+    }
+   ]
+  },
+  {
+   "type": "com.sun.beans.editors.IntegerEditor",
+   "methods": [
+    {
+     "name": "<init>",
+     "parameterTypes": []
+    }
+   ]
+  },
+  {
+   "type": "com.sun.beans.editors.ThreadPoolEditor"
+  },
+  {
+   "type": "double[]",
+   "serializable": true
+  },
+  {
+   "type": "float[]",
+   "serializable": true
+  },
+  {
+   "type": "int[]",
+   "serializable": true
+  },
+  {
+   "type": "java.beans.PropertyVetoException"
+  },
+  {
+   "type": "java.io.IOException",
+   "serializable": true
+  },
+  {
+   "type": "java.io.ObjectInputStream",
+   "methods": [
+    {
+     "name": "clear",
+     "parameterTypes": []
+    }
+   ]
+  },
+  {
+   "type": "java.io.ObjectOutputStream",
+   "methods": [
+    {
+     "name": "clear",
+     "parameterTypes": []
+    }
+   ]
+  },
+  {
+   "type": "java.lang.Boolean",
+   "serializable": true,
+   "jniAccessible": true,
+   "methods": [
+    {
+     "name": "getBoolean",
+     "parameterTypes": [
+      "java.lang.String"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "java.lang.Byte",
+   "serializable": true
+  },
+  {
+   "type": "java.lang.Character",
+   "serializable": true
+  },
+  {
+   "type": "java.lang.Class",
+   "serializable": true
+  },
+  {
+   "type": "java.lang.Double",
+   "serializable": true
+  },
+  {
+   "type": "java.lang.Enum",
+   "serializable": true
+  },
+  {
+   "type": "java.lang.Exception",
+   "serializable": true
+  },
+  {
+   "type": "java.lang.Float",
+   "serializable": true
+  },
+  {
+   "type": "java.lang.Integer",
+   "serializable": true
+  },
+  {
+   "type": "java.lang.Integer[]",
+   "serializable": true
+  },
+  {
+   "type": "java.lang.Long",
+   "serializable": true
+  },
+  {
+   "type": "java.lang.Number",
+   "serializable": true
+  },
+  {
+   "type": "java.lang.Object"
+  },
+  {
+   "type": "java.lang.ObjectBeanInfo"
+  },
+  {
+   "type": "java.lang.ObjectCustomizer"
+  },
+  {
+   "type": "java.lang.Object[]",
+   "serializable": true
+  },
+  {
+   "type": "java.lang.RuntimeException",
+   "serializable": true
+  },
+  {
+   "type": "java.lang.Short",
+   "serializable": true
+  },
+  {
+   "type": "java.lang.StackTraceElement",
+   "serializable": true
+  },
+  {
+   "type": "java.lang.String",
+   "serializable": true
+  },
+  {
+   "type": "java.lang.String$CaseInsensitiveComparator",
+   "serializable": true
+  },
+  {
+   "type": "java.lang.StringBuffer",
+   "serializable": true
+  },
+  {
+   "type": "java.lang.StringBuilder",
+   "serializable": true
+  },
+  {
+   "type": "java.lang.String[]",
+   "serializable": true
+  },
+  {
+   "type": "java.lang.Thread",
+   "methods": [
+    {
+     "name": "getContextClassLoader",
+     "parameterTypes": []
+    }
+   ]
+  },
+  {
+   "type": "java.lang.Throwable",
+   "serializable": true
+  },
+  {
+   "type": "java.math.BigDecimal",
+   "serializable": true
+  },
+  {
+   "type": "java.math.BigInteger",
+   "serializable": true
+  },
+  {
+   "type": "java.net.InetAddress",
+   "serializable": true
+  },
+  {
+   "type": "java.net.Socket"
+  },
+  {
+   "type": "java.rmi.MarshalException",
+   "serializable": true
+  },
+  {
+   "type": "java.rmi.RemoteException",
+   "serializable": true
+  },
+  {
+   "type": "java.rmi.server.RemoteObject",
+   "serializable": true
+  },
+  {
+   "type": "java.rmi.server.RemoteStub",
+   "serializable": true
+  },
+  {
+   "type": "java.util.AbstractMap$SimpleEntry",
+   "serializable": true
+  },
+  {
+   "type": "java.util.AbstractMap$SimpleImmutableEntry",
+   "serializable": true
+  },
+  {
+   "type": "java.util.ArrayDeque",
+   "serializable": true
+  },
+  {
+   "type": "java.util.ArrayList",
+   "serializable": true
+  },
+  {
+   "type": "java.util.Arrays$ArrayList",
+   "serializable": true
+  },
+  {
+   "type": "java.util.BitSet",
+   "serializable": true
+  },
+  {
+   "type": "java.util.CollSer",
+   "serializable": true
+  },
+  {
+   "type": "java.util.Collections$CopiesList",
+   "serializable": true
+  },
+  {
+   "type": "java.util.Collections$EmptyList",
+   "serializable": true
+  },
+  {
+   "type": "java.util.Collections$EmptyMap",
+   "serializable": true
+  },
+  {
+   "type": "java.util.Collections$EmptySet",
+   "serializable": true
+  },
+  {
+   "type": "java.util.Collections$ReverseComparator",
+   "serializable": true
+  },
+  {
+   "type": "java.util.Collections$ReverseComparator2",
+   "serializable": true
+  },
+  {
+   "type": "java.util.Collections$SetFromMap",
+   "serializable": true
+  },
+  {
+   "type": "java.util.Collections$SingletonList",
+   "serializable": true
+  },
+  {
+   "type": "java.util.Collections$SingletonMap",
+   "serializable": true
+  },
+  {
+   "type": "java.util.Collections$SingletonSet",
+   "serializable": true
+  },
+  {
+   "type": "java.util.Collections$SynchronizedCollection",
+   "serializable": true
+  },
+  {
+   "type": "java.util.Collections$SynchronizedList",
+   "serializable": true
+  },
+  {
+   "type": "java.util.Collections$SynchronizedMap",
+   "serializable": true
+  },
+  {
+   "type": "java.util.Collections$SynchronizedRandomAccessList",
+   "serializable": true
+  },
+  {
+   "type": "java.util.Collections$SynchronizedSet",
+   "serializable": true
+  },
+  {
+   "type": "java.util.Collections$UnmodifiableCollection",
+   "serializable": true
+  },
+  {
+   "type": "java.util.Collections$UnmodifiableList",
+   "serializable": true
+  },
+  {
+   "type": "java.util.Collections$UnmodifiableMap",
+   "serializable": true
+  },
+  {
+   "type": "java.util.Collections$UnmodifiableNavigableMap",
+   "serializable": true
+  },
+  {
+   "type": "java.util.Collections$UnmodifiableNavigableSet",
+   "serializable": true
+  },
+  {
+   "type": "java.util.Collections$UnmodifiableRandomAccessList",
+   "serializable": true
+  },
+  {
+   "type": "java.util.Collections$UnmodifiableSet",
+   "serializable": true
+  },
+  {
+   "type": "java.util.Collections$UnmodifiableSortedMap",
+   "serializable": true
+  },
+  {
+   "type": "java.util.Collections$UnmodifiableSortedSet",
+   "serializable": true
+  },
+  {
+   "type": "java.util.Date",
+   "serializable": true
+  },
+  {
+   "type": "java.util.EnumMap",
+   "serializable": true
+  },
+  {
+   "type": "java.util.EnumSet$SerializationProxy",
+   "serializable": true
+  },
+  {
+   "type": "java.util.EventObject",
+   "serializable": true
+  },
+  {
+   "type": "java.util.HashMap",
+   "serializable": true
+  },
+  {
+   "type": "java.util.HashSet",
+   "serializable": true
+  },
+  {
+   "type": "java.util.Hashtable",
+   "serializable": true
+  },
+  {
+   "type": "java.util.IdentityHashMap",
+   "serializable": true
+  },
+  {
+   "type": "java.util.ImmutableCollections$List12",
+   "serializable": true
+  },
+  {
+   "type": "java.util.ImmutableCollections$ListN",
+   "serializable": true
+  },
+  {
+   "type": "java.util.ImmutableCollections$Map1",
+   "serializable": true
+  },
+  {
+   "type": "java.util.ImmutableCollections$MapN",
+   "serializable": true
+  },
+  {
+   "type": "java.util.ImmutableCollections$Set12",
+   "serializable": true
+  },
+  {
+   "type": "java.util.ImmutableCollections$SetN",
+   "serializable": true
+  },
+  {
+   "type": "java.util.JumboEnumSet",
+   "serializable": true
+  },
+  {
+   "type": "java.util.LinkedHashMap",
+   "serializable": true
+  },
+  {
+   "type": "java.util.LinkedHashSet",
+   "serializable": true
+  },
+  {
+   "type": "java.util.LinkedList",
+   "serializable": true
+  },
+  {
+   "type": "java.util.Locale",
+   "serializable": true
+  },
+  {
+   "type": "java.util.Map"
+  },
+  {
+   "type": "java.util.PriorityQueue",
+   "serializable": true
+  },
+  {
+   "type": "java.util.Properties",
+   "serializable": true
+  },
+  {
+   "type": "java.util.Random",
+   "serializable": true
+  },
+  {
+   "type": "java.util.RegularEnumSet",
+   "serializable": true
+  },
+  {
+   "type": "java.util.Stack",
+   "serializable": true
+  },
+  {
+   "type": "java.util.Timer",
+   "methods": [
+    {
+     "name": "purge",
+     "parameterTypes": []
+    }
+   ]
+  },
+  {
+   "type": "java.util.TreeMap",
+   "serializable": true
+  },
+  {
+   "type": "java.util.TreeSet",
+   "serializable": true
+  },
+  {
+   "type": "java.util.UUID",
+   "serializable": true
+  },
+  {
+   "type": "java.util.UUID[]",
+   "serializable": true
+  },
+  {
+   "type": "java.util.Vector",
+   "serializable": true
+  },
+  {
+   "type": "java.util.concurrent.ConcurrentHashMap",
+   "serializable": true
+  },
+  {
+   "type": "java.util.concurrent.ConcurrentHashMap$KeySetView",
+   "serializable": true
+  },
+  {
+   "type": "java.util.concurrent.ConcurrentHashMap$Segment",
+   "serializable": true
+  },
+  {
+   "type": "java.util.concurrent.ConcurrentLinkedDeque",
+   "serializable": true
+  },
+  {
+   "type": "java.util.concurrent.ConcurrentLinkedQueue",
+   "serializable": true
+  },
+  {
+   "type": "java.util.concurrent.ConcurrentSkipListMap",
+   "serializable": true
+  },
+  {
+   "type": "java.util.concurrent.ConcurrentSkipListSet",
+   "serializable": true
+  },
+  {
+   "type": "java.util.concurrent.CopyOnWriteArrayList",
+   "serializable": true
+  },
+  {
+   "type": "java.util.concurrent.CopyOnWriteArraySet",
+   "serializable": true
+  },
+  {
+   "type": "java.util.concurrent.LinkedBlockingQueue",
+   "serializable": true
+  },
+  {
+   "type": "java.util.concurrent.atomic.AtomicBoolean",
+   "serializable": true
+  },
+  {
+   "type": "java.util.concurrent.atomic.AtomicInteger",
+   "serializable": true
+  },
+  {
+   "type": "java.util.concurrent.atomic.AtomicLong",
+   "serializable": true
+  },
+  {
+   "type": "java.util.concurrent.atomic.AtomicReference",
+   "serializable": true
+  },
+  {
+   "type": "java.util.concurrent.locks.ReentrantLock",
+   "serializable": true
+  },
+  {
+   "type": "java.util.regex.Pattern",
+   "serializable": true
+  },
+  {
+   "type": "javax.management.Notification",
+   "serializable": true
+  },
+  {
+   "type": "long[]",
+   "serializable": true
+  },
+  {
+   "type": "short[]",
+   "serializable": true
+  },
+  {
+   "type": "sun.net.www.protocol.jar.Handler",
+   "methods": [
+    {
+     "name": "<init>",
+     "parameterTypes": []
+    }
+   ]
+  },
+  {
+   "type": "sun.security.provider.NativePRNG",
+   "methods": [
+    {
+     "name": "<init>",
+     "parameterTypes": [
+      "java.security.SecureRandomParameters"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "sun.security.provider.SHA",
+   "methods": [
+    {
+     "name": "<init>",
+     "parameterTypes": []
+    }
+   ]
+  },
+  {
+   "type": "sun.text.resources.cldr.FormatData"
+  },
+  {
+   "type": "sun.text.resources.cldr.FormatData_en"
+  },
+  {
+   "type": "sun.text.resources.cldr.FormatData_en_US"
+  },
+  {
+   "type": "sun.util.resources.cldr.CalendarData"
+  },
+  {
+   "type": "sun.util.resources.cldr.TimeZoneNames"
+  },
+  {
+   "type": "sun.util.resources.cldr.TimeZoneNames_en"
+  },
+  {
+   "type": "sun.util.resources.cldr.TimeZoneNames_en_US"
+  }
+ ]
+}

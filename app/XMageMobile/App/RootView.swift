@@ -2,6 +2,9 @@ import SwiftUI
 
 struct RootView: View {
     @State private var store = GameStore()
+    @State private var router = BrowserRouter()
+    @State private var leftAt: Date?
+    @Environment(\.scenePhase) private var scenePhase
     #if DEBUG
     @State private var autopilot: Autopilot? = {
         let turns = UserDefaults.standard.integer(forKey: "autopilotTurns")
@@ -13,16 +16,42 @@ struct RootView: View {
         Group {
             if store.isInGame {
                 GameScreen()
+                    .overlay { PromptOverlay() }
+                    .overlay { ConnectionLostOverlay() }
                     .transition(.opacity)
             } else {
-                LobbyView()
+                BrowserView()
                     .transition(.opacity)
             }
         }
         .animation(.easeInOut(duration: 0.25), value: store.isInGame)
         .environment(store)
+        .environment(router)
+        .preferredColorScheme(.dark)
+        .statusBarHidden(store.isInGame)
+        .persistentSystemOverlays(store.isInGame ? .hidden : .automatic)
         .task {
-            await autoStartIfRequested()
+            await launch()
+        }
+        .onChange(of: store.phase) {
+            guard !isStaged else { return }
+            ConnectionKeeper.shared.phaseChanged(store)
+        }
+        .onChange(of: scenePhase) { _, phase in
+            scene(phase)
+        }
+        .onChange(of: store.isInGame) { _, playing in
+            router.sheet = nil
+            if !playing {
+                StayAtTable.shared.release()
+                router.home()
+                if store.phase == .idle, !isStaged { ConnectionKeeper.shared.connectIfNeeded(store) }
+            }
+        }
+        .onChange(of: TurnAlerts.shared.pendingRoute) { _, route in
+            guard route != nil else { return }
+            TurnAlerts.shared.pendingRoute = nil
+            if !store.isInGame, !isStaged { ConnectionKeeper.shared.connectIfNeeded(store) }
         }
         #if DEBUG
         .onChange(of: store.prompt?.id) {
@@ -45,15 +74,69 @@ struct RootView: View {
         #endif
     }
 
-    private func autoStartIfRequested() async {
-        let defaults = UserDefaults.standard
+    private var isStaged: Bool {
         #if DEBUG
-        if defaults.bool(forKey: "sampleTable") {
-            store.loadSample(SampleGame.state, prompt: SampleGame.prompt)
+        UserDefaults.standard.string(forKey: "screen") != nil || UserDefaults.standard.bool(forKey: "sampleTable")
+        #else
+        false
+        #endif
+    }
+
+    private func scene(_ phase: ScenePhase) {
+        switch phase {
+        case .background:
+            leftAt = .now
+            if store.isOnlineMatch || store.waitingTable != nil {
+                StayAtTable.shared.hold()
+            }
+        case .active:
+            StayAtTable.shared.release()
+            TurnAlerts.shared.clear()
+            guard let leftAt, !isStaged else { return }
+            self.leftAt = nil
+            if store.phase.isConnected {
+                if Date.now.timeIntervalSince(leftAt) > 5 { store.reconnect() }
+            } else if store.isInGame {
+                store.reconnect()
+            } else {
+                ConnectionKeeper.shared.connectIfNeeded(store)
+            }
+        default:
+            break
+        }
+    }
+
+    private func launch() async {
+        PlayerProfile.restoreStops(into: store)
+        TurnAlerts.shared.start()
+        TurnAlerts.shared.attach(to: store)
+        #if DEBUG
+        PerfProbe.shared.startIfRequested()
+        if let name = UserDefaults.standard.string(forKey: "screen") {
+            DebugScreens.open(name, store: store, router: router)
             return
         }
         #endif
-        guard defaults.bool(forKey: "autoStart") else { return }
+        if !UserDefaults.standard.bool(forKey: "usesMacBridge") { EngineUpdater.shared.check() }
+        await autoStartIfRequested()
+    }
+
+    private func autoStartIfRequested() async {
+        let defaults = UserDefaults.standard
+        #if DEBUG
+        if defaults.string(forKey: "sampleTable") != nil {
+            SampleGame.start(store)
+            return
+        }
+        #endif
+        guard defaults.bool(forKey: "autoStart") else {
+            if PlayerProfile.hasName {
+                ConnectionKeeper.shared.connectIfNeeded(store)
+            } else {
+                router.sheet = .welcome
+            }
+            return
+        }
         store.connect(ServerSettings(
             bridgeHost: defaults.string(forKey: "bridgeHost") ?? "localhost",
             bridgePort: defaults.object(forKey: "bridgePort") as? Int ?? 8765,
@@ -68,8 +151,21 @@ struct RootView: View {
         #if DEBUG
         if await autoSeatIfRequested(defaults) { return }
         #endif
-        store.startGame(deck: defaults.string(forKey: "deck").flatMap { $0.isEmpty ? nil : $0 },
-                        opponentDeck: defaults.string(forKey: "opponentDeck").flatMap { $0.isEmpty ? nil : $0 })
+        let opponents = max(1, defaults.integer(forKey: "autoOpponents"))
+        store.startGame(ComputerGameSetup(
+            deck: deckChoice(defaults.string(forKey: "deck")),
+            gameType: gameType(defaults.string(forKey: "autoGameType"), players: opponents + 1),
+            opponents: opponents,
+            opponentDecks: defaults.string(forKey: "opponentDeck").flatMap { $0.isEmpty ? nil : Array(repeating: $0, count: opponents) } ?? []))
+    }
+
+    private func deckChoice(_ path: String?) -> DeckChoice {
+        path.flatMap { $0.isEmpty ? nil : .library($0) } ?? .random
+    }
+
+    private func gameType(_ name: String?, players: Int) -> GameType {
+        if let name, let match = store.gameTypes.first(where: { $0.name == name }) { return match }
+        return players > 2 ? .commander : .duel
     }
 
     #if DEBUG
@@ -77,19 +173,25 @@ struct RootView: View {
         let password = defaults.string(forKey: "autoTablePassword")
         switch defaults.string(forKey: "autoTable") {
         case "create":
-            store.createTable(
-                deck: defaults.string(forKey: "autoTableDeck"),
-                format: defaults.string(forKey: "autoTableFormat"),
+            let seats = max(2, defaults.integer(forKey: "autoSeats"))
+            store.createTable(TableSetup(
+                deck: deckChoice(defaults.string(forKey: "autoTableDeck")),
+                gameType: gameType(defaults.string(forKey: "autoGameType"), players: seats),
+                deckType: defaults.string(forKey: "autoTableFormat"),
                 name: defaults.string(forKey: "autoTableName"),
                 password: password,
+                seats: seats,
+                computers: defaults.integer(forKey: "autoComputers"),
                 bestOf: defaults.integer(forKey: "autoBestOf") > 1 ? 3 : 1,
-                rated: defaults.bool(forKey: "autoRated"))
+                rated: defaults.bool(forKey: "autoRated"),
+                minutes: defaults.integer(forKey: "autoMinutes"),
+                startsWhenFull: true))
             return true
         case "join":
             let owner = defaults.string(forKey: "autoJoinOwner") ?? ""
             for _ in 0..<150 {
                 if let table = store.tables.first(where: { $0.owner == owner }) {
-                    store.joinTable(table, deck: nil, password: password)
+                    store.joinTable(table, deck: deckChoice(defaults.string(forKey: "autoTableDeck")), password: password)
                     return true
                 }
                 try? await Task.sleep(for: .milliseconds(200))

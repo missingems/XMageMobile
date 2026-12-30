@@ -1,0 +1,26 @@
+{
+  "table": {"file": "table.usdz", "texture": [4096, 4096], "surface": [9.6, 6.6], "maxTriangles": 40000,
+    "camera": {"pitchDegrees": 58, "verticalFovDegrees": 40, "distance": 13.1, "target": [0, 0, 0.12]},
+    "toyAnchors": {"farLeft": [-5.14, 0.59, -3.64], "farRight": [5.14, 0.59, -3.64], "nearLeft": [-5.09, 0.59, 3.59], "nearRight": [5.09, 0.59, 3.59], "farRimLeft": [-2.6, 0.44, -4.1], "farRimRight": [2.6, 0.44, -4.1]}},
+  "mats": {"themes": ["dawn", "tide", "gloom", "ember", "grove", "prism", "slate"], "size": [6.4, 2.6], "top": 0.02, "texture": [2048, 1024]},
+  "frames": {"names": ["w", "u", "b", "r", "g", "gold", "artifact", "land"], "size": [768, 640], "inset": 52},
+  "coins": {"names": ["w", "u", "b", "r", "g", "c"], "size": [512, 512], "windowRadius": 190},
+  "badges": {"pt": [256, 160], "pt-hurt": [256, 160], "pt-boost": [256, 160], "loyalty": [192, 208], "counter": [160, 160], "count": [208, 128]},
+  "ui": {
+    "ui-button-primary": [540, 192], "ui-button-primary-pressed": [540, 192],
+    "ui-button-secondary": [540, 192], "ui-button-secondary-pressed": [540, 192],
+    "ui-button-danger": [540, 192], "ui-button-danger-pressed": [540, 192],
+    "ui-panel-wood": [960, 660], "ui-panel-parchment": [960, 660],
+    "ui-ribbon": [1080, 270], "ui-medallion": [288, 288], "ui-round": [156, 156]
+  },
+  "toys": {
+    "bell": {"parts": ["Swing"]},
+    "candle": {"parts": ["Flame"]},
+    "sprout": {"parts": ["Leaves"]},
+    "hourglass": {"parts": ["Glass"]},
+    "coins": {"parts": ["Coin1", "Coin2", "Coin3"]},
+    "beetle": {"parts": ["WingL", "WingR", "Key"]}
+  },
+  "backdrop": [2732, 1024],
+  "environment": [1024, 512]
+}

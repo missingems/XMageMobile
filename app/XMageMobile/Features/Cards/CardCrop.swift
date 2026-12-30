@@ -43,7 +43,7 @@ struct CardCrop: View {
 
     private func nameBar(height: Double) -> some View {
         Text(card.faceDown ? "" : card.name)
-            .font(.cardTitle(fixedSize: max(7, height * 0.62)))
+            .font(.display(max(7, height * 0.62)))
             .foregroundStyle(.black.opacity(0.85))
             .lineLimit(1)
             .minimumScaleFactor(0.7)
@@ -74,7 +74,7 @@ struct CardCrop: View {
                 Spacer(minLength: 0)
                 if let stat {
                     Text(stat)
-                        .font(.system(size: size * 0.72, weight: .heavy, design: .rounded))
+                        .font(.body(size * 0.72, weight: .heavy))
                         .monospacedDigit()
                         .lineLimit(1)
                         .minimumScaleFactor(0.6)

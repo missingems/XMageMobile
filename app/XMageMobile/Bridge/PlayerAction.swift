@@ -9,4 +9,12 @@ nonisolated enum PlayerAction: String, Sendable {
     case cancelPasses = "PASS_PRIORITY_CANCEL_ALL_ACTIONS"
     case undo = "UNDO"
     case concede = "CONCEDE"
+
+    func endsWait(stackIsEmpty: Bool) -> Bool {
+        switch self {
+        case .passUntilNextTurn, .passUntilEndOfTurn, .passUntilNextMain, .passUntilMyNextTurn, .concede: true
+        case .passUntilStackResolved: !stackIsEmpty
+        case .cancelPasses, .undo: false
+        }
+    }
 }

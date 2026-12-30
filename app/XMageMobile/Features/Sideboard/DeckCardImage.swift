@@ -14,7 +14,15 @@ struct DeckCardImage: View {
                     .resizable()
                     .scaledToFill()
             } else {
-                shape.fill(.fill.tertiary)
+                ZStack {
+                    shape.fill(LinearGradient(colors: [Color(white: 0.22), Color(white: 0.12)], startPoint: .top, endPoint: .bottom))
+                    shape.strokeBorder(.white.opacity(0.12), lineWidth: 1)
+                    Text(card.name)
+                        .font(PortalStyle.font(max(9, width * 0.12), strong: false))
+                        .foregroundStyle(.white)
+                        .multilineTextAlignment(.center)
+                        .padding(width * 0.07)
+                }
             }
         }
         .frame(width: width, height: width * 1.396)

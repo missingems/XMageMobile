@@ -13,9 +13,12 @@ nonisolated struct GameState: Codable, Hashable, Sendable {
     var stack: [Card]
     var combat: [CombatGroup]
     var revealed: [RevealedGroup]?
+    var commander: Bool?
+    var stateId: Int?
 
     var me: Player? { players.first(where: \.isYou) }
     var opponents: [Player] { players.filter { !$0.isYou } }
+    var isCommander: Bool { commander ?? false }
     var isMyTurn: Bool { me.map { $0.id == activePlayerId } ?? false }
 
     var attackerIds: Set<String> { Set(combat.flatMap(\.attackerIds)) }

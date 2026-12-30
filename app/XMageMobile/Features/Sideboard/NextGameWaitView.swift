@@ -6,25 +6,30 @@ struct NextGameWaitView: View {
     @State private var confirmsLeave = false
 
     var body: some View {
-        VStack(spacing: 18) {
-            ProgressView()
-                .controlSize(.large)
-            Text("Deck Locked In")
-                .font(.title2.bold())
-            Text("The next game starts when your opponent finishes sideboarding.")
-                .multilineTextAlignment(.center)
-                .foregroundStyle(.secondary)
-            Button("Leave Match", role: .destructive) { confirmsLeave = true }
-                .buttonStyle(.glass)
-                .controlSize(.large)
+        GeometryReader { proxy in
+            let k = PortalFrame(proxy.size).k
+            ZStack {
+                PortalVeil(tint: PortalStyle.accent)
+                VStack(spacing: 14 * k) {
+                    Text("Deck Ready")
+                        .font(PortalStyle.font(max(52 * k, 32)))
+                        .accessibilityAddTraits(.isHeader)
+                    Text("Waiting for your opponent")
+                        .font(.system(size: max(17 * k, 14), weight: .medium))
+                        .opacity(0.8)
+                    ProgressView()
+                        .controlSize(.large)
+                        .tint(.white)
+                        .padding(.vertical, 18 * k)
+                    Button("Leave Match") { confirmsLeave = true }
+                        .buttonStyle(PortalPill(tone: .dark, height: max(50 * k, 44), width: 190 * k))
+                }
+                .foregroundStyle(.white)
+            }
         }
-        .padding(28)
-        .presentationDetents([.medium])
+        .ignoresSafeArea()
+        .leaveMatchAlert(isPresented: $confirmsLeave, onLeave: onLeave)
+        .presentationBackground(.clear)
         .interactiveDismissDisabled()
-        .confirmationDialog("Leave this match?", isPresented: $confirmsLeave, titleVisibility: .visible) {
-            Button("Leave Match", role: .destructive, action: onLeave)
-        } message: {
-            Text("Your opponent wins the match.")
-        }
     }
 }

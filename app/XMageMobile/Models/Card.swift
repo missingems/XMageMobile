@@ -10,6 +10,8 @@ nonisolated struct Card: Codable, Identifiable, Hashable, Sendable {
     var typeLine: String?
     var types: [String] = []
     var colors: [String] = []
+    var colorIdentity: [String]?
+    var sourceId: String?
     var rules: [String] = []
     var power: String?
     var toughness: String?
@@ -17,6 +19,7 @@ nonisolated struct Card: Codable, Identifiable, Hashable, Sendable {
     var defense: String?
     var isToken = false
     var isAbility = false
+    var sourceName: String?
     var faceDown = false
     var rarity: String?
     var counters: [Counter] = []
@@ -39,7 +42,7 @@ nonisolated struct Card: Codable, Identifiable, Hashable, Sendable {
 
     enum CodingKeys: String, CodingKey {
         case id, name, set, number, manaCost, manaValue, typeLine, types, colors, rules, power, toughness, loyalty, defense
-        case isToken, isAbility, faceDown, rarity, counters, playable, choosable, selected, controllerId, targetIds
+        case colorIdentity, sourceId, sourceName, isToken, isAbility, faceDown, rarity, counters, playable, choosable, selected, controllerId, targetIds
         case tapped, damage, summoningSick, attachedTo, attachmentIds
     }
 
@@ -59,6 +62,9 @@ nonisolated struct Card: Codable, Identifiable, Hashable, Sendable {
         typeLine = try c.decodeIfPresent(String.self, forKey: .typeLine)
         types = try c.decodeIfPresent([String].self, forKey: .types) ?? []
         colors = try c.decodeIfPresent([String].self, forKey: .colors) ?? []
+        colorIdentity = try c.decodeIfPresent([String].self, forKey: .colorIdentity)
+        sourceId = try c.decodeIfPresent(String.self, forKey: .sourceId)
+        sourceName = try c.decodeIfPresent(String.self, forKey: .sourceName)
         rules = try c.decodeIfPresent([String].self, forKey: .rules) ?? []
         power = try c.decodeIfPresent(String.self, forKey: .power)
         toughness = try c.decodeIfPresent(String.self, forKey: .toughness)
