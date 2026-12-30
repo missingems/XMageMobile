@@ -62,8 +62,8 @@ struct PortalPieceView: View, Equatable {
                 .accessibilityElement(children: .ignore)
                 .accessibilityLabel(item.label)
         }
+        .scaleEffect(y: 1.12)
         .rotationEffect(.degrees(item.tapped ? 7 : 0))
         .scaleEffect(raised || item.forward ? 1.05 : 1)
-        .scaleEffect(y: 1.12)
     }
 }

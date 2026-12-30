@@ -12,6 +12,7 @@ nonisolated struct PortalPileItem: Identifiable, Equatable, Sendable {
     var outline: PortalOutline?
     var centre: CGPoint = .zero
     var width: CGFloat = 0
+    var rise = CGSize.zero
     var label: String
 
     var id: String { "\(playerId)|\(kind.rawValue)" }

@@ -19,6 +19,7 @@ struct PortalLandView: View, Equatable {
                     .offset(x: CGFloat(n - shown + 1) * 5 * k * scale, y: CGFloat(n - shown + 1) * 3 * k * scale)
             }
             PortalManaOrbs(kinds: item.mana, size: (item.mana.count > 1 ? 42 : 46) * k * scale * (item.mana.count > 2 ? 0.8 : 1))
+                .scaleEffect(y: 1 / 1.12)
         }
         .brightness(item.ready == 0 ? -0.3 : 0)
         .saturation(item.ready == 0 ? 0.3 : 1)

@@ -24,8 +24,8 @@ struct PortalBoard: View {
                 .contentShape(.rect)
                 .onTapGesture { touch.felt() }
                 .accessibilityHidden(true)
-            PortalTheirHand(model: model, touch: touch)
             ZStack {
+                PortalTheirHand(model: model, touch: touch)
                 PortalLandsLayer(model: model, touch: touch)
                 PortalPilesLayer(model: model, touch: touch)
                 PortalPiecesLayer(model: model, touch: touch)

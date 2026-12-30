@@ -3,13 +3,14 @@ import Foundation
 enum PortalLayout {
     static let previewId = "portal-preview"
     static let myCoin: (x: CGFloat, up: CGFloat) = (-416, -334)
-    static let theirCoin: (x: CGFloat, up: CGFloat) = (-536, 568)
+    static let theirCoin: (x: CGFloat, up: CGFloat) = (-492, 590)
     static let myPlate: (x: CGFloat, up: CGFloat) = (-313, -325)
-    static let theirPlate: (x: CGFloat, up: CGFloat) = (-403, 570)
+    static let theirPlate: (x: CGFloat, up: CGFloat) = (-359, 592)
     static let orb: (x: CGFloat, up: CGFloat) = (474, 145)
     static let myClock: (x: CGFloat, up: CGFloat) = (-302, -379)
-    static let theirClock: (x: CGFloat, up: CGFloat) = (-386, 503)
+    static let theirClock: (x: CGFloat, up: CGFloat) = (-359, 524)
     static let action: (x: CGFloat, up: CGFloat) = (474, 57)
+    static let sides: [CGFloat] = [-23, -90, -157]
     static let flight: CGFloat = 26
     static let stackCentre: (x: CGFloat, y: CGFloat) = (216, 290)
 
@@ -91,7 +92,7 @@ enum PortalLayout {
                                           outline: landOutline, hosts: hosts)
             let column = PortalLands.column(count: lands.count, mine: mine)
             for index in lands.indices {
-                let at = frame.seat(mine ? -440 : -474, column.ups[index])
+                let at = frame.seat(-448, column.ups[index])
                 lands[index].centre = at
                 lands[index].width = column.width * frame.k
                 for id in lands[index].cardIds { contents.spots[id] = frame.see(at) }
@@ -233,24 +234,25 @@ enum PortalLayout {
             return hasPrompt && cards.contains(where: \.playable) ? .playable : nil
         }
         var piles = [PortalPileItem(kind: .library, playerId: player.id, art: nil, count: player.libraryCount,
-                                    centre: frame.seat(mine ? 348 : 426, mine ? -329 : 512), width: (mine ? 62 : 74) * frame.k,
+                                    centre: frame.seat(mine ? 348 : 376, mine ? -329 : 584), width: (mine ? 62 : 74) * frame.k,
                                     label: "\(whose) library, \(player.libraryCount) cards")]
+        piles[0].rise = frame.lift(2.6, at: piles[0].centre).offset
         if let top = player.graveyard.last {
             piles.append(PortalPileItem(kind: .graveyard, playerId: player.id, art: PortalArt(top), count: player.graveyard.count,
-                                        outline: outline(player.graveyard), centre: frame.seat(mine ? 422 : 524, mine ? -329 : 512), width: (mine ? 62 : 78) * frame.k,
+                                        outline: outline(player.graveyard), centre: frame.seat(mine ? 422 : 474, mine ? -329 : 584), width: (mine ? 62 : 78) * frame.k,
                                         label: "\(whose) graveyard, \(player.graveyard.count) cards"))
         }
         let exiled = player.exile + player.companion
         if let top = player.exile.last ?? player.companion.last {
             piles.append(PortalPileItem(kind: .exile, playerId: player.id, art: PortalArt(top), count: exiled.count,
-                                        outline: outline(exiled), centre: frame.seat(mine ? 442 : 522, mine ? -208 : 370), width: (mine ? 70 : 74) * frame.k,
+                                        outline: outline(exiled), centre: frame.seat(mine ? 450 : 474, mine ? -188 : 442), width: (mine ? 66 : 74) * frame.k,
                                         label: "\(whose) exile, \(exiled.count) cards"))
         }
         if let object = player.command.first(where: { $0.playable || $0.choosable }) ?? player.command.first {
             let card = object.asCard
             piles.append(PortalPileItem(kind: .command, playerId: player.id, art: PortalArt(card), count: player.command.count,
                                         outline: hasPrompt && object.choosable ? .target : hasPrompt && object.playable ? .playable : nil,
-                                        centre: frame.seat(mine ? -228 : -306, mine ? -326 : 558), width: 40 * frame.k,
+                                        centre: frame.seat(mine ? -236 : -264, mine ? -326 : 604), width: 40 * frame.k,
                                         label: "\(whose) command zone, \(card.name)"))
         }
         return piles

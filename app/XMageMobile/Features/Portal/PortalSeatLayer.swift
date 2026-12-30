@@ -10,7 +10,7 @@ struct PortalSeatLayer: View {
         ZStack {
             if let them = model.them {
                 hit(them, size: CGSize(width: 76 * k, height: 66 * k), at: frame.spot(PortalLayout.theirCoin.x, PortalLayout.theirCoin.up))
-                stats(them.stats, at: CGPoint(x: frame.w / 2 - 205 * k, y: frame.h / 2 - 240 * k))
+                stats(them.stats, at: CGPoint(x: frame.w / 2 - 190 * k, y: frame.h / 2 - 240 * k))
             }
             if let me = model.me {
                 hit(me, size: CGSize(width: 92 * k, height: 92 * k), at: frame.spot(PortalLayout.myCoin.x, PortalLayout.myCoin.up))
